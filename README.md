@@ -77,3 +77,10 @@ Agent 端点和请求/响应结构见 [Agent 后端接口清单](agent/API接口
 ## 项目协作
 
 提交代码前请先读取当前 `main` 分支和相关任务说明。涉及正式业务规则、核心参数、隐藏测试/基准策略或已批准规范的变更，不得通过普通代码提交静默改变；应保留原始依据并按项目审批和变更流程处理。
+
+
+## 内部研发规范与追踪资料
+
+内部资料统一保存在 `internal/specs/`，避免隐藏事件、基准策略及回归答案进入用户端或 Agent 知识检索。该目录由 `.dockerignore` 排除，不会进入前端 Docker build context，也不属于 Agent 默认的 `doc/*.md` 本地 RAG 输入目录。
+
+资料索引：[`internal/specs/README.md`](internal/specs/README.md)。DOCX/XLSX 当前提供可检索文本导出；原始二进制文件仍以 Library 原件及 SHA-256 登记为准。归档不改变任何审批、锁定或测试状态。

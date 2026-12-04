@@ -5,7 +5,12 @@ node_modules
 out
 coverage
 doc
+/internal/
 *.md
+*.docx
+*.xlsx
+*.pdf
+*.zip
 npm-debug.log*
 .DS_Store
 .env
