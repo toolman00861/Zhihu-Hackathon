@@ -34,3 +34,21 @@ The repository HEAD immediately before this archive commit is `e3ca4a082d1c8c822
 - Current default Agent ingestion scans only top-level `doc/*.md`; this internal folder is outside that path.
 - `/internal/` is excluded from the frontend Docker build context.
 - Any future exposure of these internal materials to the Agent must be separately authorized and filtered against hidden events, BASE-001 private results, and regression answers.
+
+
+## Open security risk — Agent local RAG ingestion
+
+**Status:** OPEN / NEEDS CV-04 REVIEW. This is a code-path finding, not proof that hidden data has already been exposed.
+
+Evidence from the current repository:
+- `agent/rag.py` sets its default source directory to repository `doc/`.
+- `ingest_repo_docs()` selects every top-level `*.md` file in that directory; there is no document allowlist or visibility classification in the inspected implementation.
+- `search_rag()` queries local Chroma, and the Agent nodes pass retrieved chunks into report/draft prompts.
+- The existing `doc/CROSSVEIL_八项核心技术问题最终解决方案副本.md` and `doc/CROSSVEIL_开工缺口与八项技术方案对照.md` contain internal event scripts, BASE-001 strategy/result material, and regression details.
+- The approved Team A task book prohibits exposing hidden event scripts, future event details, and private BASE results to the model.
+
+**Unknown:** whether a Chroma collection has already been populated with these files in any local or deployed environment. The Chroma data directory is not part of the Git tree, so this sync cannot verify its contents.
+
+**Required CV-04 follow-up:** implement an explicit safe-document allowlist for both ingestion and retrieval; inspect/rebuild any existing Chroma collection so previously ingested internal chunks cannot still be returned; add a test proving hidden event/BASE content is not included in model context. Until this is resolved, do not run the default `python -m agent.rag ingest` or treat local RAG as safe for production AI context.
+
+The six files added under `internal/specs/` are outside `doc/` and are explicitly excluded from the frontend Docker build. This does not by itself remediate the pre-existing `doc/*.md` ingestion risk.
