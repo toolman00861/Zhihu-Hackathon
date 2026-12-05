@@ -1,0 +1,48 @@
+# 本地 / 自托管：一条命令拉起应用和 PostgreSQL，连接串已写在下面，不必再改 .env。
+# 应用容器内通过服务名 postgres 访问数据库，不要用 127.0.0.1。
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: crossveil
+    volumes:
+      - crossveil-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d crossveil"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/crossveil
+      DATABASE_SSL: "false"
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:-}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/api/health').then(r=>r.json()).then(j=>{if(!j.ok||!j.postgresConnected)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  crossveil-pg:
