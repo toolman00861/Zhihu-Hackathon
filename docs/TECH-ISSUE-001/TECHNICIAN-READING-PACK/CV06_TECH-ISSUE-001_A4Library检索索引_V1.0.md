@@ -1,0 +1,32 @@
+# CV-06｜A4补充决策独立规格审计Library检索索引 V1.0
+
+- 主轮次：`TECH-ISSUE-001-CV00-A4-SUPPLEMENT-EXECUTION-001`
+- 子任务：`TECH-ISSUE-001-CV00-A4-SUPPLEMENT-EXECUTION-001-CV06`
+- 状态：`AUDIT_COMPLETED_WITH_LIMITATIONS / CV00_REVIEW_PENDING / STANDBY`
+- 审计结论：`BLOCKED_FOR_IMPLEMENTATION / NOT_READY_FOR_LOCK`
+- 接收对象：CV-00 ONLY；本目录同时作为CV-07追加归档输入，不代表主库合并。
+
+## 本轮交付文件
+
+1. `CV06_TECH-ISSUE-001_A4补充决策独立规格审计报告_V1.0.md`
+2. `CV06_TECH-ISSUE-001_A4四项决策追踪矩阵_V1.0.xlsx`
+3. `CV06_TECH-ISSUE-001_A4跨专业缺陷清单_V1.0.xlsx`
+4. `CV06_TECH-ISSUE-001_A4测试状态与未执行项_V1.0.md`
+5. `CV06_TECH-ISSUE-001_A4证据索引_V1.0.md`
+6. `CV06_TECH-ISSUE-001_A4专业回执_V1.0.md`
+7. `CV06_TECH-ISSUE-001_A4_SHA256_V1.0.txt`
+8. `CV06_TECH-ISSUE-001_A4_CV00交付包_V1.0.zip`
+
+## 检索关键词
+
+- `CV06_TECH-ISSUE-001_A4补充决策独立规格审计报告_V1.0`
+- `CV06_TECH-ISSUE-001_A4四项决策追踪矩阵_V1.0`
+- `CV06_TECH-ISSUE-001_A4跨专业缺陷清单_V1.0`
+- `CV06_TECH-ISSUE-001_A4测试状态与未执行项_V1.0`
+- `CV06_TECH-ISSUE-001_A4_CV00交付包_V1.0`
+
+## 版本/归档说明
+
+本轮报告不覆盖历史CV06 A4审计V1.0，不修改原A4审批，不修改CV07主归档台账或数据库。CV-07应按其任务书追加登记本轮CV-02/03/04/05及CV-06正式交付、SHA/字节、索引及版本关系。
+
+CV03离线21 PASS是模型级结果，不是产品程序PASS。所有实际程序测试仍NOT_RUN或BLOCKED。
