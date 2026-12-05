@@ -52,3 +52,16 @@ Evidence from the current repository:
 **Required CV-04 follow-up:** implement an explicit safe-document allowlist for both ingestion and retrieval; inspect/rebuild any existing Chroma collection so previously ingested internal chunks cannot still be returned; add a test proving hidden event/BASE content is not included in model context. Until this is resolved, do not run the default `python -m agent.rag ingest` or treat local RAG as safe for production AI context.
 
 The six files added under `internal/specs/` are outside `doc/` and are explicitly excluded from the frontend Docker build. This does not by itself remediate the pre-existing `doc/*.md` ingestion risk.
+
+
+## AI integration delta — 2026-12-05
+
+- Current App mainline exposes a redacted AI-visible snapshot and a unified command-confirmation endpoint. The latest App development record states that the `agent/` directory was unchanged in that delivery; App build/lint/type/simulation checks do not constitute AI model acceptance.
+- The Agent currently exposes `/health`, `/agent/report`, and `/agent/draft`. The current frontend AI panel is a snapshot preview/placeholder; user-facing Q&A, natural-language draft wiring, and AI settlement review remain unverified or not integrated.
+- The current snapshot contains `roundId`, `stateVersion`, `activeEventInstanceId`, `allowedOps`, public state, and `legacyAgentSimState`. Critical context must not be silently discarded by the legacy Agent schema.
+- The existing RAG security risk remains OPEN. Do not run default ingestion until document allowlisting, existing Chroma inspection/cleanup, and negative tests for hidden event/BASE material are complete.
+- Actual Chroma contents, deployed Zhihu knowledge-base connectivity, and real model invocation remain UNKNOWN/NOT_RUN until supported by runtime evidence.
+- AI capability status and the recommended engineering work packages are recorded in `exports/CROSSVEIL_AI_增量核查与技术改进状态说明_V1.0.md`.
+- Agent API, environment configuration, current contract limitations, and integration sequence are recorded in `../agent/README.md`.
+
+This is an append-only engineering status note, not a change to AI-FINAL approval, business rules, formal parameters, or acceptance status.
