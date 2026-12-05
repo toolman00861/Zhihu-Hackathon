@@ -50,8 +50,8 @@
 
 ## 4. 版本与权限说明
 
-- 本轮上传时GitHub `main` HEAD：`c3f42572cfb9fb274553e7cce4cb94bfc97e4dc3`
-- 对应Tree：`ac8158c1ae32bac185081b9cb1f9fd4db348fb80`
+- 本次文档提交前的GitHub `main` HEAD：`c3f42572cfb9fb274553e7cce4cb94bfc97e4dc3`；对应源码Tree：`ac8158c1ae32bac185081b9cb1f9fd4db348fb80`
+- 本次仅新增24份项目文档后的 `main` HEAD：`351ce4930fc1dc6d14f8e92915f4e51c94d742aa`。本次提交只新增 `docs/TECH-ISSUE-001/TECHNICIAN-READING-PACK/` 下文件，没有修改产品源码、测试、API、schema或参数。
 - 历史只读预研任务单中的 `77676e21...` 是较早基线，不是当前HEAD；本轮任务要求技术员重新刷新HEAD/Tree。
 - 实际部署Commit/Build ID仍须独立核实；不得用GitHub HEAD代替部署版本。
 - 当前授权仅为只读源码核验、实施拆分、测试准备和工时估算。
