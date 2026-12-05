@@ -1,0 +1,11 @@
+﻿决策,议题,用户选择,审批状态,锁定状态,本轮UX执行内容,未完成事项
+A4-01,G02 EXCEPTION / UNKNOWN_OUTCOME,A,PARTIALLY_APPROVED,NOT_LOCKED,六状态不变；EXCEPTION可恢复非终态；引擎管理；UI展示/发起请求；UNKNOWN_OUTCOME先核查回执，不盲重试,持续异常阈值、回执结构/存储、恢复对账OPEN
+A4-02,G03 指定独立测试订单取消,A,APPROVED,NOT_LOCKED,指定独立测试订单达到资格后用户明确确认；提交前复核未发货/未交付；未确认/未响应/无效确认时不取消、不挂起，CP03继续正常FIFO；取消与FIFO原子互斥；不新增OP09,取消函数、原子事务、幂等回执及程序测试仍未完成；A4-02补充审批已解决未确认分支业务选择
+A4-03,G03 两个完整模拟自然日,A,APPROVED,NOT_LOCKED,从accept_day起算；D18→D19/D20完整→最早D21 CP03 FIFO前检查,代码字段映射与边界测试待核
+A4-04,G04 RISK-04,A,PARTIALLY_APPROVED,NOT_LOCKED,同日CP03_POST；实际付费支出>0且付费来源实际承接订单=0时普通非阻断提示；不作因果/ROI判断,营销资金不足未执行分支字段缺失；当前main缺日级支出
+A4-05,G04 RISK-05,A,PARTIALLY_APPROVED,NOT_LOCKED,D23 OBS02及D30 SYS02/最终复核突出展示；期间P03只显示可核实分项；三组独立；未知不为0,currency_code/precision、不可变快照、OBS02代码时点差异OPEN
+A4-06,G01 快进目标耗尽,A,APPROVED,NOT_LOCKED,公开节点耗尽且无指定目标时回落D30；逐日完整执行；隐藏事项中断；用户主动继续；D30冻结不运行D31,当前main无快进目标选择/多日编排
+XFI-01,确认凭证有效窗口/撤回/次日重新确认,A,APPROVED,NOT_LOCKED,同一模拟日有效；CP03取消/FIFO闸门开始前可撤回；次日仍符合资格则基于当日可信状态重新预览并重新确认,逻辑行为已批准；具体字段/API/schema、撤回控件映射及持久凭证实现仍OPEN/UNKNOWN
+XFI-02 / D23,OBS02快照失败处理,A,APPROVED,NOT_LOCKED,同一D23快照持久化、完整性核验及读回成功前，不完成OBS02、不进行后续动态风险判断、不推进D24；不重跑已完成FIFO,snapshot store/identity/source-state/idempotent restore/readback技术能力未证明实现
+XFI-02 / D30,SYS02及REV01最终快照失败处理,A,APPROVED,NOT_LOCKED,D30不运行D31；同一D30最终快照恢复成功前，不完成SYS02及完整REV01；REV01引用同一D30 snapshot_id,快照存储、完整性核验、读回及绑定仍未证明实现；A4-05整体仍PARTIALLY_APPROVED
+XFI-03,取消事务确定失败且完整回滚后的FIFO,B,APPROVED,NOT_LOCKED,前序订单正常FIFO；目标订单到达队首时停止本轮剩余FIFO，后续订单不得越过；目标订单不显示取消成功,必须有权威回执证明完整回滚；真实事务/FIFO测试NOT_RUN；不得自动重试

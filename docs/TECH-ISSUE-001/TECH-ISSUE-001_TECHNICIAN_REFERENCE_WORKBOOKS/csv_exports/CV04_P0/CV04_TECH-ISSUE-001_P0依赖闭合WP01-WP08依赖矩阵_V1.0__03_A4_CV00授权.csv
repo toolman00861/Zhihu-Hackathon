@@ -1,0 +1,12 @@
+﻿类别,事项,状态,说明,下一步,限制
+A4,XFI-01确认窗口/有效期/绑定/迟到,OPEN,改变用户确认有效语义,CV00汇总后提交用户,无有效确认仍正常FIFO
+A4,XFI-02 D23 CP/OBS02门槛/快照失败,OPEN,影响正式观察节点和推进,CV00汇总后提交用户,不改变已知相对顺序
+A4,XFI-02 D30快照与SYS02/REV01,OPEN,影响最终冻结/复盘,CV00汇总后提交用户,失败策略不推定
+A4,XFI-03确定回滚后FIFO续行,OPEN,影响已确认取消失败后的订单,CV00汇总后提交用户,未知结果按A4-01查回执
+A4,OPEN-24 GMV/净GMV/履约率分母,OPEN,正式KPI定义,CV00汇总后提交用户,不新增状态/不删订单
+A4,A4-01异常阈值/恢复；A4-04未执行分支,PARTIALLY_APPROVED,两项仍为阶段性批准,CV00集中提交用户,不擅自补规则
+A4,普通用户取消扩展/修改已批规则,CHANGE REQUIRED,超出现有fixture范围或改变参数/FIFO,正式CHANGE + 用户A4,不得由CV04静默扩大范围
+CV00授权,WP01-08实施范围/分支/测试/回滚,NOT_AUTHORIZED,技术实施不改变已批业务规则时由CV00明确授权,CV00发出具体WP实施令,总体方案不等于代码授权
+CV00授权,fixture、operationId、receipt、snapshot、read model,NOT_AUTHORIZED,技术实现需A4语义先确定,CV00授权具体实现与责任人,CV04不选数据库/云产品
+CV00授权,RAG allowlist/检索过滤/索引核查,NOT_AUTHORIZED,收紧既有可见性边界的安全修复,CV00授权；CV06验证,不扩大模型可见范围
+条件性A4,基础设施/迁移/供应商选型,OPEN,若新增预算、敏感数据驻留、不可逆迁移或重大锁定,CV04比较候选；CV00提交用户,不自行采购或选型

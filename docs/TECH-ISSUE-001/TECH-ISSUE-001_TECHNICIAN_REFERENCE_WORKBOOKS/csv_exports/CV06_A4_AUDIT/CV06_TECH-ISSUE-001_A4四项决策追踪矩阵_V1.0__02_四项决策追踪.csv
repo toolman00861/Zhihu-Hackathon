@@ -1,0 +1,5 @@
+﻿决策,关键规则,CV-02证据/状态,CV-03证据/状态,CV-04证据/状态,CV-05证据/状态,CV-06判断,残余问题
+XFI-01,同日confirmationRef；CP03前可撤回；无效凭证正常FIFO；次日新预览/确认,A4SUP_TRANSITIONS 1-8；AC01-10；OPEN15/16,A4-CV03-01..06；离线PASS；程序NOT_RUN,§3.1-3.7；权威绑定/失效/闸门候选；未实施,V1.4 18行保留；撤回控件UX_GAP,PASS（语义）；OPEN（UX/政策/并发）,同日二次确认OPEN；accept_day/资格日测试缺口；撤回控件未映射
+XFI-03,确定失败且完整回滚；前序FIFO；目标队首停止；后续不越过,A4SUP_TRANSITIONS XFI-03 1-4；AC11-15,A4-CV03-07..13；离线PASS；程序NOT_RUN,§4；目标队首停止及资源保留候选；未实施,目标队首停止文案；不显示取消成功,PASS（语义）；BLOCKED（实现）,WP03 fixture/事务/CAS/资源引用/权威回执缺失
+D23,取消检查→FIFO→D23 snapshot→动态风险；失败不OBS02/风险/D24；恢复同一快照,A4SUP_TRANSITIONS D23 1-4；AC16-18；OPEN11/17,A4-CV03-14..17；内存离线模型PASS；程序NOT_RUN,§5；snapshot identity/hash/readback候选；精确CP OPEN,历史快照暂不可读取候选；不可用latestState,PASS（业务语义）；BLOCKED（能力）,WP05 snapshot store、run_id/state_version、hash、读回及CP挂点
+D30,D30业务完成停表；快照成功后SYS02/REV01；不D31,A4SUP_TRANSITIONS D30 1-4；AC19-20；OPEN12/18,A4-CV03-18..21；内存离线模型PASS；程序NOT_RUN,§6；同一snapshot_id绑定REV01候选；未实施,D30最终复核待完成候选；不展示完整成功,PASS（业务语义）；BLOCKED（能力）,WP05最终快照持久化、settle拆分、SYS02/REV01绑定

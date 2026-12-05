@@ -1,0 +1,13 @@
+﻿主题,CV00正式审批,CV02 V1.1,CV03模型V1.0,CV04 main/V1.1,CV05 UX V1.2,CV06审计V1.0,V1.2 CV04判断,状态/未决
+OBS02日期,D23 OBS02正式节点,D23观察节点；交付不是定义,D23历史代理来自CP03_POST，不是独立快照,runCP01首次交付触发OBS02,正式D23文案；记录代码差异,AUD-A4-05 FAIL_STATIC,日期触发与交付事实分离；D23激活OBS02,NOT_IMPLEMENTED / OPEN_ALIGNMENT
+D23快照,D23不可变原日末快照,要求不可变snapshot与latestState分离,历史状态点无独立OBS02记录,无snapshot实体/store,缺失时显示暂不可读取,AUD-A4-05B BLOCKED,建立独立D23 snapshot；不以代理替代,PROPOSED / BLOCKED
+D30快照,D30 SYS02/最终复核,D30最终快照/冻结,历史CP03_POST仅代理,settle()冻结当前state无快照,D30 final snapshot候选,AUD-A4-05B BLOCKED,建立独立D30 snapshot；不运行D31,PROPOSED / BLOCKED
+CP03相对顺序,遵循既有CP契约,接单→取消/确认→FIFO→日末快照→动态风险判断,RISK-04点CP03_POST；D23/D30代理来自CP03_POST,当前runCP03含接单/FIFO，无快照,CP03 PRE/POST候选,快照未实现,相对顺序可追踪；精确CP代码及CP03_POST内部顺序未唯一确定,OPEN / NEEDS_CV00_COORDINATION
+D30 freeze顺序,D30当日完成后冻结，不运行D31,SYS02/最终复核,D30历史代理为CP03_POST,settle()在advance的CP03后运行,D30 final snapshot候选,无持久快照,snapshot相对settle/SYS02冻结先后未唯一确定,OPEN / NEEDS_CV00_COORDINATION
+immutable/latestState,历史快照不可变；latestState独立,append-only,模型建议snapshot/latestState分离,SimProvider只有sessionStorage current state,缺历史快照不以latestState替代,无snapshot store,append-only snapshot+可变latestState分离,PROPOSED / NOT_IMPLEMENTED
+快照幂等,不可覆盖历史,重复保存幂等,建议snapshot_id/run/day/checkpoint,无snapshot key,未实现,NOT_RUN/BLOCKED,同key同hash返回原件；异hash冲突拒绝,PROPOSED / OPEN
+run_id/state_version,快照需可追溯,建议字段,run_id/snapshot_id/state_version建议,SimState无run_id；version=3是结构版本,字段依赖缺口,生产实现BLOCKED,run_id及单调state_version须独立,OPEN
+库存字段,仓内/预留/可售/不可售/在途分组,未知不为0,warehouse/reserved/sellable/non_sellable/inbound,onHand/reserved/inbound；sellable()客户端派生,前端只读权威sellable,XCF-02生产BLOCKED,客户端helper不得成为权威snapshot sellable,UNKNOWN / BLOCKED
+币种精度,缺币种精度不汇总,逐记录币种/精度,receivable按币种；生产NOT_COMPUTABLE,CNY聚合字段/无逐行元数据,amount_minor+currency_code+scale,AUD-A4-04/05 BLOCKED,缺字段UNKNOWN，不跨币种相加,OPEN / NOT_COMPUTABLE
+历史缺失,不得用代理替代,独立snapshot,910点无OBS02/SYS02,当前无snapshot,显示暂不可读取,AUD-A4-05B BLOCKED,明确D23/D30 unavailable文案,PROPOSED UX
+快照写入失败,未定义,未明确,未明确,无实现,未明确,NOT_RUN,不以代理补位；是否阻断推进由CV00明确,OPEN / NEEDS_CV00_COORDINATION

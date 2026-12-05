@@ -1,0 +1,11 @@
+﻿编号,建议严重度,状态,简述,依据,关闭/复测要求
+AUD-A4-001,P2,OPEN,同日撤回后是否允许再次确认未定义,CV02-A4-OPEN-15；CV04 §3.5,CV-00协调；如改变批准语义须A4
+AUD-A4-002,P1,BLOCKED,撤回与CP03闸门并发串行化无实现/事务证据,CV04 §3.5；WP03,授权后CAS/事务并发测试
+AUD-A4-003,P1,UX_GAP / OPEN,撤回操作未映射到原18项交互明确控件,CV05 V1.4；CV02 OPEN14/16,CV05候选映射；不得新增交互ID
+AUD-A4-004,P2,BLOCKED,A402-T03/G03-T06历史预期需拆分取消副作用与正常FIFO副作用,CV06测试计划V1.0；CV03旧模型V1.0,追加测试预期，保留历史ID/原件
+AUD-A4-005,P2,OPEN,CV03凭证绑定测试未分别覆盖accept_day/资格日变化,CV04 §3.2；CV03 A4-CV03-06,新增边界断言，真实程序后复测
+AUD-A4-006,P2,OPEN,A4-CV03-04 CSV state unchanged措辞可能误读整个CP03,CV03 CSV与03_XFI01工作表,澄清取消专属零副作用与正常FIFO效果
+AUD-A4-007,P1,BLOCKED,D23 snapshot store、run_id/state_version/hash/readback/CP挂点缺失,CV04 §5；WP05；CV02 OPEN11/17,实现后执行失败/恢复/幂等/不重跑FIFO测试
+AUD-A4-008,P1,BLOCKED,D30最终快照及SYS02/REV01同snapshot绑定未实现,CV04 §6；WP05；CV02 OPEN12/18,实现后验证不D31、不重跑D30、同snapshot绑定
+AUD-A4-009,P1,BLOCKED,WP03 fixture、CAS/事务、资源引用及权威operation receipt缺失,CV04 §9.1；WP03,独立fixture、原子写集、回滚/并发测试
+AUD-A4-010,P2,OPEN / CONFLICT,OPEN-22/24及FIN-FINAL原始来源缺口仍影响参数/KPI测试,CV02 OPEN register；CV03 receipt,保留冲突及原始缺文，取得权威来源后再核

@@ -1,0 +1,5 @@
+﻿分支,取消结果,cancel_effects,FIFO效果,财务/库存影响,禁止误读,审批状态
+未确认/未响应/无效确认,取消未提交,0,按既有FIFO继续,正常FIFO可扣履约费/出库/转在途,无取消凭证/净GMV调整,APPROVED / NOT_LOCKED
+明确确认且复核通过,取消提交成功,释放该单SKU预留及履约预留一次,目标订单排除FIFO,现金不变；仓内实物不变；净GMV扣减,不确认收入/退款/未发货COGS,APPROVED / NOT_LOCKED；程序NOT_RUN
+明确确认但事务失败并回滚,取消未提交,0；所有取消写集回滚,后续FIFO路径未定,继续FIFO/跳过目标/中止CP03结果不同,不得自动选项,OPEN / A4 DECISION REQUIRED
+提交结果UNKNOWN_OUTCOME,结果未知,不可推定0或成功,查询原operationId；核查前阻断相关写入/推进,不得盲重试,与未确认及已知回滚分开,A4-01 APPROVED / NOT_LOCKED

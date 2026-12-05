@@ -1,0 +1,10 @@
+﻿既有测试ID,既有场景,本轮批准后预期增量,当前状态
+G05-T03,D23 CP03 FIFO完成后到达快照候选点,仍须先完成当日FIFO再捕获D23源状态；精确CP03子阶段/CP03_POST挂点仍OPEN,BLOCKED
+G05-T04,D23快照保存后latestState变化,D23 immutable snapshot不得随latestState变化；失败恢复仍引用同一快照身份,BLOCKED
+G05-T05,同run/day/checkpoint及相同hash重复保存,返回同一快照；不重复写入；恢复/读回继续原快照,BLOCKED
+G05-T06,同run/day/checkpoint但不同hash,拒绝覆盖并记录冲突；不得生成替代D23/D30快照,BLOCKED
+G05-T07,D30当日业务完成及最终冻结,D30业务完成后停止时间；同一最终快照保存/核验/读回成功前不完成SYS02/完整REV01；不运行D31,BLOCKED
+G05-T08,D23/D30独立快照不存在,显示暂不可读取；不得用latestState或CP03_POST代理替代；D23/D30失败闸门按批准策略阻断,NOT_RUN
+G05-T12,CP03_POST历史代理被尝试当作OBS02/SYS02快照,拒绝代理替代；记录代理来源,NOT_RUN
+G05-T13,快照写入失败,D23：OBS02不完成、不做动态风险判断、不推进D24；D30：SYS02不完整成功、不生成/发布完整REV01；恢复同一快照身份,BLOCKED
+G01-T07,D30结束,D30当日业务完成后冻结，不运行D31；快照恢复不得重新运行D30业务,NOT_RUN

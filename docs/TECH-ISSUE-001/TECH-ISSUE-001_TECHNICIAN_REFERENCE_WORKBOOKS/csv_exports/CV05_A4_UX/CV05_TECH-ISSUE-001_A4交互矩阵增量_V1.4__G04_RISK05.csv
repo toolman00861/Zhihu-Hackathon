@@ -1,0 +1,23 @@
+﻿分组/时点,候选字段/展示,证据状态,限制
+库存资产,逐SKU分别列示warehouse_qty、reserved_qty、sellable_qty、non_sellable_qty、inbound_qty；金额字段另需currency_code/minor_unit_scale,CV03离线TEST数据可核部分数量；non_sellable_qty UNKNOWN；CV04 main有onHand/reserved/inbound/avgCost；sellable为onHand-reserved派生,reserved是warehouse子集；无独立权威sellable_qty且non_sellable未知时显示“暂不可计算/数据不足”；non_sellable显示“未知/尚未核实”
+未完成业务/履约,待发货/已发货未交付订单数、履约在途数量/成本及履约资金预留,CV03离线订单状态可核；其他业务义务仅部分可推导,履约资金预留是锁定资金备忘项，不是现金或额外资产；在途成本须币种/精度明确且不得与仓内成本重复
+待结算权益,已交付未到账订单数及按币种分组的净待结算金额,订单数可离线核；生产逐记录currency_code/minor_unit_scale缺失,待结算不是现金；金额缺币种/精度时不显示合计，不跨币种相加
+币种/精度,通用amount_minor + currency_code + minor_unit_scale；TEST-V1内部CNY cents,生产逐订单/逐账本币种及最小单位精度缺失,按币种分组；缺任一字段显示金额暂不可判断/暂不可汇总，不固定CNY、不显示0、不跨币种合计
+P03期间,现有风险区域仅显示当前可核实分项,latestState候选,不在每个CP03重复突出提示
+D23,D23正式OBS02：适用取消检查→FIFO→捕获D23原日末不可变快照→动态风险判断；失败时同一D23快照成功持久化、完整性核验及读回前不完成OBS02、不进行后续动态风险判断、不推进D24,A4追加审批V1.1：D23失败=A，APPROVED / NOT_LOCKED；当前main无持久不可变snapshot store，真实测试NOT_RUN,只恢复同一快照身份/同一D23源状态，采用可验证幂等；不重跑已完成FIFO；无法证明源状态时BLOCKED；不得用latestState/CP03_POST代理
+D30,D30当日业务完成→捕获/保存最终D30快照→完整性核验/读回→SYS02冻结→REV01引用同一snapshot_id；失败时不完成SYS02/完整REV01且不运行D31,A4追加审批V1.1：D30失败=A，APPROVED / NOT_LOCKED；当前main无独立D30最终快照，真实测试NOT_RUN,只恢复同一快照身份/同一D30源状态；不重跑D30业务；无法证明源状态时BLOCKED；不得用latestState/CP03_PRE/POST代理
+未知数据,金额/币种/精度/库存字段/独立历史快照缺失,UNKNOWN / NOT_COMPUTABLE,未知不显示为0；历史快照缺失时不使用latestState或CP03_POST代理替代
+禁止项,资源占用总额、综合风险分、统一阈值、惩罚扣款,不展示,三组数据独立
+不可售库存,non_sellable_qty,正式字段未核实；UNKNOWN / OPEN,显示“未知/尚未核实”；不得补0；不得无条件使用warehouse=reserved+sellable
+仓内成本池,warehouse_cost；成本池包含reserved库存,TEST-V1离线可核；生产币种/精度仍需逐记录元数据,预留库存不重复计价；缺币种/精度不显示金额合计
+履约资金预留,fulfillment_reserve / reserve_cents,TEST口径可核；属于锁定资金备忘项,不是现金收入或额外资产；不并入库存资产或待结算权益总额
+历史快照证据,910个历史状态点无OBS02/SYS02独立行；D23/D30 CP03_POST仅为代理；main无append-only快照存储,OFFLINE_PROXY_ONLY / main NOT_IMPLEMENTED,不得冒充正式快照；按正式D23/D30节点展示；无独立快照时显示对应不可读取文案，不用latestState或CP03_POST代理
+在途成本,transit_cost / cogs,TEST离线可计算；生产金额元数据缺口,仅当锁定成本、币种及精度明确时显示；不与仓内成本重复
+OBS02触发边界,正式D23公开观察节点；不是首次交付触发,CV-00正式规则；CV-04 V1.1静态代码差异,UX按D23表达；首次交付触发属于实现差异，保持OPEN，不改写正式节点
+快照缺失文案,D23历史快照暂不可读取；D30最终快照暂不可读取,CV-03 910状态点无独立OBS02/SYS02行；CV-06 A405-T04 NOT_RUN,不得以latestState或CP03_POST代理替代；未知不显示为0
+D23失败状态,D23历史快照暂不可读取；OBS02未完成、不可确认；后续动态风险判断未执行；D24暂不推进。,保存/完整性/读回任一失败均触发；恢复同一快照,不重跑已完成FIFO；同一源状态不可证明时BLOCKED
+D23恢复成功,同一D23快照持久化、完整性核验、读回成功后，方可继续动态风险判断及D24。,同一snapshot身份/同一源状态,不以代理状态补造历史快照
+D30失败状态,D30经营已完成，最终复核待完成；SYS02未完成；完整REV01尚未生成或发布；经营时间停止，不运行D31。,保存/完整性/读回任一失败均触发；保留D30源状态,不重跑D30业务；同一源状态不可证明时BLOCKED
+D30恢复成功,同一D30快照保存、核验、读回成功后才完成SYS02；REV01引用同一D30 snapshot_id。,同一snapshot身份/同一源状态,不运行D31，不以latestState/CP03_PRE/POST代理
+D23恢复处理中显示条件,仅当可信系统明确返回同一D23快照正在恢复/核验时，显示“同一D23快照恢复处理中”；否则只显示“D23历史快照暂不可读取”。,恢复状态本身必须来自可信系统,不得由UI根据快照缺失自行推断恢复已经开始
+D30恢复处理中显示条件,仅当可信系统明确返回同一D30快照正在恢复/核验时，显示“同一D30最终快照恢复处理中”；否则只显示“D30最终快照暂不可读取/最终复核待完成”。,恢复状态本身必须来自可信系统,不得由UI根据快照缺失自行推断恢复已经开始

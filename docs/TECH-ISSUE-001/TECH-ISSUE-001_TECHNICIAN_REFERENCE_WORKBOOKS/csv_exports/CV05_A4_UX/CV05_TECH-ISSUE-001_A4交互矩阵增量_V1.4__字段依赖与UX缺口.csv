@@ -1,0 +1,31 @@
+﻿关联,字段/能力,证据状态,UX处理,缺口/限制
+A4-01,六状态TaskStatus,EXISTING（静态）,保留六状态标签,未发现可靠EXCEPTION转换/恢复服务
+A4-01,operationId / 持久回执,PROPOSED / UNKNOWN,UNKNOWN_OUTCOME先查原回执，不盲重试,稳定ID、回执结构/存储、恢复对账OPEN
+A4-02/03,Order.day / status / id / sku,Order.day / status / id / sku EXISTING（静态）；day→accept_day为候选映射；无cancelled status/Order.version/fixtureId,显示权威订单信息；未确认/未响应/无效确认时不取消、不挂起，CP03正常FIFO；已发货/已交付不显示取消候选,取消函数、取消凭证、订单版本、fixture隔离及原子事务仍OPEN；Order.day映射未核实前不得当作权威accept_day
+A4-02/03,取消确认控件,V1.2既有确认候选；当前程序未发现专用控件,沿用既有订单详情中的“明确确认取消”候选，不新增按钮/页面/交互ID；仅资格成立且权威状态未发货/未交付时可用,UX_GAP仍在；不是已实现UI控件；状态未知/已发货/已交付时隐藏或禁用
+A4-02/03,取消与FIFO原子互斥,PROPOSED,仅指定独立测试订单；提交前复核,当前main无原子取消事务
+A4-04,日级实际付费支出,CV03 A4离线公式/字段可核；当前main缺日级支出快照，来源字段仅部分可派生,同日CP03_POST；金额逐记录须currency_code及minor_unit_scale；缺失显示UNKNOWN/NOT_COMPUTABLE,TEST-V1 CNY cents仅内部口径；不固定CNY、不跨币种合计；来源标签不证明因果
+A4-04,paid-source accepted orders,CV03 A4离线公式/字段可核；当前main缺日级支出快照，来源字段仅部分可派生,同日CP03_POST；金额逐记录须currency_code及minor_unit_scale；缺失显示UNKNOWN/NOT_COMPUTABLE,TEST-V1 CNY cents仅内部口径；不固定CNY、不跨币种合计；来源标签不证明因果
+A4-04,营销未执行原因字段,NOT_COMPUTABLE,不显示为已确认风险事实,缺planned_budget/attempted/execution_failed/reason
+A4-05,库存/订单/待结算字段,CV03离线字段部分可核；CV04 main有onHand/reserved/inbound/avgCost；无独立权威sellable_qty，non_sellable_qty UNKNOWN,三组独立；仓内/预留/可售/不可售/在途逐项展示；可售无权威字段时暂不可计算/数据不足,reserved是warehouse子集；不使用warehouse-reserved或onHand-reserved推导；缺字段不推导金额/比例/风险
+A4-05,currency_code / precision,逐订单/逐账本currency_code/minor_unit_scale缺失；TEST-V1 CNY cents仅内部复算,amount_minor逐记录币种/精度完整才显示；按币种分组，不跨币种合计,缺失显示UNKNOWN/NOT_COMPUTABLE，不显示0，不固定CNY
+A4-05,D23/D30 immutable snapshot,910历史状态点无OBS02/SYS02独立行；D23/D30 CP03_POST仅代理；main无不可变快照实体；OBS02首次交付触发,D23正式OBS02/D30 SYS02分别展示独立快照；无快照显示“D23历史快照暂不可读取”/“D30最终快照暂不可读取”,不得用latestState或CP03_POST代理冒充；当前main首次交付触发与D23正式节点存在静态差异，OPEN
+A4-05,OBS02正式D23与代码触发,CONFLICT / IMPLEMENTATION GAP,UX按正式D23表达并标注代码差异,当前main由delivered>0触发
+A4-06,公开节点快进目标/编排器,PROPOSED / main NOT_FOUND,现有推进控制回落D30,当前advanceBlocker只检查D01/D02；D02与D08门控未对齐；节点注册表/隐藏事件中断未实现
+G05,售后状态字段,候选只读,四阶段显示本案例未启用,不新增售后按钮/页面/OP/任务/事件/账本
+A4-02/03,fixtureId / Order.version / cancelled status,PROPOSED / main NOT_IMPLEMENTED,仅指定独立测试订单；确认前后状态复核,fixture隔离、订单版本、取消状态和回执未实现
+A4-05,OBS02/SYS02独立快照行,910历史状态点无OBS02/SYS02独立行；D23/D30 CP03_POST仅代理；main无不可变快照实体,无独立快照显示“D23历史快照暂不可读取”/“D30最终快照暂不可读取”,不得用latestState或CP03_POST代理冒充正式快照；OBS02交付触发与D23日期存在差异
+A4-05,non_sellable_qty,CV03 A4：non_sellable_qty缺失/UNKNOWN；CV04 main无独立权威sellable_qty字段,non_sellable显示未知/尚未核实；无权威sellable时显示暂不可计算/数据不足,不得补0；不得以warehouse-reserved或onHand-reserved推导；不使用无条件等式
+A4-05,fulfillment_reserve,OFFLINE_VERIFIED / TEST口径,作为锁定资金备忘项单独说明,不是现金收入或额外资产
+A4-06,D01/D08/D13/D23节点注册表,PROPOSED / main NOT_IMPLEMENTED,既有推进控制显示下一节点/回落D30,advanceBlocker仅检查D01/D02；D02/D08门控差异
+A4-02/03,用户未确认/未响应/无效确认分支,CV-00补充审批：APPROVED / NOT_LOCKED,不执行取消、不建立挂起状态；CP03继续正常FIFO；文案明确正常FIFO可能改变订单/履约数据,CV-03 G03-T06、CV-04 V1.1及CV-06 V1.0早于补充审批；只作历史时点记录，CV-00统一协调模型/技术表述
+XFI-01,confirmation validity / simulated_day / CP03 gate,业务行为APPROVED / NOT_LOCKED；具体字段/服务UNKNOWN,显示同一模拟日有效且截止CP03取消/FIFO闸门开始前；不设置未经批准的秒级超时,模拟日、闸门状态权威来源及持久凭证未证明实现
+XFI-01,confirmation logical binding,逻辑约束APPROVED；run/fixture/order/accept_day/preview/order-version字段PROPOSED或UNKNOWN,旧凭证在run/fixture/order/日期/资格/状态版本/预览依据变化时不得提交,A4批准逻辑绑定，不批准具体schema/API/字段名
+XFI-01,withdraw/revoke confirmation,业务行为APPROVED / NOT_LOCKED；操作控件映射UX_GAP / OPEN,撤回只使凭证失效；不提交取消命令，不改变订单/SKU预留/履约资金预留,原18项无可确认专用撤回控件；不将“返回”重解释为撤回；不新增按钮/ID
+XFI-01,next-day re-preview,业务行为APPROVED / NOT_LOCKED；当日状态/预览服务UNKNOWN,次日仍符合资格时，基于当日可信状态重新预览并重新明确确认；旧凭证不可复用,不得复用旧preview/旧凭证；不得由前端计算资格
+XFI-01 / SAVE,operationId lifecycle,实际取消命令提交后才存在；稳定ID/持久回执PROPOSED / UNKNOWN,预先确认及撤回不创建取消operationId；UNKNOWN_OUTCOME只查询原ID,确认凭证与交易operationId不得混为一物
+XFI-03,rollback proof / FIFO head stop,业务行为APPROVED / NOT_LOCKED；真实事务/队列控制未实现或未测试,前序订单正常FIFO；目标订单到队首时停止本轮剩余FIFO,需权威回执证明完整回滚；队列游标/停止回执字段UNKNOWN；不新增状态
+XFI-02 / D23,D23 snapshot identity + source state,恢复同一快照/源状态行为APPROVED / NOT_LOCKED；技术字段PROPOSED,只读显示同一快照恢复状态；不重跑已完成FIFO,snapshot_id/source_state_version等非现有字段证明；幂等恢复未测试
+XFI-02 / D23,D23 persistence/integrity/readback gate,失败处理A APPROVED / NOT_LOCKED；实现UNKNOWN / NOT_IMPLEMENTED,OBS02不完成/确认；动态风险判断不执行；D24等待,保存/核验/读回任一失败均阻断；源状态无法证明时BLOCKED
+XFI-02 / D30,D30 snapshot identity + source state,恢复同一快照/源状态行为APPROVED / NOT_LOCKED；技术字段PROPOSED,D30业务不重跑；只读恢复/最终化待完成,snapshot_id/source_state_version等非现有字段证明；幂等恢复未测试
+XFI-02 / D30,SYS02/REV01 same-snapshot binding,业务约束APPROVED / NOT_LOCKED；绑定能力UNKNOWN / NOT_IMPLEMENTED,快照恢复成功前不完成SYS02/完整REV01；REV01引用同一D30 snapshot_id,失败时不运行D31；不以latestState/CP03_PRE/POST代理

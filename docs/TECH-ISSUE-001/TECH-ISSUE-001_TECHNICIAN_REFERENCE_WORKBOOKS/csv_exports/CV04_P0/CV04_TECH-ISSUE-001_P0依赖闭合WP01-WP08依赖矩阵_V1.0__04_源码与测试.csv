@@ -1,0 +1,10 @@
+﻿项目,值/状态,事实或限制
+GitHub HEAD,c3f42572cfb9fb274553e7cce4cb94bfc97e4dc3,main当前参考，不是部署Commit
+Tree,ac8158c1ae32bac185081b9cb1f9fd4db348fb80,递归读取truncated=false
+经营核心源码,Blob SHA见报告第3.2节,取消/快照/权威状态仍未实现
+Agent API,"/health, /agent/report, /agent/draft",日报/草案服务，不是权威经营引擎
+RAG,OPEN / SECURITY_REVIEW,doc/*.md全量顶层导入，无显式allowlist；Chroma实际内容UNKNOWN
+CloudBase部署,DEPLOYED_BUILD_UNKNOWN,原CV09任务继续
+独立测试环境/轮次,UNKNOWN / BLOCKED,无run_id/隔离/重置责任证据
+Build/Lint/Smoke/UI/API/DB/E2E,NOT_RUN,本轮只读静态核验
+代码/API/schema/DB/部署修改,NOT_PERFORMED,未修改

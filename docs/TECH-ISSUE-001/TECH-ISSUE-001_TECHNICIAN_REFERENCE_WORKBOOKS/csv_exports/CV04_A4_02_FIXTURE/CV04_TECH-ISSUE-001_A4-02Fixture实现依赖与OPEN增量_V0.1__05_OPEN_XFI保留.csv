@@ -1,0 +1,16 @@
+﻿编号,事项,本轮状态,本轮增量,关闭条件/权限
+CV04-OPEN-22,标准TEST-V1路径可达性,OPEN,增加orderCap来源冲突与D21合成fixture规格；不证明自然可达,隔离fixture实现及独立测试证据
+CV04-OPEN-23,D23 OBS02/快照时点,OPEN / OUT_OF_SCOPE,不重新设计A4-05,后续专项
+CV04-OPEN-24,取消事实读取模型一致性,OPEN / OUT_OF_SCOPE,不定GMV/netGMV/履约率分母,A4决定及统一投影实现
+XFI-01,确认入口与FIFO序列化时点,OPEN,Fixture需要有效确认绑定与FIFO前闸门,CV00协调/A4语义/后续实现
+XFI-02,D23/D30精确CP边界/快照失败策略,OPEN / OUT_OF_SCOPE,不处理A4-05,后续A4-05专项
+XFI-03,取消事务确定失败/整体回滚后的FIFO处理,OPEN / BLOCKED / NEEDS_DECISION,T12不设定FIFO预期,用户A4决定
+XFI-04,取消事实权威表示,OPEN,当前源码无取消事实,技术设计+CV00授权
+XFI-05,订单级SKU与履约资金资源引用,OPEN / BLOCKED,当前仅聚合reserved/fulfillReserveCny,技术设计+CV03核算+CV00授权
+XFI-06,operationId与权威持久化回执,OPEN / BLOCKED,当前无持久回执；CV03为离线/内存模型,A4-01剩余语义+CV00授权
+XFI-07,权威库存字段/不可变快照/币种精度,OPEN / UNCHANGED,不借用A4-05重新设计,CV00协调
+XFI-08,D23正式OBS02与当前代码触发差异,OPEN / UNCHANGED,不处理,后续专项
+XFI-09,跨专业输入版本时差,OPEN / UNCHANGED,本轮使用当前main c3f42572...,CV00统一基线协调
+XFI-10,CV04 V1.2重复章节编号,OPEN / NON_BLOCKING,不重做/不覆盖V1.2,CV00决定是否修订文档
+XFI-11,CV05 V1.3工作簿结构变化及历史保护,OPEN / UNCHANGED,不处理,CV07/CV00
+XFI-12,CV07归档副本状态,UNCHANGED / NEW_DELIVERY_PENDING_RECEIPT,沿用最新正式回执；不重跑既有29/29与ADD-01 5/5,CV07核验本轮新文件

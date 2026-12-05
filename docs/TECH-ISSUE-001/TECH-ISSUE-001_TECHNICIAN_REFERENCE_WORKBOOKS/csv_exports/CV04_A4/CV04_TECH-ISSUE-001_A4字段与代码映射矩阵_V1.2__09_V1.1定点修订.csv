@@ -1,0 +1,11 @@
+﻿修订ID,领域,字段/边界,V1.0状态,V1.1技术设计,依据,状态/限制
+ERR-01,RISK-04,actual_paid_spend,actual_paid_spend_cny,actual_paid_spend_minor + actual_paid_spend_currency_code + actual_paid_spend_minor_unit_scale,CV-03工作簿03_R04公式口径；公式报告§4,PROPOSED；不是代码实现
+ERR-02,RISK-04,planned_budget,planned_budget_cny,planned_budget_minor + planned_budget_currency_code + planned_budget_minor_unit_scale,CV-03工作簿03_R04公式口径；字段缺口清单§3,仅资金不足未执行独立分支；NOT_COMPUTABLE/OPEN直至CP02_PRE证据完整
+ERR-03,RISK-04,currency grouping,未明确,按day + currency_code + minor_unit_scale分组；仅组内求和,CV-03工作簿03_R04公式口径；字段缺口清单§2,不得跨币种/跨精度相加；不新增汇率换算
+ERR-04,RISK-04,TEST-V1 CNY cents,金额字段固定CNY命名易误用,明确标注TEST_ONLY，不是生产默认,CV-03工作簿03_R04公式口径；公式报告§4,不改变TEST-V1数据
+ERR-05,RISK-05,warehouse_qty,onHand/on_hand_qty混合表述,统一技术映射名warehouse_qty；来源为当前onHand；包含reserved,CV-03工作簿05_R05字段与分组,PROPOSED快照映射
+ERR-06,RISK-05,reserved_qty,reserved已存在但子集关系未完整表达,warehouse_qty子集，不得重复相加,CV-03工作簿05_R05字段与分组,保持当前业务口径
+ERR-07,RISK-05,sellable_qty,可能被误解为warehouse_qty-reserved_qty,权威来源优先；没有权威值且不可售字段未知则UNKNOWN/NOT_COMPUTABLE,CV-03工作簿05_R05字段与分组；字段缺口清单§4,不作无条件推导
+ERR-08,RISK-05,non_sellable_qty,未在CV-04矩阵中单列,明确UNKNOWN/缺失，候选字段，不默认0,CV-03工作簿05_R05字段与分组；字段缺口清单§4,生产schema未核实
+ERR-09,RISK-05,conditional derivation,公式边界不充分,仅schema/可信数据证明无不可售类别且口径一致时，条件性warehouse-reserved,CV-04定点修订任务书；CV-03证据,不得写成无条件公式
+ERR-10,scope,WP/审批/代码,V1.0状态,不变；不生成任务拆分V1.1,CV-04定点修订任务书V1.0,A4审批状态不变；代码与程序测试未执行

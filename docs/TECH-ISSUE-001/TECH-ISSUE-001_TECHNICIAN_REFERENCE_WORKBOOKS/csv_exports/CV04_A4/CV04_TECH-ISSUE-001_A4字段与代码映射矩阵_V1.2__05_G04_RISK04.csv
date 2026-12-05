@@ -1,0 +1,10 @@
+﻿序号,字段/步骤,当前事实,目标设计,状态,依赖
+1,marketingSpendCny,当前累计营销支出,保留既有累计字段，但不得作为生产端同日金额字段,EXISTING,不能替代逐账本同日金额与币种/精度
+2,actual_paid_spend_minor,无生产逐日/逐币种字段；CV-03从marketing账本负cash_delta_minor计算,按day、currency_code、minor_unit_scale分组，组内汇总实际支出最小货币单位整数,PROPOSED,不得跨币种/精度组相加
+3,actual_paid_spend_currency_code,当前无逐账本币种字段,每笔实际支出必须绑定权威币种代码,PROPOSED,缺失即UNKNOWN/NOT_COMPUTABLE；不默认CNY
+4,actual_paid_spend_minor_unit_scale,当前无逐账本精度字段,每笔实际支出必须绑定最小单位精度,PROPOSED,缺失或冲突即UNKNOWN/NOT_COMPUTABLE
+5,planned_budget_minor + currency_code + minor_unit_scale,无结构化计划预算金额/币种/精度,仅用于资金不足未执行独立分支,PROPOSED,不进入RISK-04主分支触发公式；须可信CP02_PRE记录
+6,paid_source_accepted_order_count,orders可按day/source筛选,统计同日M02/M03来源且成功承接的distinct订单,EXISTING可派生 / PROPOSED快照,M01及EV-M01排除；不代表因果增量
+7,same-day trigger,CV-03 A4主分支已批准；程序未实现,complete(d) AND paid orders=0 AND 至少一个有效同日币种/精度组实际支出>0,PROPOSED,CP03_POST普通非阻断提示；不新增阈值/归因
+8,data_completeness / missing_reason,当前无结构化完整性/缺失原因字段,明确标记完整性及缺失/冲突原因,PROPOSED,数据质量字段；缺失不按0
+9,TEST-V1 currency,TEST-V1使用CNY cents,只标记为测试数据单位,TEST_ONLY,不得固化为生产币种或精度

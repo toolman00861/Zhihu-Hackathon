@@ -1,0 +1,8 @@
+﻿编号,状态,事实/现行规则,技术候选,A4决定,CV-00实施授权,保护边界
+XFI-01,OPEN / NEEDS_A4_DECISION,无有效确认不取消/不挂起/不等待，CP03正常FIFO（已批准）,CP03前预览确认；凭证绑定run/fixture/order/资格日/版本；闸门仅读取有效凭证,确认窗口、有效期、绑定对象、过期/迟到处理,语义批准后实现凭证、确认接口、闸门校验、回执,不得在CP03内等待；不新增挂起状态
+XFI-02 / OPEN-23,OPEN / NOT_IMPLEMENTED,FIFO后→日末快照→动态风险的相对顺序已知；精确CP与失败策略OPEN,D23快照捕获/持久化/成功回执后再展示；D30快照与SYS02/REV01顺序候选,D23 CP/OBS02门槛/失败策略；D30冻结与REV01顺序,实现snapshot store/hash/幂等/read receipt/run_id/state_version,不得以latestState或CP03_POST代理
+XFI-03,OPEN / NEEDS_A4_DECISION,确定回滚与未知结果不同；未知结果按A4-01查询原operationId,回滚后正常FIFO/仅跳过目标单/阻断CP03三种候选,确定失败整体回滚后的目标订单及其他订单续行,批准后实现回滚/回执/互斥/恢复,不推断自动重试/自动继续/全局暂停
+CV04-OPEN-22,OPEN / FIXTURE_DEPENDENCY,orderCap=30、shipPerDay=30、初始orders=[]；标准路径不自然形成跨日积压,在指定隔离fixture建立测试订单及独立run_id/fixture_id,普通用户取消扩展需CHANGE+A4；fixture范围沿用A4-02,授权fixture工具、隔离、重置及责任角色,不得改orderCap/shipPerDay/accept_day+3/FIFO
+CV04-OPEN-24,OPEN / READ_MODEL_AND_KPI_DECISION,订单/物流/待发货/GMV/履约率按现有OrderStatus/orders读取,独立追加式取消事实；所有投影统一识别；保留原始订单,累计GMV/净GMV/履约率分母/订单展示口径,口径批准后实现记录、投影、资源引用及原子写集,不新增OrderStatus；不删除原单
+SEC-RAG-01,OPEN / SECURITY_REVIEW,doc/*.md默认导入无allowlist；检索结果进入提示；Chroma内容UNKNOWN,导入与检索双allowlist；核查/重建派生Chroma；隐藏内容测试,不得扩大内部资料可见范围；若要暴露需另批,CV-00授权安全修复、索引核查/重建及CV06测试,条件性代码路径风险，不是已确认泄露
+CV09-DEMO,既有任务沿用,部署身份/Work访问/独立轮次/重置仍待证据,继续原任务，不创建重复任务,部署/访问控制变更另行审批,CV-00协调部署管理员及CV09,GitHub HEAD不等于部署Commit

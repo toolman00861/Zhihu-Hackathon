@@ -1,0 +1,4 @@
+﻿场景,现金CNY,履约预留CNY,可用资金CNY,仓内数量,SKU预留数量,仓内成本CNY,在途数量,在途成本CNY,待发货,已发货,取消,累计GMV CNY,净GMV模型参考 CNY,收入CNY,退款CNY,COGS CNY,发货费用CNY
+D21 CP03 before FIFO,10000,12,9988,4,4,24,0,0,4,0,0,61.84,61.84,0,0,0,0
+D21 after two predecessors shipped; stop at target,9994,6,9988,2,2,12,2,12,2,2,0,61.84,61.84,0,0,0,6
+D22 no new valid confirmation; normal FIFO,9988,0,9988,0,0,0,4,24,0,4,0,61.84,61.84,0,0,0,12

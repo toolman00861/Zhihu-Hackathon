@@ -1,0 +1,7 @@
+﻿阶段,行为,财务/业务不变量,模型结果,状态,用例/限制
+D30业务完成,只执行一次,D30业务不得因快照失败重跑,business_execution_count=1,PASS,A4-CV03-18
+快照首次失败,不运行D31；SYS02不完整；完整REV01不发布,保留D30最终源状态，进入只读恢复/最终化待完成,D31=0; SYS02=False; REV01=None,PASS,A4-CV03-18
+同一D30快照恢复,同一snapshot_id及同一源状态/hash,不重跑D30业务；幂等恢复,snapshot_count=1; business_count=1,PASS,A4-CV03-19
+核验读回成功,完成SYS02；REV01引用同一snapshot_id,不运行D31,SYS02=True; REV01.snapshot_id相同; D31=0,PASS,A4-CV03-20
+源状态不可恢复,保持只读恢复/最终化待完成,不使用latestState/CP03_PRE/POST代理，不完成SYS02/完整REV01，不运行D31,BLOCKED; proxy_fallback=False,PASS,A4-CV03-21
+真实snapshot store/SYS02/REV01,未实际执行,真实持久化、最终冻结及绑定未验证,NOT_RUN / BLOCKED,NOT_RUN,非离线PASS范围

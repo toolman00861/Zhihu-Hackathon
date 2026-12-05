@@ -1,0 +1,10 @@
+﻿阶段,候选要求,当前实现证据,状态
+模板冻结,只读模板版本及内容hash,无fixture模板机制,BLOCKED
+运行创建,每次新run_id/fixture实例ID/独立order_id,SimState无run_id/fixture_id,BLOCKED
+输入校验,D21/D18/状态/FIFO/资源守恒,无fixture validator,BLOCKED
+隔离执行,独立harness，不触碰Demo/正式数据/sessionStorage,SimProvider只用sessionStorage,BLOCKED
+重复运行,同模板新run；同run内operationId幂等,无持久回执,BLOCKED
+未知结果,原operationId查权威回执，不盲重试,无权威回执存储,BLOCKED
+重置,销毁临时run，按模板重建；保留审计文件,reset()只createInitial(),BLOCKED
+审计,代码Commit/环境/输入输出hash/回执/事件日志,无服务端审计链,BLOCKED
+归档,证据导出后清理临时状态；Library副本SHA核验,本轮只交付规格文件,PENDING_CV07

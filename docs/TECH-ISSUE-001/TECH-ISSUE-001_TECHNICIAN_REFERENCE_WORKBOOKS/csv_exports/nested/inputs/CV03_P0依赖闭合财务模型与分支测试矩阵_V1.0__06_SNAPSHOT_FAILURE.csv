@@ -1,0 +1,6 @@
+﻿节点,候选策略,三组风险影响,代价/依赖,状态
+D23 write fail,Block D23→D24,保留D23状态；OBS02不可确认；重试成功后再推进,经营时间停滞；需恢复机制,OPEN / A4
+D23 write fail,Continue with durable source version/outbox,保留D23原状态版本，允许后台幂等重试,当前无run_id/state_version/snapshot store,BLOCKED
+D23 write fail,Continue without durable source state,D23历史快照可能永久不可恢复；显示不可读取,D24 latestState不可替代,不得静默当成功
+D30 write fail,Block SYS02 freeze,D30最终冻结等待快照成功,可能阻塞结束/结算,OPEN / A4
+D30 write fail,Freeze but mark snapshot unavailable,经营可冻结但最终历史快照缺失,结果须标记不完整；不能显示快照成功,OPEN / A4

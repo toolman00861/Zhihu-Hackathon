@@ -1,0 +1,11 @@
+﻿来源,文件/路径,字段,值,来源性质,当前解释,状态
+V0.5,CROSSVEIL_MASTER_CANDIDATE_V0.5.xlsx / 09_TEST_V1,DP-058 order_cap,UNLIMITED,已批准TEST-V1（仅测试）,不加载正式配置；不可等同当前产品实际运行值,SOURCE_MAPPING_CONFLICT / OPEN
+V0.5,同上,DP-059 ship_cap,30,已批准TEST-V1（仅测试）,与当前源码shipPerDay=30对应,ALIGNED
+V0.6.1,CROSSVEIL_MASTER_CANDIDATE_V0.6.1.xlsx / 09_TEST_V1,DP-058 order_cap,UNLIMITED,候选版本复核,不替代V0.5活动候选；保留同一冲突,SOURCE_MAPPING_CONFLICT / OPEN
+V0.6.1,同上,DP-059 ship_cap,30,候选版本复核,与当前源码shipPerDay=30对应,ALIGNED
+Current main,lib/test-params.ts / TEST_PARAMS,orderCap,30,当前源码默认参数,createInitial从P.orderCap初始化,FACT
+Current main,lib/test-params.ts / TEST_PARAMS,shipPerDay,30,当前源码默认参数,runCP03以P.shipPerDay控制发货数,FACT
+Current main,lib/sim.ts / previewDraft(OP07),cap range,0..30,当前源码校验,OP07不允许将上限调至30以上,FACT
+Current main,lib/sim.ts / runCP03(),accepted limit,state.orderCap,当前源码执行,运行时state值控制每日新承单数量,FACT
+Current main,components/sim-provider.tsx,sessionStorage restore,V3且未结算即恢复,客户端状态路径,不重新校验orderCap；不是正式配置覆盖,FACT / RISK
+Current main,已提交代码树,env/config override,未发现,静态源码检查,云端部署环境变量/运行时状态未核验,UNKNOWN

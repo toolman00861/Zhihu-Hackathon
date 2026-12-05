@@ -1,0 +1,6 @@
+﻿专业,清单/对象,manifest payload,CV06核验,归档状态/限制
+CV02,SHA清单V1.0,6项,6/6 SHA+字节MATCH,Library目录8项；统一CV07最终归档待追加
+CV03,SHA清单V1.0,9项,9/9 ZIP内部payload SHA；ZIP CRC PASS,Library目录11项；当前未见统一CV07最终归档子目录
+CV04,SHA清单V0.1,5项,5/5 SHA+字节MATCH；ZIP CRC PASS,CV07补正回执报告6/6源/副本MATCH；目录6项
+CV05,SHA清单V1.4,4项,4/4 SHA+字节MATCH,CV07目录6项；18行矩阵原ID/顺序一致，9行候选更新
+CV06,本轮交付,本包SHA清单,本轮生成后复核,上传CV07追加目录，等待CV07统一登记

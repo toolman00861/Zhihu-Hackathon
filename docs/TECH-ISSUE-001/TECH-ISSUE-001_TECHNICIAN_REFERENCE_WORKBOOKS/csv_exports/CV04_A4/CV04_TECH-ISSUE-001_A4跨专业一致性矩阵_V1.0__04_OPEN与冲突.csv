@@ -1,0 +1,15 @@
+﻿编号,事项,状态,依据/来源,影响,CV-04处理
+CV04-OPEN-04,独立测试fixture隔离,OPEN / BLOCKED,CV03字段缺口；CV04 V1.1；CV06 AUD-A4-02,无法限定可取消订单,保留fixture_id候选
+CV04-OPEN-05,未确认分支,RESOLVED_BY_DECISION / NOT_LOCKED,CV00 DECISION-01,决策层已明确正常FIFO,更新技术流程；程序仍未实现
+CV04-OPEN-06,订单版本/事务存储,OPEN / BLOCKED,GitHub main无Order.version/DB,无法证明原子互斥,提出CAS/锁候选
+CV04-OPEN-10,OBS02 D23 vs first delivery,FAIL_STATIC / OPEN,main runCP01；CV02；CV06 AUD-A4-05,正式节点与代码差异,提出日期触发映射
+CV04-OPEN-14,快照精确CP边界,OPEN / NEEDS_CV00_COORDINATION,CV02 CP03相对顺序；CV03 CP03_POST代理,无法唯一确定快照与风险/SYS02顺序,不锁定精确CP
+CV04-OPEN-15,权威sellable/non_sellable,UNKNOWN / BLOCKED,CV03 05_R05；CV05 V1.2；CV06 XCF-02,生产可售数量不可计算,保留UNKNOWN
+CV04-OPEN-16,取消事实表示,PROPOSED / NEEDS_CV00_COORDINATION,任务书禁止新增正式枚举；CV03 order status OPEN,FIFO/读模型需统一,提出独立取消事实候选
+CV04-OPEN-17,确认控件位置/时点,UX_GAP / OPEN,CV05 V1.2；main无订单详情组件,不能核验确认凭证,不新增页面/ID/OP
+CV04-OPEN-18,run_id/state_version,OPEN / BLOCKED,SimState结构,快照唯一键/版本不可追溯,分离结构版本与状态版本
+CV04-OPEN-19,snapshot store/hash/retention,OPEN / BLOCKED,main无API/DB,不可变持久快照无法实现,不选存储产品
+CV04-OPEN-20,operationId正式命名,OPEN,CV02/CV05 camelCase；CV04 snake_case,API/schema字段未统一,不擅自锁定
+AUD-A4-02,CV06历史审计发现,HISTORICAL / DECISION_BRANCH_SUPPLEMENTED,CV06 V1.0 + CV00 DECISION-01,程序缺口仍在,不修改/关闭CV06原件
+AUD-A4-05/AUD-A4-05B,快照差异/缺失,FAIL_STATIC / BLOCKED,CV06 V1.0,仍需实施/测试,不出具PASS
+CV04-OPEN-21,订单级SKU/履约预留分配引用缺失,OPEN / BLOCKED,main SimState.reserved/fulfillReserveCny为聚合值；CV03离线模型有逐单样本,无法证明取消仅释放指定订单预留一次,新增sku_reservation_ref与fulfillment_reserve_ref候选

@@ -1,0 +1,14 @@
+﻿编号/事项,本轮状态,本轮处理,禁止推断/后续条件
+XFI-01,APPROVED / NOT_LOCKED,确认凭证生命周期行为已映射,不代表凭证服务/接口/UX已实现
+XFI-03,APPROVED / NOT_LOCKED,确定回滚后FIFO停止策略B已映射,不适用于UNKNOWN_OUTCOME；不代表事务已实现
+D23快照失败策略,APPROVED / NOT_LOCKED,同一快照恢复成功前阻断动态风险判断及D24,精确CP挂点、snapshot store等仍BLOCKED
+D30快照失败策略,APPROVED / NOT_LOCKED,同一最终快照恢复前不完成SYS02/完整REV01；不运行D31,快照/恢复/settle拆分仍BLOCKED
+A4-05整体,PARTIALLY_APPROVED / NOT_LOCKED,仅更新已批准的D23/D30失败策略子项,不得整体升级为APPROVED或LOCKED
+CV04-OPEN-22,OPEN,order_cap=UNLIMITED与源码orderCap=30冲突继续保留,不修改TEST-V1或正式参数
+CV04-OPEN-14,OPEN / NEEDS_CV00_COORDINATION,D23精确CP03/CP03_POST挂点保持OPEN,需CV-00协调，不由CV-04自行锁定
+CV04-OPEN-18/19,OPEN / BLOCKED,run_id/state_version、snapshot store/hash/retention继续OPEN,需要实施设计及CV-00授权
+CV04-OPEN-04/06,OPEN / BLOCKED,Fixture隔离、Order.version/事务边界继续OPEN,需要独立Fixture及权威事务
+CV04-OPEN-16/17/20/21,OPEN / BLOCKED或UX_GAP,取消事实、确认入口、operationId命名、订单级资源引用保留,不新增状态/API/schema
+CV04-OPEN-23/24,保持各自原状态,本轮不重做A4-05/KPI/取消事实投影专项,不得自动关闭
+代码/API/schema/DB/参数,NOT_MODIFIED,只读设计增量,任何实施需CV-00明确授权
+真实程序测试,NOT_RUN,未运行Build/Lint/Smoke/API/DB/并发/E2E,设计自检不等于PASS

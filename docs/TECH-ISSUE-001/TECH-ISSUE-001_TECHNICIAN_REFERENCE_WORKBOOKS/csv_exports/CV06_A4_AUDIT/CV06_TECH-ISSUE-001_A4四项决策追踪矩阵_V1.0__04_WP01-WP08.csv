@@ -1,0 +1,9 @@
+﻿WP,工作包,当前状态,核心依赖/缺口,CV-06审计判断
+WP01,权威命令执行边界,BLOCKED,服务端权威状态、身份、事务、state_version,实施前置未满足
+WP02,G02任务状态与操作回执,BLOCKED,稳定operationId、持久回执、UNKNOWN_OUTCOME查询,实施前置未满足
+WP03,G03取消/FIFO原子交易,BLOCKED,fixture、confirmationRef、Order.version/CAS、取消事实、资源引用、事务,本轮核心P1阻断
+WP04,G04 RISK-04同日核对,BLOCKED,逐笔币种/精度、计划尝试/失败记录、权威账本,A4-04整体部分批准；字段缺口
+WP05,G04 RISK-05快照,BLOCKED,snapshot store、run_id/state_version、hash、幂等读回、精确CP,本轮核心P1阻断
+WP06,G01快进调度,READY_FOR_IMPLEMENTATION_REVIEW,公开节点/隐藏事件映射；需CV-00实施授权,不是READY_FOR_IMPLEMENTATION
+WP07,旧状态兼容与迁移,BLOCKED,sessionStorage v3、旧Order缺字段、迁移/回滚,实施前置未满足
+WP08,实施验收与独立复核,BLOCKED,可执行build、独立环境/fixture、日志、CV06测试,程序测试NOT_RUN

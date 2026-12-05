@@ -1,0 +1,14 @@
+﻿主题,CV00审批/补充决定,CV02 V1.1,CV03模型V1.0,CV04 main/V1.1,CV05 UX V1.2,CV06审计V1.0,V1.2 CV04判断,状态/未决
+未确认分支,DECISION-01明确：不取消、不挂起、不等待；CP03正常FIFO,V1.1未明确正常FIFO继续,G03未确认无取消副作用；未显式写FIFO继续,V1.1仍标OPEN；main本来直接FIFO但无取消分支,V1.2仍称CP03等待/继续FIFO OPEN,AUD-A4-02在审计时点BLOCKED,采用CV00最新补充审批：未确认直接FIFO；CV02/CV05/CV06历史文件不改写,决策已解决；规则文档整合/程序实现仍待CV00协调
+明确确认,必须明确确认后才可取消,确认后提交前复核,user_confirmation==TRUE,当前无取消函数/confirmationRef,UX_GAP；P03订单详情仅为候选,取消服务未实现,有效confirmationRef才进入提交前复核,PROPOSED / NOT_IMPLEMENTED
+资格,指定独立测试订单；主TEST自动取消关闭,accept_day+3、FIFO前,current_sim_day>=accept_day+3,Order.day仅候选映射,Order.day仅候选映射,AUD-A4-03字段映射BLOCKED,保留accept_day+3；D18→D21；Order.day映射仍OPEN,APPROVED规则 / mapping OPEN
+fixture,仅指定独立测试订单,仅指定独立测试订单,order_id/run_id隔离,无fixtureId,无fixtureId,fixture隔离BLOCKED,fixture_id作为候选字段,PROPOSED / BLOCKED
+提交前复核,必须未发货/未交付,提交前复核,权威当前订单状态,当前仅Order.status，无version/权威服务,UI只读展示,真实服务未实现,重读权威状态、版本、fixture和资格,PROPOSED / BLOCKED
+原子互斥,同一订单取消/FIFO仅一方成功,同一订单原子互斥,同order_id只能一个动作成功,runCP03直接FIFO，无取消互斥,无取消控件,AUD-A4-02实现BLOCKED,共同订单锁/CAS/事务边界,PROPOSED / BLOCKED
+订单状态表示,不得新增挂起状态；任务书禁止未经批准正式枚举,V1.1未指定取消枚举,order status enum OPEN,V1.1提出“已取消”枚举候选,未将取消写入售后状态,审计指出当前无已取消状态,V1.2撤回枚举候选；独立取消事实记录仅为PROPOSED,NEEDS_CV00_COORDINATION
+幂等,稳定operationId及幂等回执,同ID同内容返回原回执；异内容拒绝,同operationId重复返回持久回执,当前无operationId/receipt,UX提示查原回执不盲重试,幂等服务未实现,稳定ID+payload_hash+权威回执查询,PROPOSED / BLOCKED
+资源一致性,订单/SKU预留/履约预留/netGMV/凭证一致,要求一致,warehouse不变、reserved释放、履约预留释放、现金不变、净GMV减少、收入/退款/COGS=0,当前无取消事务；salesThb按orders.length,预览需由引擎返回,离线模型非程序测试,一个事务写事实/回执/资源分录；全部回滚,PROPOSED / BLOCKED
+UX入口,展示订单及影响并请求明确确认,确认前提明确,确认凭证必需,当前task-form只有OP01-08；Orders为分组列表,订单详情仅候选；无专用控件,AUD-G05组件未证实,不新增页面/ID/OP；现有P03订单详情候选位置待核,UX_GAP / OPEN
+历史审计,补充审批解决决策分支，不关闭缺陷,V1.1未包含新分支,离线fixture结果非程序PASS,V1.2只更新技术设计,V1.2历史文档保留旧OPEN,AUD-A4-02历史记录BLOCKED,标注审计时点历史状态；不改CV06文件、不宣称审计PASS,HISTORICAL_RETAINED
+CV06 A402-T03,CV00 DECISION-01已解决原决策前置,CV02 V1.1未含新补充条款,CV03离线模型未确认时无取消副作用,当前程序无取消服务,CV05 V1.2无确认时不取消但CP03等待/继续仍标OPEN,原计划因未确认分支未决而BLOCKED,补充审批解决决策问题；CV06原测试计划状态保持BLOCKED/历史不改；未来执行G03-T03,决策前置已解决；程序测试仍NOT_RUN/BLOCKED
+订单级预留分配,取消资源一致性要求,CV02要求提交前复核与原子提交,CV03离线模型有逐单预留金额/数量,main只有逐SKU reserved及全局fulfillReserveCny,UX要求引擎返回影响预览,真实交易写集BLOCKED,需要sku_reservation_ref与fulfillment_reserve_ref候选,OPEN / BLOCKED

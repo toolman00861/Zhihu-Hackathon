@@ -1,0 +1,19 @@
+﻿项目,内容,状态/说明
+子任务,TECH-ISSUE-001-CV00-A4-SUPPLEMENT-EXECUTION-001-CV04-DECISION-DELTA-001,CV-00正式派发
+唯一任务书,TECH-ISSUE-001_CV00_A4补充任务书_CV04_决策增量_V0.1.md,本轮唯一有效任务书
+审批依据,TECH-ISSUE-001_CV00_A4追加审批记录_V1.1.md,四项均APPROVED / NOT_LOCKED
+去重依据,TECH-ISSUE-001_CV00_A4去重核验与派发勘误_V1.0.md,已完成工作直接继承
+继承技术设计,CV04技术实现设计V1.2 / 实施拆分V1.1,不重做、不覆盖
+继承Fixture,Fixture规格V0.1 / 12项用例 / 实现依赖V0.1,全部继承；只做增量映射
+当前GitHub main HEAD,c3f42572cfb9fb274553e7cce4cb94bfc97e4dc3,与P0 V1.0基线相同
+当前GitHub Tree,ac8158c1ae32bac185081b9cb1f9fd4db348fb80,与P0 V1.0基线相同
+main增量结论,NO_NEWER_MAIN_COMMIT,未重新扫描完整Tree
+A4-02,APPROVED / NOT_LOCKED,指定独立测试订单；不扩展普通取消
+A4-03,APPROVED / NOT_LOCKED,accept_day+3原规则不变
+A4-05,PARTIALLY_APPROVED / NOT_LOCKED,本轮仅落实D23/D30失败策略子项
+WP03,BLOCKED,业务决策已批准，技术依赖未闭合
+WP05,BLOCKED,失败策略已批准，快照能力未实现
+OPEN-22,OPEN,TEST-V1 order_cap=UNLIMITED vs source orderCap=30
+代码/API/schema/DB/参数,NOT_MODIFIED,本轮只读设计增量
+程序测试,NOT_RUN,未执行真实程序测试
+设计状态,DELTA_DESIGN_DELIVERED / PROPOSAL / NOT_LOCKED,不构成正式schema或LOCK

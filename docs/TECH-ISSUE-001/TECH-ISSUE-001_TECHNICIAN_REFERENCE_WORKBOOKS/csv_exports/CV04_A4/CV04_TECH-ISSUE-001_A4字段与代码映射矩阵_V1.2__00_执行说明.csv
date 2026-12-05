@@ -1,0 +1,24 @@
+﻿字段,内容
+任务编号,TECH-ISSUE-001-CV04-A4-TECH-PLAN-001
+版本,V1.2
+设计状态,DESIGN_DRAFT / NOT_IMPLEMENTED / NOT_LOCKED
+GitHub仓库,toolman00861/Zhihu-Hackathon
+Branch / HEAD,main / 77676e21f957fcc859154dfd754e534a42b7f7cf
+Tree SHA,aa1dd41c46e323a46dc812155040250503fc0499
+数据库候选基线,MASTER-CANDIDATE V0.5 / f75 SHA / DRAFT
+正式主数据库,UNKNOWN
+权限,A2，只读核查、技术设计、任务拆分；不修改代码、不运行测试
+A4-01/04/05,PARTIALLY_APPROVED；不得标记LOCKED
+A4-02/03/06,APPROVED；不得标记LOCKED
+状态标记,EXISTING / PROPOSED / UNKNOWN / BLOCKED / NOT_IMPLEMENTED
+用途,未来实现映射设计；不是实际API/schema，也不是程序验收报告
+使用说明,PROPOSED不等于已批准或已实现；各表均记录当前代码路径、状态、设计建议及依赖。
+修订性质,追加式V1.1；仅修订G04/RISK-04金额字段及G04/RISK-05库存数量字段边界
+V1.0原件,保留不覆盖；原V1.0 SHA清单继续有效
+CV-03模型依据,CV03_TECH-ISSUE-001_A4财务与风险模型增量_V1.0.xlsx；公式报告V1.0；字段缺口清单V1.0
+本轮代码/测试,不修改GitHub；不修改正式规则/参数/审批；Build/Lint/Smoke/程序测试均NOT_RUN
+本轮编号,TECH-ISSUE-001-A4-CROSS-FUNCTIONAL-ALIGNMENT-ROUND-01-CV04
+继承任务,TECH-ISSUE-001-CV04-A4-TECH-PLAN-001
+对齐依据,CV00 A4-02补充审批DECISION-01；CV02 V1.1；CV03 A4 V1.0；CV05 V1.2；CV06 V1.0
+V1.1历史处理,V1.1新增OrderStatus“已取消”候选已撤回；不新增未经批准的正式状态枚举
+本轮代码/测试,GitHub只读；不改代码/API/schema/数据库/参数/审批；Build/Lint/Smoke/程序测试NOT_RUN

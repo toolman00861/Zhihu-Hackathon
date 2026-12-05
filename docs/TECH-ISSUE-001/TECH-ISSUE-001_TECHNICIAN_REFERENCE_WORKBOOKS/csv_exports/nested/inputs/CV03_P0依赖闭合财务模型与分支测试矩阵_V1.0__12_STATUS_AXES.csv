@@ -1,0 +1,11 @@
+﻿轴,状态,说明
+Source review,PASS WITH LIMITATIONS,V0.5/V0.6.1 TEST-V1 48行一致；原始ARCHIVE与FIN全文未恢复
+Offline assertions,PASS=23; BLOCKED=6; FAIL=0,只代表离线模型及静态推演
+Program tests,NOT_RUN,实际引擎/DB/并发/API/UI/Build/Lint/E2E未运行
+XFI-01,APPROVED / NOT_LOCKED,未确认正常FIFO；确认入口时点/凭证绑定OPEN
+XFI-03,OPEN,已知回滚后FIFO策略待A4决定
+XFI-02,PARTIALLY_APPROVED / NOT_LOCKED,精确CP边界与失败策略OPEN；snapshot store BLOCKED
+Fixture reachability,CONFLICT / BLOCKED_FOR_PRODUCT_REACHABILITY,TEST-V1 UNLIMITED vs CV04静态cap30；fixtureId/资源引用缺失
+Fulfillment denominator,OPEN / SOURCE-CODE MAPPING CONFLICT,DELIVERY模型与当前main分母差异
+Production fields,UNKNOWN / NOT_COMPUTABLE,币种精度、权威sellable/non_sellable、订单级预留引用缺失
+Database merge,NOT_RUN / NOT_AUTHORIZED,仅生成CV07增量，不合并主库

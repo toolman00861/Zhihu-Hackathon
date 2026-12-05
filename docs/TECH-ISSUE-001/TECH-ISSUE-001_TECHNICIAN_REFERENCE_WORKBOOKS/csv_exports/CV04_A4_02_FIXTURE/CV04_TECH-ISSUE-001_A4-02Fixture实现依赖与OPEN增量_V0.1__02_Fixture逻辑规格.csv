@@ -1,0 +1,14 @@
+﻿逻辑对象,候选内容/前置条件,与当前源码映射,状态/注意事项
+Fixture模板,固定case模板、版本、规范化hash,当前无Fixture模板实体,PROPOSAL；非正式schema
+运行实例,每次执行独立run_id/fixture实例ID,SimState无run_id/fixture_id,BLOCKED；需独立harness
+目标订单,D18承接、D21 CP03 PRE、待发货、未交付,Order.day可映射accept_day但未正式确认,CV02-A4-OPEN-04保持OPEN
+FIFO序号,唯一n；按n升序,Order.n；runCP03按n排序,不改FIFO
+每日需求,D21 demand为空/零,runCP03先承接后FIFO,避免额外新承单；不改orderCap
+承单上限,保留state.orderCap=30,P.orderCap=30；OP07 0..30,不改参数
+发货上限,保留P.shipPerDay=30,runCP03 FIFO发货循环,不改参数
+订单身份,每次run使用独立测试order_id命名空间,当前仅Order.id，无fixture身份,PROPOSAL
+订单状态,待发货；shipDay/deliverDay/payoutDay缺失,当前OrderStatus仅四态,不新增取消状态
+取消事实,独立追加式测试事实关联订单/操作,当前无取消事实记录,BLOCKED；需权威表示
+测试入口,D21 CP03 PRE构造状态并在FIFO前触发取消检查,当前无Fixture loader/取消闸门,BLOCKED
+确认凭证与operationId,凭证绑定run/fixture/order/预期版本；请求摘要覆盖凭证引用和目标订单版本,当前无取消命令/凭证,候选逻辑关系；不定正式字段名
+订单版本/CAS,取消与FIFO以同一权威订单版本或等效原子并发控制,Order无version/CAS机制,BLOCKED；不修改schema

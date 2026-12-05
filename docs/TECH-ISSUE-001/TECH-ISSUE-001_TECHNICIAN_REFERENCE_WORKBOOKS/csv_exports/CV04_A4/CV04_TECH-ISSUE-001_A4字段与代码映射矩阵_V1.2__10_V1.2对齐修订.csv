@@ -1,0 +1,11 @@
+﻿修订ID,领域,对象,V1.1/输入状态,V1.2对齐结果,来源,状态/限制
+ALIGN-01,A4-02,未确认分支,CV04 V1.1待确认；CV05/CV06历史OPEN,无确认/未响应/无效确认→不取消、不挂起、不等待；CP03正常FIFO,CV00 DECISION-01,APPROVED / NOT_LOCKED；程序NOT_IMPLEMENTED
+ALIGN-02,A4-02,OrderStatus,V1.1曾提出已取消枚举,撤回枚举候选；保持现有四状态,CV00任务书第3节,不新增正式状态枚举
+ALIGN-03,A4-02,取消事实,无权威取消记录,独立追加式取消事实/回执候选,CV03 G03公式；CV00任务书,PROPOSED / NEEDS_CV00_COORDINATION
+ALIGN-04,A4-02,取消/FIFO互斥,当前无事务/版本,同订单CAS/锁；同一事务提交事实/回执/资源写集,CV02 §2.2；CV03 01_G03,PROPOSED / BLOCKED
+ALIGN-05,A4-02,operationId,camelCase/snake_case命名差异,语义统一，正式schema字段名不锁定,CV02/CV05/CV06,OPEN
+ALIGN-06,A4-05,OBS02,正式D23；main首次交付触发,日期触发与交付事实分离,CV00审批；CV02 §2.5；GitHub main,FAIL_STATIC / NOT_IMPLEMENTED
+ALIGN-07,A4-05,快照边界,CV02给出相对顺序，未定义精确CP码,FIFO后、动态风险前为已知相对顺序；精确CP03_POST及D30 SYS02先后OPEN,CV02 §2.3；CV03 07快照,OPEN / NEEDS_CV00_COORDINATION
+ALIGN-08,A4-05,snapshot/latestState,无持久快照,append-only snapshot与可变latestState分离,CV02 §2.5；CV03 05/07,PROPOSED / NOT_IMPLEMENTED
+ALIGN-09,A4-05,库存/金额字段,权威sellable、币种精度缺失,保留UNKNOWN/NOT_COMPUTABLE，不补0、不跨币种,CV03 05_R05；CV05 V1.2,PROPOSED / BLOCKED
+ALIGN-10,审计,CV06 AUD-A4-02,审计时点仍OPEN/BLOCKED,决策分支后续获批；原审计文本保留，程序实施仍BLOCKED,CV00 DECISION-01；CV06 V1.0,HISTORICAL_RETAINED

@@ -1,0 +1,7 @@
+﻿决策编号,用户选择,审批状态,技术落实范围,未完成/OPEN,锁定状态
+A4-01,A,PARTIALLY_APPROVED,EXCEPTION可恢复非终态；可信业务引擎负责；UNKNOWN_OUTCOME先查稳定操作ID及权威回执,持续异常阈值、持续性判定、权威回执字段/存储位置/对账责任,NOT_LOCKED
+A4-02,A,APPROVED,指定独立测试订单须用户明确确认；提交前复核未发货/未交付；主TEST不自动取消,取消函数、原子互斥、幂等和程序测试,NOT_LOCKED
+A4-03,A,APPROVED,accept_day后两个完整模拟自然日；D18承接最早D21 CP03取消检查且在FIFO前,代码实现及边界测试,NOT_LOCKED
+A4-04,A,PARTIALLY_APPROVED,同日CP03_POST实际付费支出与付费来源实际承接核对；普通非阻断，不作因果判断,资金不足未执行分支所需planned/attempted/failed/reason字段,NOT_LOCKED
+A4-05,A,PARTIALLY_APPROVED,D23 OBS02/D30 SYS02突出展示；库存/履约/待结算分组；不可变snapshot与latestState分离,币种/精度、快照实现、OBS02代码时点映射,NOT_LOCKED
+A4-06,A,APPROVED,公开节点耗尽回落D30；逐日执行；隐藏强制事件中断；用户主动恢复,快进调度实现及程序测试,NOT_LOCKED

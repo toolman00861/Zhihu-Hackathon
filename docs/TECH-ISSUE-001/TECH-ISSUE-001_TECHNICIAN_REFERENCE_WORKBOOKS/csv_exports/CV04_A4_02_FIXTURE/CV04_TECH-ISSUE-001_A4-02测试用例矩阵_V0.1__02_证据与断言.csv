@@ -1,0 +1,11 @@
+﻿证据组,最小证据,断言/核对,当前来源或状态
+运行身份,run_id、fixture实例ID、case ID,所有记录指向同一独立运行；跨运行不复用ID,当前SimState无run_id/fixture_id
+Fixture完整性,模板版本、fixture hash、输入state hash,相同模板复跑可验证输入一致；运行实例隔离,当前无fixture builder
+订单资格,order_id、accept_day候选、Order.day、D21模拟日、状态,D18承接、D19/D20完整、D21 CP03 PRE；未发货未交付,Order无accept_day字段；CV02-A4-OPEN-04
+FIFO顺序,Order.n、待发货队列、shipDay,按n升序；不更改shipPerDay=30,现有runCP03按n排序
+SKU资源,SKU reservation ref、SKU、数量、资源状态,单笔引用与reserved[sku]聚合量可对账；释放/消费一次,当前只有聚合reserved
+履约资金,fulfillment reservation ref、金额、币种、资源状态,单笔引用与fulfillReserveCny聚合量可对账；释放/消费一次,当前只有聚合fulfillReserveCny
+取消事实,独立取消事实ID、order_id、operationId、凭证,成功取消后排除FIFO；不新增OrderStatus,当前无取消事实模型
+权威回执,operationId、payload hash、receipt ID、状态,同ID同payload幂等；同ID异payload冲突；UNKNOWN_OUTCOME查原回执,当前无持久回执
+原子性,事务ID/状态版本/资源分录,取消与FIFO仅一方成功；回滚无部分副作用,当前无事务引擎/锁/CAS
+审计,commit、环境、操作者、时间、前后state hash、事件日志,可复现并追溯；清理临时状态不删除证据,当前无服务端审计轨迹

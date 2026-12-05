@@ -1,0 +1,4 @@
+﻿风险分组,字段,捕获时点影响,缺失/边界
+库存资产,warehouse/reserved/sellable/non_sellable/inbound/warehouse_cost,FIFO后仓内/预留可能减少并转在途,权威sellable未知时NOT_COMPUTABLE，不补0
+未完成业务/履约,pending_ship/in_transit/fulfillment_reserve/expected_delivery,FIFO后待发货转运输中、预留释放,D24状态不能替代D23历史状态
+待结算权益,delivered_unsettled/net_receivable/currency_code/minor_unit_scale,CP01交付/到账会在应收与现金间转换,缺币种/精度不汇总，不跨币种相加

@@ -1,0 +1,13 @@
+﻿记录类型,本轮编号/关联编号,对象,增量内容,状态,证据,边界/限制
+TASK_PROGRESS,TECH-ISSUE-001-CV00-A4-SUPPLEMENT-EXECUTION-001-CV03,A4补充决策财务与经营模型核验,完成XFI-01/XFI-03/D23/D30财务库存影响核验；新增21项离线断言；原P0 29项未重跑,COMPLETED_WITH_LIMITATIONS / CV00_REVIEW_PENDING,CV03 A4报告V1.0；任务书V1.0；A4审批V1.1,只向CV00汇报；CV07仅登记/归档，不合并主库
+A4_APPROVAL_BASELINE,TECH-ISSUE-001-CV00-A4-SUPPLEMENT-APPROVAL-20261205-01,四项A4补充决策,XFI-01=A；D23失败=A；D30失败=A；XFI-03=B,APPROVED / NOT_LOCKED,A4追加审批记录V1.1,不等于代码实现或程序PASS
+XFI-01,A4 / XFI-01,同日确认/撤回/过期,确认只形成凭证；同日有效至CP03闸门开始前；闸门前撤回只使凭证失效；次日必须重新预览确认；旧凭证不跨日复用,APPROVED / NOT_LOCKED,A4追加审批V1.1 §3.1,逻辑绑定约束；不批准物理字段/API/schema
+XFI-03_B,A4 / XFI-03,完整回滚后FIFO,按原FIFO处理目标订单前序订单；目标到队首停止本轮剩余FIFO；后续不得越过；目标保持PENDING_SHIPMENT并保留SKU/履约预留,APPROVED / NOT_LOCKED,A4追加审批V1.1 §3.4,不新增永久挂起状态/OP09；不自动重试、不新建operationId
+XFI-03_NEXT_DAY,A4 / XFI-03 / XFI-01,次日重新确认,次日重新预览确认；无有效新确认则按正常FIFO处理,APPROVED / NOT_LOCKED,A4追加审批V1.1 §3.4,本轮离线模型只验证无新确认分支
+D23_FAILURE_A,A4-05 / D23,D23快照失败,同一D23快照恢复成功、完整性核验及读回前不完成OBS02、不运行动态风险、不推进D24；不重跑已完成FIFO,APPROVED / NOT_LOCKED,A4追加审批V1.1 §3.2,真实snapshot store/run_id/state_version/读回NOT_RUN或BLOCKED
+D30_FAILURE_A,A4-05 / D30,D30最终快照失败,不运行D31；同一D30最终快照恢复成功前不完成SYS02/完整REV01；REV01引用同一snapshot_id,APPROVED / NOT_LOCKED,A4追加审批V1.1 §3.3,真实snapshot store/SYS02/REV01绑定NOT_RUN或BLOCKED
+TEST_RESULTS,A4-CV03-01..21,新增离线测试,新增21项离线断言PASS；program_status全部NOT_RUN,OFFLINE PASS / PROGRAM NOT_RUN,CV03_A4新增离线测试结果V1.0.csv,不把离线PASS标记为程序PASS
+INHERITED_TESTS,P0-CV03-01..29,既有P0测试基线,只读核对29项：23 PASS/6 BLOCKED/0 FAIL；本轮未重跑未覆盖,INHERITED / NOT_RERUN,CV03_P0离线测试结果V1.0.csv,保留原结果和编号
+FINANCIAL_BRIDGE,A4 / XFI-03=B,四订单财务库存桥,两前序订单发货产生正常FIFO现金/库存/发货费效果；目标和后续保留预留；次日无确认正常FIFO,MODEL_ONLY / DRAFT,DELIVERY-V1.0 PENDING计算说明参考；CV03 P0模型,净GMV只作PENDING模型参考，不批准KPI
+SOURCE_GAP,MIG-F0034 / MIG-F0037 / FIN-FINAL,正式来源缺口,DELIVERY-FINAL审批增量与原始审批工作簿字节未恢复；完整FIN-FINAL原文/33项定义未恢复,UNKNOWN / RAW_BYTES_UNAVAILABLE,CV07_OPEN24正式来源恢复索引V0.1,不得用Historical_Decision_Register替代原件
+PROTECTION,FIN-FINAL/BIZ-FINAL/TEST-V1/CONFIG_APPROVED,正式规则/参数保护,公式修改0；参数修改0；代码/schema/DB修改0；未升级LOCK、未关闭P0,NO_CHANGE,本轮执行记录,正式主库/候选主库均未更新

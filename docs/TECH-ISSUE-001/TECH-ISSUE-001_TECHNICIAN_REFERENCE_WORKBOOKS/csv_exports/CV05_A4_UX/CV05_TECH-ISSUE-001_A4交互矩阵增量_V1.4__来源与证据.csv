@@ -1,0 +1,51 @@
+﻿来源类别,文件/位置,用途,证据限制
+任务书,TECH-ISSUE-001_CV05_A4获批UX候选更新任务书_V1.0.md,本轮直接执行依据,A4选择A及设计范围
+CV-02规则澄清,CV02_TECH-ISSUE-001_A4获批澄清条款增量_V1.1.md,A4语义与状态,PARTIALLY_APPROVED/APPROVED区分；NOT_LOCKED
+CV-03字段核验,CV03_TECH-ISSUE-001-B_G04风险指标可计算性_V1.0.xlsx,离线字段可计算性与限制,不是当前main字段或真实引擎PASS
+CV-03回执,CV03_TECH-ISSUE-001-B_专业回执_V1.0.md,G03/G04离线结果与限制,离线复核不是程序测试
+CV-04技术报告,CV04_TECH-ISSUE-001-B_技术可实现性报告_V1.0.md,main静态代码事实,HEAD 77676e21f957...；Build/Lint/运行/测试NOT_RUN
+CV-04技术矩阵,CV04_TECH-ISSUE-001-B_A4提案技术影响矩阵_V1.0.xlsx,EXISTING/PROPOSED/UNKNOWN映射,不视为正式API/schema
+原18项矩阵,CROSSVEIL_CV05_迁移接收增量_V0.1(1)(1).xlsx / 状态与按钮矩阵,原18项交互基线,18行原文保留；本轮追加UX列
+CV-05 V0.2,CROSSVEIL_CV05_交互实施支持增量_V0.2.xlsx,历史实施支持候选,DRAFT/NOT_RUN；不替代本轮A4更新
+CV-03 A4字段清单,CV03_TECH-ISSUE-001_A4字段缺口与可计算性清单_V1.0.md,取消/风险字段、快照代理、币种与精度限制,离线模型口径；真实程序NOT_RUN
+CV-03 A4回执,CV03_TECH-ISSUE-001_A4专业回执_V1.0.md,取消财务/库存不变量、RISK-04/05离线复核,离线夹具PASS不等于程序PASS
+CV-04 A4设计,CV04_TECH-ISSUE-001_A4技术实现设计_V1.0.md,当前main静态事实、订单状态/事务/回执/快进/快照缺口,设计DRAFT；NOT_IMPLEMENTED / NOT_LOCKED
+CV-04 A4字段矩阵,CV04_TECH-ISSUE-001_A4字段与代码映射矩阵_V1.0.xlsx,EXISTING/PROPOSED/UNKNOWN/NOT_IMPLEMENTED字段映射,不是正式API/schema
+CV-04 A4任务拆分,CV04_TECH-ISSUE-001_A4实施任务拆分与依赖_V1.0.md,取消未确认时CP03边界、实施依赖,未来建议；不是代码实施授权
+CV-00本轮UX任务书,TECH-ISSUE-001_CV05_A4候选UX定点修订任务书_V1.0.md,本轮范围、输入清单、交付及CV04 V1.1缺失时的处理要求,已从指定Library目录完整读取；沿用原任务编号
+CV-03 A4模型增量,CV03_TECH-ISSUE-001_A4财务与风险模型增量_V1.0.xlsx,RISK-04公式、RISK-05字段分组、历史代理及快照边界,TEST-V1离线模型证据；不代表生产字段或程序PASS
+CV-03 A4公式报告,CV03_TECH-ISSUE-001_A4公式口径与边界测试报告_V1.0.md,actual_paid_spend_minor、M02/M03计数、CP03_POST及快照代理纠正,离线公式/边界报告；真实程序NOT_RUN
+CV-03 A4字段缺口,CV03_TECH-ISSUE-001_A4字段缺口与可计算性清单_V1.0.md,逐记录currency_code/minor_unit_scale、non_sellable_qty及OBS02/SYS02缺口,生产金额元数据与正式不可售字段OPEN/UNKNOWN
+CV-03 A4专业回执,CV03_TECH-ISSUE-001_A4专业回执_V1.0.md,离线复算结果、状态及未完成事项,离线PASS不等于真实引擎/程序PASS
+CV-04 A4技术设计,CV04_TECH-ISSUE-001_A4技术实现设计_V1.0.md,当前main静态事实、库存派生值、快照与OBS02实现差异,DESIGN_DRAFT / NOT_IMPLEMENTED / NOT_LOCKED
+CV-04 A4字段矩阵,CV04_TECH-ISSUE-001_A4字段与代码映射矩阵_V1.0.xlsx,onHand/reserved/inbound/avgCost及派生sellable映射,不是正式API/schema；派生值不是独立权威sellable_qty
+CV-04 A4任务拆分,CV04_TECH-ISSUE-001_A4实施任务拆分与依赖_V1.0.md,技术依赖、OPEN及实施授权边界,PROPOSED；不构成代码实施授权
+CV-04 A4 V1.1检索状态,CV04_TECH-ISSUE-001_A4技术实现设计_V1.1.md,任务书要求检查的后续技术版本,本轮Library检索未找到；不等待、不假设；字段绑定待CV-00整合核对
+本轮CV-00 UX任务书,TECH-ISSUE-001_CV00_CV05_A4-02与A4-05_UX候选一致性更新任务书_V1.0.md,本轮目标、15项输入清单、A4-02/A4-05 UX要求、交付及限制,直接执行依据；新增内容DRAFT/NOT_LOCKED
+CV-00正式审批,TECH-ISSUE-001_CV00_A4正式审批记录_V1.0.md,A4-02 APPROVED、A4-05 PARTIALLY_APPROVED及NOT_LOCKED边界,用户审批凭证；不代表实现/LOCK
+CV-00 A4-02补充审批,TECH-ISSUE-001_CV00_A4-02用户未确认分支补充审批记录_V1.0.md,未确认不取消、不挂起，CP03继续正常FIFO,后续权威补充审批；优先于较早未决描述
+CV-00 V0.6.1审阅,TECH-ISSUE-001_CV00_V0.6.1候选库追加合并审阅记录_V1.0.md,V0.6.1 DRAFT / ADDENDUM-01；V0.5仍为活动候选基线,不构成正式主库批准；本轮只读
+CV-05 V1.2候选,CV05_TECH-ISSUE-001_A4状态文案与布局候选_V1.2.md,原UX候选及既有确认控件候选,V1.2原件保留；本轮追加V1.3
+CV-05 V1.2矩阵,CV05_TECH-ISSUE-001_A4交互矩阵增量_V1.2.xlsx,原18项矩阵及既有G03/G04说明工作表,原18行逐行保留，不新增交互ID
+CV-05字段缺口V1.0,CV05_TECH-ISSUE-001_A4字段依赖与UX缺口清单_V1.0.md,原字段依赖、UX_GAP及历史未决分支,本V1.1为追加增量，不覆盖V1.0
+CV-05定点修订回执,CV05_TECH-ISSUE-001_A4定点修订回执_V1.0.md,V1.2库存/币种/快照边界及历史说明,保留V1.2执行时点记录
+CV-02 A4澄清V1.1,CV02_TECH-ISSUE-001_A4获批澄清条款增量_V1.1.md,A4-02已批准业务控制及A4-05规则边界,文件早于A4-02补充审批；未确认分支以CV-00后续补充为准
+CV-03 A4模型V1.0,CV03_TECH-ISSUE-001_A4财务与风险模型增量_V1.0.xlsx,G03取消模型、RISK-05字段分组、快照代理,离线模型/fixture；G03-T06早于补充审批，不得扩大为CP03整体不变
+CV-03公式报告V1.0,CV03_TECH-ISSUE-001_A4公式口径与边界测试报告_V1.0.md,取消/FIFO不变量、RISK-05历史代理及程序状态,离线断言不等于真实程序PASS；未确认分支表述早于补充审批
+CV-03字段缺口V1.0,CV03_TECH-ISSUE-001_A4字段缺口与可计算性清单_V1.0.md,权威字段、币种/精度、快照缺口,缺失保持UNKNOWN/NOT_COMPUTABLE
+CV-04技术设计V1.1,CV04_TECH-ISSUE-001_A4技术实现设计_V1.1.md,订单取消/FIFO原子互斥、D23/D30快照、库存字段映射,DESIGN_DRAFT / NOT_IMPLEMENTED / NOT_LOCKED；未确认分支是补充审批前版本
+CV-04字段矩阵V1.1,CV04_TECH-ISSUE-001_A4字段与代码映射矩阵_V1.1.xlsx,当前main字段与PROPOSED/UNKNOWN映射,不是正式API/schema；不代表程序实现
+CV-06独立审计V1.0,TECH-ISSUE-001-CV06-A4_独立规格审计报告_V1.0.md,A4-02/A4-05历史审计缺口及XCF-02边界,审计早于补充审批；保留审计历史，不静默改写
+CV-06测试计划V1.0,TECH-ISSUE-001-CV06-A4_测试计划与未执行项_V1.0.md,A402/A405测试状态及NOT_RUN/BLOCKED边界,计划不代表测试已执行；A4-02未确认项为审批前状态
+CV-00并行派发总令,TECH-ISSUE-001_CV00_A4跨专业一致性更新第一部分并行派发总令_V1.0.md,四专业并行任务范围、A2权限、CV-07接收边界,本轮不授权代码、数据库、规则LOCK或程序测试
+CV-00派发状态登记,TECH-ISSUE-001_CV00_A4跨专业一致性更新第一部分派发状态登记_V1.0.md,第一部分收件及交付闸门,CV-07只接收归档副本；不授权合并
+本轮CV-00任务书,TECH-ISSUE-001_CV00_A4补充任务书_CV05_V1.0.md,A4补充UX任务范围、必须读取资料、批准行为、交付及验收标准,完整读取；直接执行依据
+A4追加审批,TECH-ISSUE-001_CV00_A4追加审批记录_V1.1.md,XFI-01、D23、D30、XFI-03四项用户A4选择,APPROVED / NOT_LOCKED；不代表技术实现/LOCK
+CV-05 P0 UX候选,CV05_TECH-ISSUE-001_P0依赖闭合UX候选_V1.0.md,P01-P04既有结构及原18项映射基础,文字级候选；DRAFT / NOT_LOCKED
+原18项矩阵,CROSSVEIL_CV05_迁移接收增量_V0.1(1)(1).xlsx / 状态与按钮矩阵,18项原始交互行及输入/输出/异常/验收范围,原始18行保留；本轮不增行/不重编号
+P01-P04页面需求,CROSSVEIL_产品功能与页面体验需求说明_V1.0.docx,固定四页及P03模块边界,P03各模块不是新增独立页面
+字段依赖基线,CV05_TECH-ISSUE-001_A4字段依赖与UX缺口清单_V1.1.md,订单/凭证/快照字段依赖及UNKNOWN/PROPOSED限制,非正式schema；不得补造
+CV-00 P0整合,CV00_P0四专业集中整合报告_V0.2.md,A4追加审批前的四专业冲突及P0基线,旧OPEN状态保留历史；本轮四项选择以A4追加审批V1.1为准
+CV-06 P0独立审计,CV06_TECH-ISSUE-001_P0依赖闭合独立审计报告_V1.1.md,当前实现缺口、UNKNOWN_OUTCOME、快照及测试限制,报告早于A4追加审批；实现/测试事实仍有效，业务待决状态按V1.1追加审批更新
+CV-05 V1.3候选,CV05_TECH-ISSUE-001_A4状态文案与布局候选_V1.3.md,当前UX文案和页面候选基线,V1.3原件保留；V1.4追加
+CV-05 V1.3矩阵,CV05_TECH-ISSUE-001_A4交互矩阵增量_V1.3.xlsx,原18项18/18及G03/G04/G01工作表,修改副本为V1.4；原V1.3不覆盖

@@ -1,0 +1,22 @@
+﻿领域,字段/对象,当前源码/数据,V1.2目标,状态,关键限制
+G03,Order.day,lib/sim.ts L26-L39,候选映射accept_day,UNKNOWN,语义权威性待核
+G03,OrderStatus,lib/sim.ts L23,保留四个既有值,EXISTING,不新增已取消枚举
+G03,OrderCancellationRecord,当前无,独立追加式取消事实/回执候选,PROPOSED,权威表示需CV00协调
+G03,fixture_id,当前无,指定独立测试订单隔离标记,PROPOSED,主TEST自动取消关闭
+G03,confirmationRef,当前无,明确用户确认凭证引用,PROPOSED,UI入口/凭证方式OPEN
+G03,Order.version,当前无,订单级CAS/锁版本,PROPOSED,事务边界OPEN
+G03,operationId/payload_hash,当前无,稳定幂等命令ID与payload指纹,PROPOSED,camel/snake命名OPEN
+G05,OBS02 trigger,runCP01 delivered>0,D23 date trigger,NOT_IMPLEMENTED,交付只影响快照内容
+G05,snapshot_id/run_id,当前无,唯一快照及轮次作用域,PROPOSED,run_id未实现
+G05,state_version/schema_version,SimState.version=3,单调状态版本与结构版本分离,PROPOSED,当前version=3不是state_version
+G05,checkpoint_code,当前无,D23_OBS02/D30_SYS02标签候选,PROPOSED,精确CP边界OPEN
+G05,snapshot_hash,当前无,完整性/幂等hash,PROPOSED,规范化规则OPEN
+G05,latestState,SimProvider sessionStorage,独立可变最新投影,EXISTING client / PROPOSED authority,不是服务端权威持久化
+G05,warehouse_qty,SimState.onHand,逐SKU仓内实物量,EXISTING source,包含reserved
+G05,reserved_qty,SimState.reserved,warehouse子集,EXISTING source,不重复加总
+G05,sellable_qty,sellable()=onHand-reserved,只读权威字段/引擎回执,UNKNOWN,客户端辅助函数非权威
+G05,non_sellable_qty,当前无字段,UNKNOWN，不补0,UNKNOWN,schema缺字段不证明不存在类别
+G05,inbound_qty,SimState.inbound,独立列示采购在途,EXISTING source,不并入仓内
+G05,amount_minor/currency_code/minor_unit_scale,TEST-V1全局CNY cents,逐记录金额/币种/精度,PRODUCTION OPEN,缺任一字段不得汇总
+G03,sku_reservation_ref,当前只有逐SKU聚合reserved,指定订单实际占用的SKU预留分配引用,PROPOSED / OPEN,无订单级引用无法精确释放
+G03,fulfillment_reserve_ref,当前只有全局fulfillReserveCny,指定订单对应履约资金预留分配引用,PROPOSED / OPEN,无订单级引用无法精确释放

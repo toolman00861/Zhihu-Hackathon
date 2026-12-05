@@ -1,0 +1,12 @@
+﻿序号,节点/逻辑,当前main事实,目标设计,状态,依赖/风险
+1,D01,D01待处理阻断推进,保留首购决策节点,EXISTING / PARTIAL,需确认节点日期映射
+2,D08/D02,D02首购后即可处理；confirmMarketing立即runCP02,D08日期门控；D01-D07自然需求照既有规则运行,BLOCKED（日期映射）,CV-02确认
+3,D13/OBS01,首次承接订单时设PENDING,按D13公开观察节点触发,BLOCKED（触发差异）,不得因无订单改写观察定义
+4,D23/OBS02,首次交付时设PENDING,按D23节点触发并展示RISK-05,BLOCKED（触发差异）,CV-02/05对齐
+5,D30/SYS02,advance达到horizonDays后settle,D30当日业务完成后冻结，不运行D31,EXISTING / PARTIAL,增加snapshot
+6,next public node,没有scheduler,选择最近未经过公开节点,NOT_IMPLEMENTED,不把到货/交付/回款日当节点
+7,node exhausted,没有回落逻辑,所有节点通过/跳过且无目标→D30,NOT_IMPLEMENTED,A4-06 APPROVED
+8,daily execution,advance()单日推进,循环调用同一日引擎，不跳日,PARTIAL,需检查CP重复执行
+9,hidden events,D03/EVT-01本轮不触发；无事件逻辑,D18 CP02及EV-D01指定CP中断,NOT_IMPLEMENTED,事件位置依既有规则
+10,resume,没有快进暂停状态,事件处理完成后等待用户主动继续,NOT_IMPLEMENTED,不自动恢复
+11,checkpoint markers,仅cp02Day,补齐CP01/CP03执行标记或权威事件回执,PROPOSED,避免恢复时重复执行

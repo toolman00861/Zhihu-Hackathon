@@ -1,0 +1,31 @@
+﻿用例ID,领域,测试场景,预期结果,当前状态
+G02-T01,状态,单次非法输入,任务保持原状态，不触发EXCEPTION,NOT_RUN
+G02-T02,状态,持续异常达到未来批准阈值,可信引擎设置EXCEPTION；阈值确定前不执行,NOT_RUN
+G02-T03,状态,根因解除且对账通过,恢复PENDING,NOT_RUN
+G02-T04,回执,权威回执证明已提交,恢复COMPLETED,NOT_RUN
+G02-T05,未知结果,客户端超时,先查回执；核实前阻断写入/推进/结束,NOT_RUN
+G02-T06,幂等,同operation_id同payload重复,返回原回执，不重复执行,NOT_RUN
+G02-T07,幂等,同operation_id不同payload,拒绝冲突,NOT_RUN
+G03-T01,资格,D18承接后D20检查,不具备资格,NOT_RUN
+G03-T02,资格,D18承接后D21 CP03 FIFO前检查,具备资格,NOT_RUN
+G03-T03,取消,已发货/已交付订单取消,拒绝,NOT_RUN
+G03-T04,取消,未获用户明确确认,不取消,NOT_RUN
+G03-T05,竞态,取消与FIFO并发,同一订单仅一个状态转换成功,NOT_RUN
+G03-T06,幂等,同取消operation_id重放,只释放一次预留,NOT_RUN
+G03-T07,原子性,取消事务中途失败,订单/库存/资金/凭证不出现部分提交,NOT_RUN
+G04-T01,RISK-04,支出>0且付费承接=0,CP03_POST普通非阻断提示,NOT_RUN
+G04-T02,RISK-04,自然/外部事件订单,不计入付费来源承接,NOT_RUN
+G04-T03,RISK-04,缺日级支出字段,NOT_COMPUTABLE，不按0,NOT_RUN
+G04-T04,RISK-04,未执行分支字段缺失,NOT_COMPUTABLE,NOT_RUN
+G05-T01,RISK-05,D23快照后发生风险调整,原snapshot不变,NOT_RUN
+G05-T02,RISK-05,币种/精度缺失,不汇总、不补0,NOT_RUN
+G05-T03,RISK-05,D30结束,保存快照、SYS02冻结、不运行D31,NOT_RUN
+G01-T01,快进,无下一公开节点,回落D30,NOT_RUN
+G01-T02,快进,中间日期,逐日同一引擎，不跳日,NOT_RUN
+G01-T03,中断,D18隐藏事件触发,立即中断，处理后需用户主动继续,NOT_RUN
+G01-T04,结算,D30,当日完成后冻结，不运行D31,NOT_RUN
+G04-T07,RISK-04,多个币种/精度组的同日营销支出,逐币种/精度组汇总，不跨币种相加；同日触发不引入换算金额,NOT_RUN
+G04-T08,RISK-04,TEST-V1 CNY cents作为输入,只按测试口径处理，不成为生产默认币种/精度,NOT_RUN
+G05-T05,RISK-05,没有权威sellable_qty且non_sellable_qty未知,sellable_qty显示UNKNOWN / NOT_COMPUTABLE,NOT_RUN
+G05-T06,RISK-05,可信schema证明不存在不可售库存类别且数量口径一致,才允许条件性warehouse_qty-reserved_qty,NOT_RUN
+G05-T07,RISK-05,不可售类别存在或是否存在未核实,不使用无条件等式，不把non_sellable_qty补0,NOT_RUN

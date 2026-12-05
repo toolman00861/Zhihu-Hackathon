@@ -1,0 +1,17 @@
+﻿来源类型,文件/对象,版本/标识,本轮用途,处理方式
+任务书,TECH-ISSUE-001_CV00_A4补充任务书_CV04_决策增量_V0.1.md,V0.1,唯一有效任务范围,完整读取
+审批,TECH-ISSUE-001_CV00_A4追加审批记录_V1.1.md,V1.1,四项A4批准凭证,完整读取
+去重,TECH-ISSUE-001_CV00_A4去重核验与派发勘误_V1.0.md,V1.0,确认既有工作已完成,完整读取
+CV04设计,CV04_TECH-ISSUE-001_A4技术实现设计_V1.2.md,V1.2,既有G03/G05设计、快照字段、测试映射,继承；只读
+CV04 WP,CV04_TECH-ISSUE-001_A4实施任务拆分与依赖_V1.1.md,V1.1,WP03/WP05原依赖,继承；只读
+CV04字段矩阵,CV04_TECH-ISSUE-001_A4字段与代码映射矩阵_V1.2.xlsx,V1.2,现有字段/代码候选,继承；只读
+CV04跨专业矩阵,CV04_TECH-ISSUE-001_A4跨专业一致性矩阵_V1.0.xlsx,V1.0,跨专业语义/OPEN/状态,继承；只读
+P0报告,CV04_TECH-ISSUE-001_P0依赖闭合技术核验报告_V1.0.md,V1.0,当前main源码基线/技术依赖,继承；只读
+P0 WP矩阵,CV04_TECH-ISSUE-001_P0依赖闭合WP01-WP08依赖矩阵_V1.0.xlsx,V1.0,WP状态及前置依赖,继承；只读
+Fixture规格,CV04_TECH-ISSUE-001_A4-02独立测试Fixture规格_V0.1.md,V0.1,Fixture基础/限制,继承；不重做
+Fixture 12用例,CV04_TECH-ISSUE-001_A4-02测试用例矩阵_V0.1.xlsx,V0.1 / 12 cases,既有T01-T12映射,继承；原件不修改
+Fixture依赖,CV04_TECH-ISSUE-001_A4-02Fixture实现依赖与OPEN增量_V0.1.xlsx,V0.1,Fixture/资源引用/OPEN依赖,继承；只读
+GitHub main,toolman00861/Zhihu-Hackathon / main,c3f42572... / ac8158c1...,仅检查是否有较P0更新的HEAD,无更新；不全仓扫描
+输出1,CV04_TECH-ISSUE-001_A4四项决策技术映射增量_V0.1.md,V0.1,四项决策技术增量,本轮新建
+输出2,CV04_TECH-ISSUE-001_A4决策与WP03-WP05差异矩阵_V0.1.xlsx,V0.1,结构化决策/测试/WP差异,本轮新建
+输出3,CV04_TECH-ISSUE-001_A4决策增量专业回执_V0.1.md,V0.1,CV-00专业回执,本轮新建

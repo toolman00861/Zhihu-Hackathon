@@ -1,0 +1,7 @@
+﻿资源类型,每订单逻辑引用,当前模型字段,守恒/动作要求,状态
+SKU预留,订单ID→SKU reservation ref→SKU/数量/状态,SimState.reserved[sku]聚合值,活动明细合计等于聚合预留；取消释放一次；发货消费一次,BLOCKED / XFI-05
+履约资金预留,订单ID→fulfillment reserve ref→金额/币种/状态,SimState.fulfillReserveCny聚合值,活动明细合计等于聚合预留；取消释放一次；发货消费一次,BLOCKED / XFI-05
+TEST-V1履约金额,3 CNY/单,P.fulfillCny=3,仅测试数据参考，不是生产口径,TEST-ONLY
+取消成功,取消事实+两项资源释放+权威回执,当前无取消函数/事务,同一原子事务；不得部分释放,BLOCKED
+FIFO成功,订单已发货+两项资源消费,当前FIFO聚合扣减,取消后不得再次释放；发货后取消拒绝,现有FIFO；无取消互斥
+事务回滚,取消事实/回执/资源分录全部回滚,当前无事务边界,无部分副作用；后续FIFO规则仍待决,BLOCKED / NEEDS_DECISION

@@ -1,0 +1,5 @@
+﻿决策项,批准方案,批准/锁定状态,技术映射增量,未解决技术依赖,不变边界
+XFI-01｜确认凭证,A：同日有效；CP03闸门前可撤回；次日重新预览确认,APPROVED / NOT_LOCKED,confirmationRef与operationId分离；凭证绑定run/fixture/order/资格日/预览内容/订单状态版本；同日有效至闸门开始；闸门前撤回仅使凭证失效；闸门不等待；次日新预览/新凭证,权威凭证存储/撤回串行化/订单版本/CAS/UX入口/operationId回执,不修改API/schema；不新增OP/订单状态；无有效凭证正常FIFO
+XFI-03｜确定回滚后FIFO,B：目标订单到FIFO队首时停止本轮剩余FIFO，后续订单不得越过,APPROVED / NOT_LOCKED,仅在确定失败且完整回滚后适用；先处理目标订单前序订单；目标订单到队首即停止；目标及后续订单不发货；目标保持原待发货；不取消、不释放资源、不自动重试,完整事务回滚证据/订单版本/CAS/队列截断与恢复/权威回执,UNKNOWN_OUTCOME不适用；不新增挂起状态/OrderStatus/OP09
+D23｜OBS02快照失败,A：同一D23快照恢复成功前不完成OBS02、不做动态风险判断、不推进D24,APPROVED / NOT_LOCKED,保存/完整性核验/读回全部成功才完成OBS02；失败则保持D23源状态、阻断动态风险与D24；同一snapshot身份和源状态幂等恢复；不重跑取消/FIFO,snapshot store/snapshot_id/run_id/state_version/hash/readback/原源状态恢复/精确CP挂点,不以latestState或CP03_POST代理；不重复发货或记账
+D30｜SYS02/REV01快照失败,A：D30业务完成后停表；同一最终快照恢复前不完成SYS02/完整REV01,APPROVED / NOT_LOCKED,D30业务完成→停止时间→捕获最终源状态→保存/核验/读回→SYS02完成→REV01引用同一snapshot_id；失败时保留D30源状态，只恢复同一快照；不重跑D30业务、不运行D31,snapshot store/id/hash/readback/run_id/state_version/settle最终化拆分/REV01绑定证据,不以latestState或CP03_PRE/POST代理；不运行D31

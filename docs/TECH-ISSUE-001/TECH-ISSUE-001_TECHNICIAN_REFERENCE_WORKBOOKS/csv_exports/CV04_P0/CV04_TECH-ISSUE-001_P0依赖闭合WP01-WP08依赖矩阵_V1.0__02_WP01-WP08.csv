@@ -1,0 +1,9 @@
+﻿WP,工作包,建议状态,当前源码/缺口,更新后依赖,A4决定前置,CV-00实施授权,限制
+WP01,权威命令执行边界,BLOCKED,客户端SimProvider；Agent仅日报/草案；无权威状态/事务,架构范围、身份、权威状态存储、state_version,如改已批准权限/规则需A4；重大基础设施/预算需用户决定,明确服务边界、存储候选、代码范围/回滚,CV04不得自行选基础设施
+WP02,G02任务状态与操作回执,BLOCKED,六种TaskStatus存在；无稳定operationId/持久回执/UNKNOWN_OUTCOME查询,WP01；回执存储/权限/保留/对账,A4-01异常阈值/持续性/恢复规则,授权状态机、receipt、query、audit,不新增第七TaskStatus
+WP03,G03取消/FIFO原子交易,BLOCKED,无fixture/确认凭证/Order.version/取消事实/事务/资源引用,XFI-01/03；OPEN-22/24；WP01/02；CAS/事务,确认窗口、回滚路径、KPI投影,授权fixture、取消事实、原子写集、FIFO过滤,不新增OrderStatus/OP09/挂起/售后
+WP04,G04 RISK-04同日核对,BLOCKED,仅累计marketingSpendCny；缺逐笔币种精度与计划尝试失败记录,权威账本、CV03公式、币种精度、CP03_POST,A4-04未执行分支语义/字段,授权日级字段、同日聚合与风险读取,TEST-V1 CNY cents非生产默认
+WP05,G04 RISK-05快照,BLOCKED,无snapshot store/run_id/state_version；OBS02交付触发；D30无快照,XFI-02/OPEN-23；WP01/02；CP映射；hash/幂等,A4-05精确CP、确认门槛、失败策略、D30顺序,授权快照/状态版本/读取接口,不得自选存储；未知不补0
+WP06,G01快进调度,READY_FOR_IMPLEMENTATION_REVIEW,advance每次仅推进一天；无公开节点快进调度,CV02公开节点/隐藏事件CP映射；当前HEAD,A4-06已批准；不改变范围则无需新A4,授权已批准规则下的调度实现,不是READY_FOR_IMPLEMENTATION
+WP07,旧状态兼容与迁移,BLOCKED,sessionStorage v3；无服务端状态；旧Order缺字段,WP01目标存储；CV07历史基线；迁移/回滚,不可逆数据处理/保留策略需用户决定,授权兼容、迁移、对账、回滚,不静默清除旧状态/订单
+WP08,实施验收与独立复核,BLOCKED,程序测试NOT_RUN；独立环境/轮次/重置未知；RAG风险OPEN,WP01-07；部署build身份；fixture；CV06审计,新业务预期先A4；验证已批规则不需新A4,单独测试授权、环境/重置责任、日志,CV06独立审计，CV00最终复核

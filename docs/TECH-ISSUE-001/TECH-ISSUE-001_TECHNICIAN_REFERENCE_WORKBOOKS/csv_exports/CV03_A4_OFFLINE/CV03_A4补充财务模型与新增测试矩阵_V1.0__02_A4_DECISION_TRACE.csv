@@ -1,0 +1,5 @@
+﻿事项,选择,批准内容,财务/库存后果,审批状态,依据
+XFI-01,A,同日有效；CP03闸门前可撤回；次日重新预览确认,确认/撤回/过期本身无业务或财务副作用；旧凭证不跨日,APPROVED / NOT_LOCKED,A4追加审批V1.1 §3.1
+D23失败,A,同一D23快照恢复成功、核验及读回前不完成OBS02/动态风险/D24,不重跑已完成FIFO；同一snapshot身份及源状态重试,APPROVED / NOT_LOCKED,A4追加审批V1.1 §3.2
+D30失败,A,不运行D31；同一D30最终快照恢复前不完成SYS02/完整REV01,D30业务不重跑；REV01引用同一snapshot_id,APPROVED / NOT_LOCKED,A4追加审批V1.1 §3.3
+XFI-03回滚FIFO,B,前序订单正常FIFO；目标到队首停止本轮剩余FIFO；后续不得越过,目标保持待发货并保留资源；次日重新预览确认，无确认则正常FIFO,APPROVED / NOT_LOCKED,A4追加审批V1.1 §3.4

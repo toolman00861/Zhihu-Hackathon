@@ -1,0 +1,10 @@
+﻿标记,含义,限制
+EXISTING,当前main静态源码中直接发现,不代表运行/测试通过
+OFFLINE_VERIFIED,CV-03离线工作簿/夹具可计算或对账,不代表当前main已实现
+PROPOSED,候选字段/能力,不是正式API/schema/已实现代码
+UNKNOWN,证据不足，不能确认,不得补造或推断为已实现
+NOT_COMPUTABLE,当前字段无法可靠计算,不得显示为0
+UX_GAP,原18项没有现成明确交互控件,本轮标记缺口，不新增交互ID
+PARTIALLY_APPROVED,仅已批准方向可表达,未完成细节保持OPEN/UNKNOWN
+APPROVED,用户已批准选择,仍NOT_LOCKED，等待CV-00复核/流程
+NOT_RUN,未执行程序测试,不得登记PASS

@@ -1,0 +1,33 @@
+﻿字段,内容,说明/限制
+任务编号,TECH-ISSUE-001-CV05-A4-UX-UPDATE-001,沿用CV-00继承任务编号；本轮子任务编号见下方追加记录
+执行日期,2026-12-05（UTC+8）,新加坡项目时间
+执行权限,A2,仅文字级布局/低保真候选；不开发、不改代码
+研发基线,DELIVERY-V1.0 + DELIVERY-FINAL,继承
+商业证据基线,ARCHIVE-V1.0,继承
+唯一候选数据库基线,MASTER-CANDIDATE V0.5 / f75 SHA / DRAFT,只读；不写入
+正式主数据库,UNKNOWN,不声称存在正式主库
+原交互基线,原18项状态与按钮矩阵 + CV05 V0.2实施支持,原18行逐行保留，追加UX列
+本轮状态,UX_SUPPLEMENT_COMPLETED / CV00_REVIEW_PENDING / DRAFT / NOT_LOCKED,仅文字级UX候选与原18项矩阵增量；不修改真实UI/代码/规则/参数
+真实UI / Build / Lint / 程序测试,BLOCKED / NOT_RUN,不声称PASS
+CV-06独立验收,NOT_RUN,由CV-00后续协调
+数据库合并,NOT_EXECUTED,不修改V0.5，不生成V0.6
+BASELINE-01,A / APPROVED,V0.5 f75 SHA唯一候选基线；本轮只读，不写入
+V0.5 f75 SHA-256,f75ea074662fc9809740b8c5400290343034e43a4f8551d8ad98d4e589994e88,来自CV-03 A4核验；不代表正式主数据库
+本轮执行轮次,TECH-ISSUE-001-CV00-A4-SUPPLEMENT-EXECUTION-001,沿用原任务编号，不创建新任务
+本轮任务书,TECH-ISSUE-001_CV00_A4补充任务书_CV05_V1.0.md,本轮直接执行依据；已完整读取
+CV04 A4技术设计V1.1,FOUND / REVIEWED,本轮已读取CV04 V1.1；V1.2“执行时未找到”为历史时点记录，保留不覆盖
+V1.2历史文件状态,DRAFT / NOT_LOCKED,候选UX修订；不构成正式规则或真实UI验收
+本轮子任务编号,TECH-ISSUE-001-CV00-A4-SUPPLEMENT-EXECUTION-001-CV05,CV-00第一部分并行任务
+继承任务编号,TECH-ISSUE-001-A4-CROSS-FUNCTIONAL-ALIGNMENT-ROUND-01-CV05,沿用历史任务，不新建
+CV00 A4-02补充审批,APPROVED / NOT_LOCKED,用户未确认/未响应/无效确认：不取消、不挂起，CP03正常FIFO
+MASTER-CANDIDATE V0.6.1,DRAFT / ADDENDUM-01,CV-00已接受审阅候选快照；只读，不是正式主库
+V0.5活动候选基线,MASTER-CANDIDATE V0.5 / f75 SHA / DRAFT,仍为唯一活动候选基线；只读
+CV07副本状态,待上传同一交付副本；CV07正式登记待其执行,Library上传不等于CV07主库合并
+交付版本,V1.4,A4追加审批V1.1的UX一致性增量；V1.3历史原件保留
+本轮CV06独立复审,GATED_WAITING_FOR_CV00_INTEGRATION / NOT_RUN,须由CV-00在第一部分四专业交付收齐后统一协调
+数据库合并,NOT_AUTHORIZED / NOT_EXECUTED,CV-07仅接收归档副本；本轮不合并、不生成V0.6.2
+A4追加审批,XFI-01=A；D23失败=A；D30失败=A；XFI-03=B,四项均APPROVED / NOT_LOCKED；不代表技术实现或schema批准
+A4-05整体状态,PARTIALLY_APPROVED / NOT_LOCKED,仅D23/D30失败策略子项获批；币种/精度、快照技术能力等仍OPEN
+P0整体状态,NOT_CLOSED,CV-00集中整合及CV-06独立审计闸门仍有效
+代码实施授权,NOT_AUTHORIZED,本轮仅UX候选，不修改UI/代码/API/schema/DB
+交互范围,原18项18/18；P01-P04四页,无新增页面/按钮/交互ID/OP/任务/事件/售后机制

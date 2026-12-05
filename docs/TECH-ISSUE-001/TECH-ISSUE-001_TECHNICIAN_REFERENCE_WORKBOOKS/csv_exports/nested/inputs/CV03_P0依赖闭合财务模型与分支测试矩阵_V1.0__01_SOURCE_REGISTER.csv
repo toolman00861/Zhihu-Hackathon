@@ -1,0 +1,17 @@
+﻿类别,文件/对象,核验状态,证据/限制
+CV00 taskbook,CV00_TECH-ISSUE-001_P0依赖闭合与下一阶段并行工作包部署方案_V1.0.md,Library full read,第3.2节任务依据；CV02 P0独立交付未找到
+Active candidate,CROSSVEIL_MASTER_CANDIDATE_V0.5.xlsx,RAW_BYTES_READ / SHA MATCH,479744 bytes; f75ea074662fc9809740b8c5400290343034e43a4f8551d8ad98d4e589994e88; 104 sheets; read-only
+Addendum candidate,CROSSVEIL_MASTER_CANDIDATE_V0.6.1.xlsx,RAW_BYTES_READ / SHA MATCH,573128 bytes; 73861dac6b0469894192e95b0c90f47a8761048f65c9f2f198e59b3dcaf6b069; 127 sheets; read-only
+TEST-V1,V0.5/V0.6.1 09_TEST_V1,48 rows cross-check PASS,order_cap=UNLIMITED; ship_cap=30; cancel_enabled=0; refund_enabled=0
+CV02,CV02_TECH-ISSUE-001_A4规则追踪矩阵_V1.2.xlsx,RAW_BYTES_READ / SHA COMPUTED,f83dbc3174a72828458e83b55b2dfba93aea217e6776e4766d97864859400f25
+CV03,CV03_TECH-ISSUE-001_A4财务与风险模型增量_V1.1.xlsx,RAW_BYTES_READ / SHA COMPUTED,496dda99923776d767038824a563b508bbbfb4791eefea5ba5eff27c68489445
+CV00 ledger,TECH-ISSUE-001_CV00_CV02-CV05交付SHA与跨专业差异台账_V1.0.xlsx,RAW_BYTES_READ / SHA COMPUTED,1f5bdac53b39347807e54a74e53c6ab03ecf62e3e537b28ad183d8d388a129ee
+CV04 register,TECH-ISSUE-001_CV00_CV04补充OPEN与依赖登记_V1.0.xlsx,RAW_BYTES_READ / SHA COMPUTED,bbea0eecc7040e78b120a0e48c27060af683dcf89a664d508cc78f7c8c992994
+CV04 design,CV04_TECH-ISSUE-001_A4技术实现设计_V1.2.md,Library full read,PROPOSED / NOT_IMPLEMENTED / NOT_LOCKED
+CV04 supplement,CV04_TECH-ISSUE-001_A4补充技术分析_V1.0.md,Library full read,OPEN-22/23/24 evidence; code cap30 static finding
+CV04 WP split,CV04_TECH-ISSUE-001_A4实施任务拆分与依赖_V1.1.md,Library full read,WP03/WP05 dependencies; no implementation authorization
+CV05 UX,CV05_TECH-ISSUE-001_A4状态文案与布局候选_V1.3.md,Library full read,confirmation UX and snapshot availability candidates
+DELIVERY product,CROSSVEIL_MVP_统一产品规范_DELIVERY-V1.0.md,Library full read,Integrated PENDING document; not new approval
+DELIVERY calculation,CROSSVEIL_MVP_经营计算说明_DELIVERY-V1.0.md,Library full read,PENDING integrated calculation note; full FIN original pending recovery
+Original ARCHIVE,CROSSVEIL_正式Demo商业参数表_ARCHIVE-V1.0.xlsx,NOT_DIRECTLY_MATERIALIZED,V0.5/V0.6.1 TEST_V1 copies used; source gap retained
+CV02 P0 standalone,TECH-ISSUE-001-CV00-P0-DEPENDENCY-CLOSURE-001-CV02,NOT_FOUND_IN_LIBRARY,CV02 V1.2 existing rule matrix used; no new candidate invented

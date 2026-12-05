@@ -1,0 +1,13 @@
+﻿测试ID,场景,Fixture前置条件,操作/触发,预期业务结果,需观察的权威证据,当前可测试性,阻断/状态,关联依据
+CV04-FX-T01,没有确认,D21 CP03 PRE；D18目标订单待发货；无明确确认事件；资源预留有效,进入D21取消检查后继续CP03 FIFO,不取消、不挂起、不等待；目标订单按原n参加FIFO；其他订单继续,无取消事实/成功回执；订单状态、shipDay、FIFO序列；资源引用未释放,完整取消分支不可测；程序NOT_RUN,BLOCKED_FOR_CANCEL_PATH,A4-02 DECISION-01；CV03 G03-XF-03
+CV04-FX-T02,明确无效的确认,确认对象与run/fixture/order不匹配；不以未批准的过期时长作为判据,提交前验证确认凭证绑定,不执行取消；不挂起/不等待；正常FIFO,凭证校验拒绝记录；拒绝回执；订单及资源无变化,确认绑定规则尚需CV00明确；程序NOT_RUN,BLOCKED,XFI-01；A4-02
+CV04-FX-T03,用户未响应/无确认事件,D21目标订单具备资格；没有确认提交事件；不设定超时阈值,继续到CP03取消闸门,沉默/未操作不视为同意；不取消、不挂起、不等待；正常FIFO,无取消事实；无取消成功回执；目标订单参加原FIFO,业务预期已批准；程序NOT_RUN,BLOCKED_FOR_CANCEL_PATH,A4-02 DECISION-01
+CV04-FX-T04,用户有效明确确认,确认凭证与指定run/fixture/order绑定；订单仍待发货/未交付；资源引用活动,提交前复核订单状态及预期版本，以CAS或等效原子条件提交取消,取消成功时写入独立取消事实；订单不再进入FIFO；资源各释放一次,确认凭证、预期/提交后订单版本、权威取消事实、持久回执、SKU/履约资金分录,当前无取消服务/持久回执/资源引用；程序NOT_RUN,BLOCKED,XFI-01/04/05/06；CV03 G03
+CV04-FX-T05,FIFO先成功,目标订单在D21 CP03 FIFO中；FIFO先提交状态转换,FIFO先以当前订单版本成功提交发货，再提交取消请求,FIFO竞争成功；订单保持已发货；后续发货前取消因版本/状态变化被拒绝,shipDay、订单状态版本、FIFO事务回执、资源消费分录、取消拒绝回执,有FIFO路径，无取消竞态路径；程序NOT_RUN,PARTIAL_STATIC_ONLY,A4-02；CV03 G03-XF-04/06
+CV04-FX-T06,取消先成功,有效确认；目标订单仍待发货；取消事务先取得权威状态转换,取消先以预期订单版本成功提交，FIFO随后尝试同一订单,取消竞争成功；FIFO读取新版本并跳过目标订单；同一订单不能同时取消与发货,取消事实、事务回执、订单版本、FIFO排除记录、资源释放记录,缺少取消事务/互斥/取消事实；程序NOT_RUN,BLOCKED,XFI-01/03/04/05/06
+CV04-FX-T07,同一operationId重复提交,同一run内同一operationId、相同请求内容；首次已有权威回执,重放同一请求,返回原持久回执；不重复释放资源或重复扣账,operationId、payload hash、原receipt ID、重复请求日志、资源唯一性,CV03仅离线/内存模型；无持久回执；程序NOT_RUN,BLOCKED,XFI-06；A4-01
+CV04-FX-T08,首次结果UNKNOWN_OUTCOME后查询,首次提交已发出但调用方未取得确定结果；保留原operationId,用同一operationId查询权威持久回执；不得盲目生成新ID重试,先查原回执；仍未知时不盲重试。查询后恢复/继续FIFO规则不超出A4-01未决语义,原operationId、权威回执状态、请求摘要、查询结果、无重复写入证据,当前无权威持久回执；程序NOT_RUN,BLOCKED / A4-01_DEPENDENCY,A4-01；XFI-06
+CV04-FX-T09,取消后订单级资源释放一致性,目标订单持有SKU预留引用及履约资金预留引用；聚合值与明细初始一致,取消成功后核对单笔与聚合资源,SKU预留和履约资金预留各释放一次；SKU实物库存不因取消本身扣减；不重复释放；不在本测试定GMV/KPI,订单级SKU ref、履约资金ref、reserved[sku]、fulfillReserveCny、cash、事务回执,现有模型只有聚合值；无单笔引用；程序NOT_RUN,BLOCKED,XFI-05；CV04-OPEN-24；CV03 G03
+CV04-FX-T10,未确认目标订单时其他订单正常FIFO,D21目标订单未确认；另有控制订单；各订单有确定n顺序；需求为空,执行正常CP03 FIFO,目标订单不因未确认而挂起；目标及其他订单按原n顺序参加FIFO；shipPerDay限制仍有效,待发货队列、n排序、shipDay、发货数≤30、取消副作用为0,现有FIFO可静态追踪；无取消闸门；程序NOT_RUN,PARTIAL_STATIC_ONLY,A4-02 DECISION-01；CV03
+CV04-FX-T11,同一operationId不同请求内容,同一run内复用已存在operationId，但payload hash不同,再次提交不同请求内容,拒绝请求冲突；不得复用原回执或产生新副作用,operationId、原/新payload hash、冲突回执、资源无变化,CV03离线模型有断言；生产持久化未实现；程序NOT_RUN,BLOCKED,XFI-06；CV03 G03
+CV04-FX-T12,取消事务确定失败且整体回滚,有效确认；事务中途确定失败；权威结果证明整体回滚,核对取消事务写集及回滚结果,取消事实/成功回执/资源释放不得部分保留；后续FIFO策略保持BLOCKED/NEEDS_DECISION,事务回滚证明；订单版本未错误递增；SKU/履约资金分录前后相同；无成功取消事实,回滚后的FIFO规则未批准；程序NOT_RUN,BLOCKED / NEEDS_DECISION,XFI-03；CV03 G03-XF-11

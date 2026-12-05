@@ -1,0 +1,7 @@
+﻿缺口,事实,状态,处理
+CV02 P0 candidate,未找到独立P0子任务候选包,UNKNOWN / INPUT_NOT_FOUND,使用CV02 V1.2规则追踪矩阵，不虚构候选
+Original ARCHIVE-V1.0,未能直接物化原始归档参数工作簿,SOURCE_NOT_DIRECTLY_AVAILABLE,V0.5/V0.6.1 TEST_V1 48条一致；原始档案待恢复
+Full FIN-FINAL,完整原始FIN-FINAL全文未恢复,UNKNOWN / SOURCE_GAP,使用DELIVERY-V1.0计算说明及CV03 V1.1模型
+Current GitHub HEAD,CV03未重新读取当前main HEAD,NOT_VERIFIED_BY_CV03,orderCap=30沿用CV04静态核验，交CV04核实
+fixtureId/order-level reservations,当前技术资料无fixtureId及订单级资源引用,BLOCKED / NOT_IMPLEMENTED,需独立fixture隔离及订单级资源分配证据
+Snapshot store/run_id/state_version,无append-only快照存储及权威状态版本,BLOCKED / NOT_IMPLEMENTED,不能保证D23/D30历史快照成功、不可变及可重试

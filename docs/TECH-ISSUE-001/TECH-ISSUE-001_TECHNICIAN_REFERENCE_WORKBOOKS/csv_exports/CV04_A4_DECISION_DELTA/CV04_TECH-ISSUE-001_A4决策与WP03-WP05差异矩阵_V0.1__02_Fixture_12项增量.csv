@@ -1,0 +1,13 @@
+﻿既有测试ID,既有场景,本轮增量映射,是否改写原用例,当前程序状态
+CV04-FX-T01,没有确认,保持：无有效confirmationRef时不取消、不挂起、不等待，正常FIFO,否；仅继承,NOT_RUN
+CV04-FX-T02,明确无效的确认,增加：run/fixture/order/资格日/预览/订单版本错绑或失效时拒绝取消，正常FIFO,否；追加断言,NOT_RUN
+CV04-FX-T03,用户未响应/无确认事件,保持：沉默不构成同意；CP03不等待，正常FIFO,否；仅继承,NOT_RUN
+CV04-FX-T04,用户有效明确确认,增加：同一模拟日、闸门开始前有效；闸门前撤回使凭证失效；闸门后确认不追溯；次日需新预览/新凭证,否；追加断言,NOT_RUN
+CV04-FX-T05,FIFO先成功,保持：FIFO先发货后订单版本/状态变化，旧确认凭证不得提交发货前取消,否；仅继承,NOT_RUN
+CV04-FX-T06,取消先成功,保持：有效确认后取消成功与FIFO原子互斥；不新增正式OrderStatus,否；仅继承,NOT_RUN
+CV04-FX-T07,同一operationId重复提交,保持：同ID同payload返回原权威回执；confirmationRef不等于operationId,否；追加区分,NOT_RUN
+CV04-FX-T08,首次结果UNKNOWN_OUTCOME后查询,保持：按原operationId查询；UNKNOWN_OUTCOME不套用XFI-03确定回滚后的FIFO停止策略,否；仅继承,NOT_RUN
+CV04-FX-T09,取消后订单级资源释放一致性,保持：取消成功时仅释放目标订单资源一次；确定回滚时资源分录完全不变,否；补充分支映射,NOT_RUN
+CV04-FX-T10,未确认目标订单时其他订单正常FIFO,保持：无有效凭证时目标订单与其他订单均按原FIFO顺序处理,否；仅继承,NOT_RUN
+CV04-FX-T11,同一operationId不同请求内容,保持：同ID异payload拒绝冲突，不复用回执、不产生新副作用,否；仅继承,NOT_RUN
+CV04-FX-T12,取消事务确定失败且整体回滚,更新原BLOCKED/NEEDS_DECISION预期：先处理目标订单前序订单；目标订单到FIFO队首时停止本轮剩余FIFO；后续订单不得越过；目标保持待发货；不产生取消事实、不释放资源、不自动重试,仅更新预期结果，不改ID/Fixture,NOT_RUN

@@ -1,0 +1,11 @@
+﻿编号,选择,审批状态,LOCK状态,批准范围/审计边界,审计判断
+A4-01,A,PARTIALLY_APPROVED,NOT_LOCKED,EXCEPTION可恢复非终态；可信引擎责任；UNKNOWN_OUTCOME查权威回执,状态保留正确；阈值/持久回执OPEN
+A4-02,A,APPROVED,NOT_LOCKED,指定独立测试订单、明确确认、提交前复核、取消/FIFO原子互斥,状态保留正确
+A4-03,A,APPROVED,NOT_LOCKED,accept_day后两个完整模拟自然日；D18后最早D21 CP03取消判断,状态保留正确
+A4-04,A,PARTIALLY_APPROVED,NOT_LOCKED,同日CP03后实际付费支出与付费来源实际承接订单核对,状态保留正确；未执行字段OPEN
+A4-05,A,PARTIALLY_APPROVED,NOT_LOCKED,D23/D30展示、风险/库存/履约/待结算分组,四项快照失败子决策获批不升级整体状态
+A4-06,A,APPROVED,NOT_LOCKED,公开节点耗尽后快进回落D30；D30不运行D31,状态保留正确
+XFI-01,A,APPROVED,NOT_LOCKED,同日确认、闸门前撤回、次日新确认,同日二次确认及并发仍OPEN
+D23,A,APPROVED,NOT_LOCKED,失败阻断OBS02/动态风险/D24；同一快照恢复；不重跑FIFO,业务语义PASS；实现BLOCKED
+D30,A,APPROVED,NOT_LOCKED,失败阻断SYS02/完整REV01；不运行D31；同一快照恢复,业务语义PASS；实现BLOCKED
+XFI-03,B,APPROVED,NOT_LOCKED,完整回滚后前序FIFO；目标到队首停止剩余队列,业务语义PASS；实现BLOCKED

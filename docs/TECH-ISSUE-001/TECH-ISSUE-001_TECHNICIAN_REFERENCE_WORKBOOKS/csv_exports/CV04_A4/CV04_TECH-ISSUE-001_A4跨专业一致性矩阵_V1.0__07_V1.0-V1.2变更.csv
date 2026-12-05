@@ -1,0 +1,9 @@
+﻿变更ID,对象,V1.0/V1.1历史,V1.2对齐,状态
+V12-01,A4-02未确认分支,等待/继续FIFO OPEN,方案A：不取消、不挂起、不等待，CP03正常FIFO,APPROVED / NOT_LOCKED
+V12-02,OrderStatus取消枚举,V1.1曾建议“已取消”,撤回；不新增未经批准的正式状态枚举,PROPOSED withdrawn
+V12-03,取消事实记录,当前无,独立append-only取消事实/回执候选,PROPOSED / OPEN
+V12-04,OBS02触发,main首次交付触发,D23日期触发；交付仅影响快照内容,NOT_IMPLEMENTED
+V12-05,快照CP边界,V1.1日末快照候选,相对顺序明确；精确CP03_POST/D30 SYS02顺序OPEN,OPEN / NEEDS_CV00_COORDINATION
+V12-06,snapshot/latestState,无持久快照,append-only snapshot与latestState分离,PROPOSED
+V12-07,实施任务拆分,WP03未确认分支OPEN；WP05 OBS02/快照OPEN,更新WP03/WP05；其他WP沿用,V1.1
+V12-08,审计历史,CV06 AUD-A4-02 BLOCKED,保留历史原件；决策分支后续获批，程序仍BLOCKED,HISTORICAL_RETAINED

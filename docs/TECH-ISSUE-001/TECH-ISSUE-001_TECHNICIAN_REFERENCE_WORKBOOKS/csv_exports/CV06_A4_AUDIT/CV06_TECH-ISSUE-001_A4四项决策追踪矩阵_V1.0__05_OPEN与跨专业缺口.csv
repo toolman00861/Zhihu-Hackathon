@@ -1,0 +1,14 @@
+﻿编号,类别,状态,缺口,责任/关闭证据
+CV02-A4-OPEN-11,CP边界,OPEN,D23精确CP01/02/03_PRE/POST及OBS02/动态风险先后,CV-00协调；技术CP映射+独立复核
+CV02-A4-OPEN-12,CP边界,OPEN,D30业务完成边界及快照与CP挂点,CV-00协调；D30代码挂点证据
+CV02-A4-OPEN-13,测试对齐,OPEN,A402-T03旧测试预期按DECISION-01对齐,CV-00统一测试版本增量
+CV02-A4-OPEN-14,并发/UX,OPEN,撤回/闸门序列化及既有18项交互映射,CV04/CV05设计证据；实施测试
+CV02-A4-OPEN-15,政策细节,OPEN,同日撤回后是否允许再次确认,CV-00协调；如改变批准语义需A4
+CV02-A4-OPEN-16,字段/UX,UNKNOWN,凭证字段、持久化、失效事件及交互映射,CV04/CV05字段与控件证据
+CV02-A4-OPEN-17,D23能力,BLOCKED,snapshot identity/source state/完整性/读回/幂等未验证,WP05实现与CV06独立测试
+CV02-A4-OPEN-18,D30能力,BLOCKED,最终快照与SYS02/REV01绑定未验证,WP05实现与CV06独立测试
+CV02-A4-OPEN-19,FIFO映射,UNKNOWN,目标队首截断及次日重确认引擎映射,WP03技术实现及测试
+P0 OPEN-22,参数冲突,CONFLICT,order_cap=UNLIMITED与源码30冲突,CV-00协调来源与配置映射
+P0 OPEN-24,KPI口径,OPEN/CONFLICT,净GMV/履约率正式映射未核定,CV-00协调正式DELIVERY-FINAL与代码
+GLOBAL-UNKNOWN,实现能力,NOT_VERIFIED,持久回执、快照store、真实程序行为未知,实际build、运行环境及证据
+FIN-FINAL/MIG-F0034/37,原始来源,UNKNOWN/BLOCKED,原始字节及完整FIN-FINAL未恢复,CV-07/责任专业按原任务恢复

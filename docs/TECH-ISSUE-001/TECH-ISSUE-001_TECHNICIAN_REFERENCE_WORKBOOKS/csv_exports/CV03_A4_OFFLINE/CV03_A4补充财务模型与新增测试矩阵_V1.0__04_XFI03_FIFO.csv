@@ -1,0 +1,9 @@
+﻿节点,处理,财务/库存规则,模型结果,结果,用例
+CP03开始,完整回滚已由权威回执确认,目标前序订单按FIFO正常处理,本轮模型处理PRE-001、PRE-002,PASS,A4-CV03-07
+目标到队首,停止本轮剩余FIFO,目标及后续订单均不发货；不允许越过,TARGET-003及SUCC-004均保持PENDING_SHIPMENT,PASS,A4-CV03-08/A4-CV03-10
+目标资源,保留原预留,SKU预留及履约资金预留不释放；取消事实不成立,仓内2、reserved2、履约预留¥6,PASS,A4-CV03-08
+财务取消分录,无,GMV/净GMV模型参考不扣减；收入/退款/COGS不增加,取消0；revenue/refund/COGS=0,PASS,A4-CV03-08
+前序FIFO正常副作用,按既有规则入账,现金-¥6；履约预留-¥6；仓内/预留-2；在途+2；发货费用+¥6,"现金¥9,994；预留¥6；在途2",PASS,A4-CV03-09
+次日无新确认,正常FIFO,目标及后续订单正常发货；旧凭证不复用,D22 shipped TARGET-003、SUCC-004,PASS,A4-CV03-11
+失败命令重试,不自动重试,保留原operationId；不创建新operationId,retry=0；new_operation_ids=[],PASS,A4-CV03-12
+UNKNOWN_OUTCOME,查询同一operationId,不得假定回滚，不进入XFI-03=B,QUERY_SAME_OPERATION_ID,PASS,A4-CV03-13

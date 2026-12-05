@@ -1,0 +1,16 @@
+﻿序号,阶段,要求/字段,当前事实,V1.2目标设计,状态,边界/依赖
+1,资格,accept_day,Order.day在承接时写入,eligible_day=accept_day+3；D18→D21 CP03 FIFO前,APPROVED规则 / 映射OPEN,不得用pending_since_day反推历史
+2,隔离,fixture_id,当前无fixture标记,仅CV00指定独立测试订单,PROPOSED / BLOCKED,fixture建立与隔离OPEN
+3,未确认分支,user_confirmation,CV00 DECISION-01方案A,无有效确认：不取消、不挂起、不等待；CP03及其他订单正常FIFO,APPROVED / NOT_LOCKED,不是待决事项；程序NOT_IMPLEMENTED
+4,确认凭证,confirmationRef,当前无,明确用户确认后形成可追溯凭证,PROPOSED / OPEN,UX控件与凭证机制未实现
+5,提交前复核,Order.status/version,只有status，无version,重读权威状态、版本、未发货/未交付及fixture/资格,PROPOSED / BLOCKED,已发货/已交付拒绝
+6,原子互斥,cancel vs FIFO,当前runCP03直接FIFO，无取消函数,同一order_id竞争同一锁/CAS/事务边界，只能一个成功,PROPOSED / BLOCKED,事务存储OPEN
+7,取消事实,OrderStatus,当前四个既有值，无已取消,不新增正式OrderStatus；独立追加式取消事实记录作为候选,PROPOSED / NEEDS_CV00_COORDINATION,V1.1“已取消”枚举候选撤回
+8,幂等,operationId/payload_hash,当前无,同ID同payload返回原回执；同ID异payload拒绝,PROPOSED / BLOCKED,正式字段命名camel/snake OPEN
+9,原子写集,订单/库存/资金/净GMV/回执,当前无取消事务,取消事实、回执、reserved释放、履约预留释放、netGMV同事务,PROPOSED / BLOCKED,任一失败全部回滚
+10,现金/履约预留,cashCny/fulfillReserveCny,字段存在,cash不变；履约预留释放一次；可用资金相应增加,PROPOSED invariant,TEST-V1 CNY cents不代表生产货币元数据
+11,库存,onHand/reserved/sellable,onHand/reserved存在；sellable为客户端helper,仓内不变；reserved减少；无权威sellable时不显示生产可售值,PROPOSED,不得以onHand-reserved推导权威sellable
+12,GMV/损益,salesThb/netGMV/revenue,salesThb按orders.length；无netGMV,累计GMV保留；netGMV扣取消单；不确认收入/退款/未发货COGS,PROPOSED,净GMV字段/读取模型OPEN
+13,未知结果,operation receipt,无持久回执,先查原operationId；未知未解除不得盲重试/推进,PROPOSED / BLOCKED,沿用A4-01 UNKNOWN_OUTCOME边界
+14,范围,OP09/售后/订单挂起,OP01-08,不新增OP09、挂起状态、售后机制或正式状态枚举,APPROVED / REQUIRED,仅独立测试fixture
+15,资源分配引用,当前reserved/fulfillReserveCny均为聚合值，无订单级reservation/allocation ref,新增sku_reservation_ref与fulfillment_reserve_ref候选，确保只释放该订单对应预留一次,PROPOSED / OPEN,当前不能实现可验证的订单级释放,

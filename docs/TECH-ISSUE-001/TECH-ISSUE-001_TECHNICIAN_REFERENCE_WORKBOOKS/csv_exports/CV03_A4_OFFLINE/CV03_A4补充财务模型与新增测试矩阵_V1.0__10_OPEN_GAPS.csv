@@ -1,0 +1,8 @@
+﻿缺口,事实,状态,处理边界
+DELIVERY-FINAL MIG-F0034,"历史登记8,521 bytes及SHA；原始字节未恢复",UNKNOWN / RAW_BYTES_UNAVAILABLE,不以历史摘要或Historical_Decision_Register替代
+DELIVERY-FINAL MIG-F0037,"历史登记14,201 bytes及SHA；原始字节未恢复",UNKNOWN / RAW_BYTES_UNAVAILABLE,不以二次登记摘要替代原始审批工作簿
+FIN-FINAL完整原件/原33指标,当前可访问资料未恢复完整原始FIN与33指标详细定义,UNKNOWN / NOT_RECOVERED,不补造正式财务公式/指标
+DELIVERY-V1.0计算说明,当前可读PENDING副本SHA与历史MIG-F0041指纹不匹配,PENDING_REFERENCE_ONLY,只作模型参考，不当作正式批准原件
+snapshot store / source-state persistence,无真实持久化、run/state版本及恢复/读回程序证据,BLOCKED / NOT_IMPLEMENTED / NOT_RUN,离线内存模型不等于程序实现
+真实FIFO / XFI03 rollback receipt,未执行真实DB事务、并发、权威回执与队列截断,NOT_RUN,程序测试须另行授权并由CV06独立审计
+SYS02 / REV01 / D24 gating,未执行真实日期推进、快照存储及最终化绑定,NOT_RUN / BLOCKED,不得把离线PASS写成程序PASS

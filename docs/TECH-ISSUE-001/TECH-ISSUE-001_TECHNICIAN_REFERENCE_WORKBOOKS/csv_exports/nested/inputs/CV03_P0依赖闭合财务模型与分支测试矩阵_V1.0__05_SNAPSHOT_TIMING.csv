@@ -1,0 +1,7 @@
+﻿时点候选,捕获位置,三组风险数据影响,限制,状态
+D23 candidate PRE-FIFO,接单/取消后、FIFO前,warehouse/reserved仍含目标单；pending/reserve较高；transit较低,不是完整日末状态候选,不作为正式OBS02快照
+D23 candidate post-FIFO,当日FIFO后、重大风险检查前,仓内/预留减少；待发货转运输中；履约预留释放并支付发货费,与CV02 CP03_PRE相对顺序较一致,精确代码挂点/OBS02确认展示OPEN
+D23 CP03_POST,日末任务/事件处理后的latestState,可能含后续事件/任务状态,不得冒充D23原日末snapshot,latestState与immutable snapshot分离
+D24 latestState,D24新日CP01/02/03后,库存/订单/待结算继续变化,不能重建D23原始状态,不得fallback
+D30 candidate A,D30业务完成后、SYS02冻结前,记录D30业务完成状态,精确commit顺序未批准,PROPOSAL
+D30 candidate B,SYS02冻结后、REV01创建前,记录已冻结D30状态,若冻结改变状态字段需定义快照范围,PROPOSAL

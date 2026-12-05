@@ -1,0 +1,15 @@
+﻿依赖ID,依赖事项,当前状态,最小技术前置条件,影响工作,需A4审批?,CV-00实施授权?
+DEP-01,orderCap来源映射,SOURCE_MAPPING_CONFLICT / OPEN,CV-00协调TEST-V1与当前源码映射；不改任何值,Fixture运行基线,若改正式规则/参数则CHANGE+A4,需要
+DEP-02,accept_day字段映射,OPEN / CV02-A4-OPEN-04,确认Order.day到accept_day映射；保留D18/D19/D20/D21,D21资格判断,同一已批准语义不需新A4；改变资格需A4,需要
+DEP-03,Fixture builder/loader,BLOCKED,隔离harness可创建D21 CP03 PRE并校验输入摘要,全部取消测试,现有指定fixture范围内不需新A4,需要
+DEP-04,独立运行隔离,BLOCKED,独立测试环境/命名空间；与Demo/正式数据分离,全部测试,重大预算/数据访问事项另审,需要
+DEP-05,订单级SKU资源引用,BLOCKED / XFI-05,单笔订单关联SKU预留账本；可查询、释放/消费一次,资源守恒,改变正式资产语义需A4,需要
+DEP-06,订单级履约资金引用,BLOCKED / XFI-05,单笔订单关联履约资金预留；金额/币种/状态可追溯,资源守恒,改变正式资金语义需A4,需要
+DEP-07,取消事实权威表示,BLOCKED / XFI-04,独立事实/事件记录，不新增正式OrderStatus,取消后FIFO/投影,新增正式状态或改变KPI需A4,需要
+DEP-08,取消/FIFO原子互斥,BLOCKED,权威状态版本/CAS或等效事务边界；单订单只能一方成功,竞争测试,超出已批业务语义须A4,需要
+DEP-09,operationId与持久回执,BLOCKED / XFI-06,持久回执、payload hash、查询责任、UNKNOWN_OUTCOME流程,幂等/未知结果,A4-01剩余语义仍待决,需要
+DEP-10,Fixture复跑/重置/审计,BLOCKED,独立运行命名空间、模板摘要、运行日志、证据保留,复跑/追溯,不改变业务规则,需要
+DEP-11,CV-06独立审计/实际测试,NOT_STARTED / NOT_RUN,实现完成后独立执行，留原始日志和环境证据,最终验收,由CV-00协调，最终验收归用户,需要CV-00派发
+DEP-12,CV-07追加归档,PENDING_RECEIPT,接收副本、核SHA、登记索引与版本；不合并主库,正式归档,不需A4,CV-00/CV-07流程
+DEP-13,订单版本/CAS,BLOCKED,取消提交与FIFO发货须基于同一权威订单版本/等效并发控制；只有一方成功,取消/FIFO竞态,已批准语义内不新增A4；改变业务规则需A4,需要
+DEP-14,清理/重置责任人,NOT_ASSIGNED / BLOCKED,CV-00指定测试环境所有者及临时数据清理责任人；CV-07归档核验后再清理,复跑/审计/环境卫生,不改变业务规则,需要CV-00指定

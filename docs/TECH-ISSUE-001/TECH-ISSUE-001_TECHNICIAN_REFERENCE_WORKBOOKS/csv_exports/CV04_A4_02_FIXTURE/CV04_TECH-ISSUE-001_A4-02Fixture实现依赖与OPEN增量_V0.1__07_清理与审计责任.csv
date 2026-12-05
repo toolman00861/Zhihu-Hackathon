@@ -1,0 +1,6 @@
+﻿责任方,候选职责,当前状态,约束
+CV-00,指定测试环境所有者、运行授权人及临时数据清理责任人；确认归档完成后批准清理,NOT_ASSIGNED,未指定责任人时清理BLOCKED
+CV-04,获CV-00实施授权后准备Fixture builder/loader及运行记录,NOT_AUTHORIZED,不自行批准生产数据清理
+CV-06,按CV-00派发独立执行/审计并保存原始证据,NOT_STARTED,CV04自检不替代独立审计
+CV-07,接收Fixture模板、运行证据、回执及SHA并追加归档,PENDING_RECEIPT,需正式接收回执
+清理顺序,测试结束→证据导出→CV07归档核验→CV00确认保留要求→指定责任人清理,BLOCKED,不得删除模板、审批凭证或审计档案

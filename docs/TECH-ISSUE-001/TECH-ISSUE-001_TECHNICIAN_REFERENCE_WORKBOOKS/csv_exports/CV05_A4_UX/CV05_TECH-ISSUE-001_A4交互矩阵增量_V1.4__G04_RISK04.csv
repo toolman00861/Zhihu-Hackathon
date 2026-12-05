@@ -1,0 +1,12 @@
+﻿项目,证据/文案,可计算性/时点,限制
+评估窗口,同日,已按用户选择A；评估点为当日CP03_POST,PARTIALLY_APPROVED / NOT_LOCKED
+提示条件,actual paid spend > 0 AND paid-source accepted orders = 0,必须两项数据完整且可追溯,候选展示，不是因果判断
+候选文案,当日已记录实际付费支出，但当日未记录到付费来源标记的实际承接订单。本提示仅反映来源标记核对，不代表因果增量或广告效果判断。,普通风险、只读、不阻断,不得写广告无效/ROI失败/因果增量为零
+实际支出来源,CV03 A4：actual_paid_spend_minor(d)=Σ(-cash_delta_minor)；仅ledger.event=marketing、day=d、cash_delta_minor<0的实际支出；不使用预算/承诺/潜需,TEST-V1内部单位为CNY cents；生产逐记录currency_code及minor_unit_scale缺失；金额按通用amount_minor语义,每笔参与金额记录均须有可信currency_code及minor_unit_scale；缺任一字段/完整性未知→UNKNOWN/NOT_COMPUTABLE；多币种分组展示、不跨币种合计、不固定CNY
+当前main支出,当前main仅累计marketingSpendCny；未见日级实际支出账本/快照,NOT_COMPUTABLE（当前main同日口径）,仅累计值不能代替同日支出；显示“当日实际付费支出暂不可判断”，不显示0
+付费来源承接,"paid_source_accepted_orders(d)=COUNT(DISTINCT order_id)；source∈{M02,M03}且accept_day=d",只数已成功承接订单；不数M01、EV-M01或潜在需求；当前main Order.day/source仅可派生paid/natural,来源标签不证明因果；相关订单/来源记录不完整时UNKNOWN/NOT_COMPUTABLE
+资金不足未执行分支,缺planned_budget/attempted/execution_failed/reason,NOT_COMPUTABLE,不得显示为已确认事实；cash_missed不是营销未执行原因
+潜在需求,TEST模型潜在需求，不是实际订单,不作为RISK04触发条件,CP03前不得冒充实际承接
+历史诊断,150 route-day同日检查0触发；N=1..30共2325滚动窗口0触发,离线诊断结果,不改变用户批准的同日窗口
+普通风险边界,不阻断经营、不新增任务/OP、不设置CPA/ROAS/百分比阈值,沿用A4-04批准语义,PARTIALLY_APPROVED / NOT_LOCKED
+data_completeness,complete(d)须覆盖营销支出账本、付费来源实际承接订单、逐记录currency_code及minor_unit_scale,任一关键输入缺失或完整性未知→UNKNOWN/NOT_COMPUTABLE,不得将缺记录当0；不误触发，也不误显示无风险

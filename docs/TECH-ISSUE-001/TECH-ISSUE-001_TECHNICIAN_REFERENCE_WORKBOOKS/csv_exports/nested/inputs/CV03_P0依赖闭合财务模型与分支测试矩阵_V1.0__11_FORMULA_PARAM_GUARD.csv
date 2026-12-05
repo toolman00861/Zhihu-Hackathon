@@ -1,0 +1,12 @@
+﻿项目,当前口径/值,本轮处理,保护边界
+累计GMV,累计承接商品金额（含已取消历史承接）,保持原公式,不得删除取消订单
+净GMV,累计GMV−发货前取消金额,保持模型口径；当前代码无正式字段,不擅自新增正式公式/字段
+收入/COGS,有效交付确认收入及COGS,保持原口径,取消前未交付不确认收入/COGS
+现金/可用资金,现金−履约预留,保持原口径,取消不产生现金退款；预留不是收入
+库存,warehouse含reserved；reserved为子集；inbound独立,保持原口径,不重复加总；不推导权威sellable
+履约率,DELIVERY补充指标排除发货前取消；当前代码全部订单分母,不修改,指标映射冲突待CV02/CV00/A4
+日期资格,accept_day+3,保持,D18→D21；不使用pending_since_day
+发货能力,shipPerDay=30,保护,不修改
+接单上限,TEST-V1 UNLIMITED vs CV04静态P.orderCap=30,冲突登记,不修改任何一方
+取消/退款开关,cancel_enabled=0; refund_enabled=0,主TEST保持关闭,不推导现实退款率为0
+采购约束,MOQ300/100；purchase_max1200；mixed SKU allowed,保护,不修改MOQ/色号/采购规则

@@ -1,0 +1,7 @@
+﻿阶段,行为,财务/业务不变量,模型结果,状态,用例/限制
+D23 FIFO完成,原日末源状态形成,FIFO只执行一次；快照失败不得重放,fifo_execution_count=1,PASS,A4-CV03-14
+首次快照失败,OBS02未完成；动态风险不运行；D24阻断,已发生业务/财务状态保持,OBS02=False; risk=False; D24=False,PASS,A4-CV03-14
+同一snapshot恢复,同一snapshot_id、同一D23源状态/hash,幂等重试；不重复发货/扣款/释放预留/记账,同ID同hash；状态不变；FIFO仍1次,PASS,A4-CV03-15
+同ID不同hash,拒绝覆盖,保留原快照；冲突不静默覆盖,conflict/reject,PASS,A4-CV03-16
+源状态不可恢复,保持BLOCKED,不以D24 latestState或CP03_POST补造,D24=False; proxy_fallback=False,PASS,A4-CV03-17
+真实snapshot store/读回,未实际执行,持久化、崩溃恢复、并发及真实D24门未验证,NOT_RUN / BLOCKED,NOT_RUN,非离线PASS范围

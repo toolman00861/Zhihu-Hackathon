@@ -1,0 +1,30 @@
+﻿用例ID,轴,场景,预期,实际/推演,离线结果,政策状态,程序状态,证据,限制
+P0-CV03-01,XFI-01,未确认/未响应/无效确认,cancel_effects=0；不挂起；正常FIFO继续,cancel_effects=0；FIFO可独立执行,PASS,APPROVED / NOT_LOCKED,NOT_RUN,A4-02 DECISION-01；CV02矩阵V1.2；CV03 V1.1,离线模型；真实程序NOT_RUN。
+P0-CV03-02,XFI-01,明确确认且提交前复核仍待发货,取消事务成功；FIFO排除目标订单；只释放一次,模型取消分录成功；FIFO不再处理目标订单,PASS,APPROVED / NOT_LOCKED,NOT_RUN,A4-02/A4-03；CV03 V1.1；DELIVERY-V1.0 §5,独立fixture模型；生产订单级资源引用未实现。
+P0-CV03-03,XFI-01,确认后复核发现FIFO已先成功/订单已交付,拒绝发货前取消；保留权威FIFO状态,取消拒绝；取消专属效果为0,PASS,APPROVED / NOT_LOCKED,NOT_RUN,A4-02/A4-03；CV02 G03-C03/C11,静态/离线断言，不是并发程序测试。
+P0-CV03-04,XFI-03,明确确认后取消事务确定失败并整体回滚,取消写集全部回滚；无部分提交,rollback state == pre-transaction state,PASS,OPEN,NOT_RUN,CV03 V1.1 G03模型；CV04 V1.2 §4.7,失败后的FIFO续行政策未批准；失败回执持久化未实现。
+P0-CV03-05,XFI-03,回滚后继续正常FIFO（候选A）,cancel_effects=0；随后正常FIFO可发货并产生既有费用/库存变化,现金-3、仓内/预留-1、在途+1、发货费+3,PASS,OPEN / A4 DECISION REQUIRED,NOT_RUN,TEST-V1履约费3；DELIVERY-V1.0 §5；CV04 XFI-03,仅计算候选后果；不得自动继续FIFO。
+P0-CV03-06,XFI-03,回滚后仅跳过目标订单（候选B）,目标订单状态/资源不变；其他订单继续,目标仍待发货且预留保留；其他订单可独立FIFO,PASS,OPEN / A4 DECISION REQUIRED,NOT_RUN,CV00 XFI-03差异台账；CV04 WP03,需要目标订单跳过及后续处理语义。
+P0-CV03-07,XFI-03,回滚后中止整个CP03（候选C）,本轮所有FIFO不执行；待发货及预留保持,模型可保持全队列不变,PASS,OPEN / A4 DECISION REQUIRED,NOT_RUN,CV00 XFI-03差异台账,会影响其他订单及日推进；不是已批准规则。
+P0-CV03-08,XFI-03/A4-01,提交结果UNKNOWN_OUTCOME,查询原operationId权威回执；不得盲目重试,按独立未知结果分支处理,PASS,A4-01 APPROVED / NOT_LOCKED,NOT_RUN,DELIVERY-V1.0 §9；CV04 V1.2 §3,不等同于已知事务回滚或用户未确认。
+P0-CV03-09,XFI-02,D23 FIFO前/后捕获比较,库存/待发货/在途/履约预留反映捕获时点,PRE: pending1/reserve3/warehouse1；POST: pending0/transit1/warehouse0,PASS,CP相对顺序部分确定；精确边界OPEN,NOT_RUN,CV02矩阵V1.2 R05-CP-CONTRACT；CV04 V1.2 §6,单笔合成夹具，不是真实D23 snapshot。
+P0-CV03-10,XFI-02,OBS02确认门槛,独立D23快照未成功保存/不可读时不得确认完成,逻辑上需snapshot receipt gate,PASS,PARTIALLY_APPROVED / NOT_LOCKED,NOT_RUN,CV05 V1.3 §5；CV04 OPEN-23,存储及确认程序未实现。
+P0-CV03-11,XFI-02,D23写入失败后阻断D23→D24（候选A）,保留D23状态；OBS02不可完成；重试后再推进,正式推进策略未确定,BLOCKED,OPEN / A4 DECISION REQUIRED,NOT_RUN,CV04 OPEN-23；CV02 OPEN-11,不擅自决定日期推进是否被快照失败阻断。
+P0-CV03-12,XFI-02,D23失败但继续D24并异步重试（候选B）,必须持久保留D23 source state/version,当前无run_id/state_version/append-only snapshot store,BLOCKED,OPEN / IMPLEMENTATION BLOCKED,NOT_RUN,CV04 V1.2 §6.1/6.5；CV00 XFI-02,没有可信D23源状态持久化，不能保证之后重建。
+P0-CV03-13,XFI-02,D23失败且无源状态留存，随后latestState更新,D24 latestState不得替代/重建D23历史快照,D23历史状态不可由D24状态推导,PASS,A4-05 PARTIALLY_APPROVED / NOT_LOCKED,NOT_RUN,CV03 V1.1；CV04 V1.2 §6.7；CV05 V1.3 §5,信息可恢复性推导；真实快照缺失。
+P0-CV03-14,XFI-02,D30 snapshot相对SYS02冻结及REV01创建,D30业务完成后保存独立最终快照；不运行D31,确切capture/commit顺序未唯一规定,BLOCKED,OPEN / A4 COORDINATION,NOT_RUN,CV02矩阵V1.2 A4-05-CP-BOUNDARY；CV04 V1.2 §6,不把候选顺序升级为正式规则。
+P0-CV03-15,XFI-02,D30快照写入失败,明确阻断最终冻结，或允许冻结但快照不可读,两种后果已列明；无批准策略,BLOCKED,OPEN / A4 DECISION REQUIRED,NOT_RUN,CV04 V1.2 §6.5；CV02 OPEN-12,真实snapshot store不存在。
+P0-CV03-16,XFI-02,latestState更新不覆盖不可变快照,历史snapshot保持原始内容,离线对象分离断言PASS,PASS,A4-05 PARTIALLY_APPROVED / NOT_LOCKED,NOT_RUN,CV03 V1.1；CV04 V1.2 §6.5,仅内存对象测试；生产存储未实现。
+P0-CV03-17,XFI-02,同一snapshot key/hash重复及异hash冲突,同key同hash幂等；同key异hash拒绝,离线逻辑断言可成立,PASS,PROPOSED / OPEN,NOT_RUN,CV04 V1.2 §6.4,当前无run_id/state_version及持久snapshot key。
+P0-CV03-18,OPEN-22,代码静态上限30/日、发货能力30/日,无跨日积压；D18订单D21前不待发货,D21 FIFO前D18 pending=0,PASS,CONFLICT WITH TEST-V1 CONFIG,NOT_RUN,CV04 OPEN-22；CV04补充技术分析V1.0,CV-03未重新读取当前GitHub HEAD；上限为CV04静态核验事实。
+P0-CV03-19,OPEN-22,"TEST-V1 UNLIMITED+M02预算1,200合法情景",可形成积压；D21 FIFO前D18目标订单可能仍待发货,D18 accepted=72；D21前D18 pending=2；target_pending=True,PASS,CONFLICT WITH CODE STATIC CAP,NOT_RUN,V0.5/V0.6.1 TEST_V1；DELIVERY-V1.0 §3/4；CV04 OPEN-22,条件离线队列推演；未执行T-007平台费、V6-P02现金周期、T-009交付周期及T-023重大积压事件后续；末位订单为合成目标，不是产品fixture。
+P0-CV03-20,OPEN-22/XFI-05,指定fixture及订单级资源引用,需fixture_id及订单级SKU/履约资金reservation_ref,当前资料显示缺fixtureId及订单级allocation refs,BLOCKED,PROPOSED / OPEN,NOT_RUN,CV04 V1.2 §4.7；CV04 OPEN-21/22,无法证明目标订单隔离并只释放一次。
+P0-CV03-21,OPEN-24,取消成功后的累计GMV,累计GMV保留全部历史承接金额,79.00 THB / 15.46 CNY remains,PASS,MODEL SOURCE / NOT_LOCKED,NOT_RUN,DELIVERY-V1.0 §5/7；CV04 V1.2 §4.7,沿用既有模型；当前salesThb按orders.length计算。
+P0-CV03-22,OPEN-24,取消成功后的净GMV,净GMV减少被取消订单商品金额,15.46 CNY -> 0.00 CNY in one-order fixture,PASS,MODEL SOURCE / PROPOSED IMPLEMENTATION,NOT_RUN,DELIVERY-V1.0 §5/7；CV03 V1.1,当前main无正式netGMV字段/函数。
+P0-CV03-23,OPEN-24,发货前取消收入/退款/COGS/未满足需求,均不增加；不产生虚构退款/收入/COGS/未满足需求,revenue=0; refund=0; COGS=0; unmet=0,PASS,MODEL SOURCE / NOT_LOCKED,NOT_RUN,DELIVERY-V1.0 §5；CV02 G03取消,不扩展发货后退款/退货。
+P0-CV03-24,OPEN-24,履约率/交付完成比例分母,区分取消订单；指标名称与分母需业务确认,"10 accepted,2 cancelled,6 delivered: exclude=75%; include=60%",BLOCKED,SOURCE/CODE MAPPING CONFLICT,NOT_RUN,DELIVERY-V1.0 §7；CV04 OPEN-24,不得自行修改正式公式。
+P0-CV03-25,OPEN-24,取消事实投影到订单/FIFO/物流,保留订单原记录；FIFO及待发货排除取消；物流不计发货/在途/交付,独立取消事实投影候选；不新增OrderStatus,PASS,PROPOSED / OPEN,NOT_RUN,CV04 V1.2 §4.6/4.7；CV05 V1.3 §3,取消事实记录及所有读取模型均未实现。
+P0-CV03-26,RISK-05,金额逐记录币种/精度,"按(currency_code,minor_unit_scale)组内汇总；缺字段NOT_COMPUTABLE",TEST CNY cents only; production metadata missing,PASS,UNKNOWN / NOT_COMPUTABLE FOR PRODUCTION,NOT_RUN,CV03 V1.1；CV04 V1.2 §6.6,不跨币种/精度相加，不默认CNY，不补0。
+P0-CV03-27,RISK-05,权威sellable/non_sellable,无权威sellable且non_sellable未知时UNKNOWN/NOT_COMPUTABLE,不使用warehouse-reserved推导生产sellable,PASS,UNKNOWN / NOT_COMPUTABLE,NOT_RUN,CV03 V1.1；CV04 V1.2 §6.6,G03单笔预留释放不等于全仓可售公式。
+P0-CV03-28,RISK-05,warehouse/reserved/inbound不重复计量,reserved为warehouse子集；inbound独立展示,warehouse计一次；reserved为子集；inbound分列,PASS,MODEL_DEFINED / NOT_LOCKED,NOT_RUN,CV03 V1.1；CV04 V1.2 §6.6,不建立无定义资源占用总额。
+P0-CV03-29,RISK-05,快照缺失时三组风险数据展示,库存资产/未完成履约/待结算权益均不可读取；不以latestState/代理替代,三组分别保留缺失/未知状态,PASS,A4-05 PARTIALLY_APPROVED / NOT_LOCKED,NOT_RUN,CV03 V1.1；CV04 V1.2 §6.7；CV05 V1.3 §5,没有真实D23/D30独立快照及snapshot store。

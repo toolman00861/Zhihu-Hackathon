@@ -1,0 +1,12 @@
+﻿测试项,状态,证据/数量,限制
+四项A4业务语义跨专业映射,PASS（限定范围）,CV02/CV03/CV04/CV05增量一致,不代表实现通过
+CV02业务验收条件,NOT_RUN,21项AC-01至AC-21,无产品执行日志
+CV03离线模型新增断言,PASS（离线）,21/21；CV06独立重跑退出码0,不代表产品程序PASS
+CV03原P0基线,未重跑,29项历史：23 PASS / 6 BLOCKED / 0 FAIL,只读继承，不重复执行
+CV04 Fixture 12用例,NOT_RUN,12项继承并映射,真实fixture未创建
+CV05 UI/交互18项,NOT_RUN,18行保留,无真实UI/E2E
+Build/Lint/Smoke,NOT_RUN,无执行日志,无实施授权/构建证据
+API/DB/事务/CAS/并发,BLOCKED / NOT_RUN,无权威服务端/数据库事务,真实测试不可执行
+D23 snapshot store/hash/readback,BLOCKED / NOT_RUN,内存模型以外无持久store,无真实崩溃恢复
+D30 SYS02/REV01同snapshot,BLOCKED / NOT_RUN,离线逻辑断言,无真实最终化绑定
+CV07最终归档,PENDING,CV04/CV05已归档部分；CV02/CV03待统一追加,不等于主数据库合并

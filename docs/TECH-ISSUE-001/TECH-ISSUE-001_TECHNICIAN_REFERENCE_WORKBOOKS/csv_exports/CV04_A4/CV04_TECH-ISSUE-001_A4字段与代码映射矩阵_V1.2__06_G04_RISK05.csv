@@ -1,0 +1,16 @@
+﻿序号,分组/字段,当前main/CV03事实,V1.2目标设计,状态,限制/依赖
+1,OBS02触发,runCP01 delivered>0时激活,D23按正式日期触发；交付只影响快照履约内容,FAIL_STATIC / OPEN_ALIGNMENT,不改正式D23定义
+2,D23 snapshot,无独立OBS02快照；历史CP03_POST为代理,D23独立不可变日末快照,NOT_IMPLEMENTED / PROPOSED,不得用CP03_POST代理
+3,D30 snapshot,settle()冻结当前state，无SYS02 snapshot,D30独立最终快照；冻结后不运行D31,NOT_IMPLEMENTED / PROPOSED,快照与SYS02冻结先后OPEN
+4,日内CP顺序,CV02说明取消→FIFO→日末快照→动态风险,按此相对顺序设计；精确CP代码/CP03_POST绑定OPEN,OPEN / NEEDS_CV00_COORDINATION,不将建议写成正式CP规则
+5,snapshot key,无run_id/snapshot_id,run_id+simulated_day+checkpoint_code唯一键,PROPOSED / BLOCKED,run_id缺失
+6,state_version/schema_version,SimState.version=3为结构版本,独立单调state_version及schema_version,PROPOSED / OPEN,不能混用
+7,immutable/latestState,当前只有sessionStorage state,append-only snapshot与latestState分离,PROPOSED / NOT_IMPLEMENTED,存储位置/保留策略OPEN
+8,snapshot idempotency,当前无,同key同hash返回原件；异hash冲突拒绝,PROPOSED,hash规范OPEN
+9,inventory_by_sku,onHand/reserved/inbound存在；sellable helper为客户端派生,warehouse_qty、reserved_qty、权威/UNKNOWN sellable_qty、non_sellable_qty、inbound_qty分别记录,PROPOSED,reserved为warehouse子集
+10,sellable_qty,客户端onHand-reserved,只用权威独立字段/引擎回执；否则UNKNOWN/NOT_COMPUTABLE,UNKNOWN / BLOCKED,客户端helper非权威来源
+11,non_sellable_qty,当前无字段；CV03 UNKNOWN,保持UNKNOWN，不补0,UNKNOWN / BLOCKED,字段缺失不证明类别不存在
+12,open_fulfillment,orders/status可部分派生,待发货、运输中、交付未回款分组,PROPOSED,履约预留为锁定资金备忘项，不是资产
+13,settlement_rights,receivableCny聚合；无逐订单币种/精度,按币种/精度分组；元数据缺失时金额NOT_COMPUTABLE,PROPOSED / BLOCKED,不跨币种相加
+14,history unavailable,CV05 V1.2候选文案,D23/D30快照不存在时显示暂不可读取,PROPOSED UX,不以latestState/代理替代
+15,snapshot failure policy,当前无快照写入能力,记录失败/不可读取；是否阻断推进或D30冻结由CV00明确,OPEN / NEEDS_CV00_COORDINATION,本轮不推定

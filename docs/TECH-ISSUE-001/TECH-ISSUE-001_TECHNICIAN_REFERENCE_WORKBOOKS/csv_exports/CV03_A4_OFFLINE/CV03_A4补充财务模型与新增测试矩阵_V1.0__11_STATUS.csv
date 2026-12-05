@@ -1,0 +1,10 @@
+﻿维度,状态,说明
+A4决策映射,PASS / NOT_LOCKED,四项决策已按V1.1映射；不升级LOCK
+新增离线断言,21 PASS / 0 FAIL,只代表离线逻辑模型
+原P0测试,29项只读；23 PASS / 6 BLOCKED / 0 FAIL,本轮未重跑
+实际程序/DB/并发/API/UI/E2E,NOT_RUN,未执行
+正式财务公式修改,0,无
+正式参数修改,0,无
+代码/schema/数据库修改,0,无
+DELIVERY-FINAL/FIN-FINAL来源,UNKNOWN / SOURCE_NOT_RECOVERED,原始字节缺口继续保留
+专业状态,COMPLETED_WITH_LIMITATIONS / CV00_REVIEW_PENDING,提交CV-00；增量交CV-07

@@ -1,0 +1,12 @@
+﻿项目,内容,状态/说明
+工作包,TECH-ISSUE-001-A4-02-TECH-PREP-001-CV04,用户于2026-12-05正式恢复
+唯一任务书,CV04 A4-02 Fixture V0.2,V0.1已替代，不执行
+GitHub main,c3f42572cfb9fb274553e7cce4cb94bfc97e4dc3,Tree ac8158c1ae32bac185081b9cb1f9fd4db348fb80
+TEST-V1 order_cap,UNLIMITED,V0.5/V0.6.1 09_TEST_V1
+当前源码 orderCap,30,P.orderCap=30；OP07 0–30
+TEST-V1 ship_cap / 源码 shipPerDay,30 / 30,对应一致
+来源冲突,SOURCE_MAPPING_CONFLICT,OPEN；不自行解决
+A4-02/A4-03,APPROVED / NOT_LOCKED,指定独立测试订单；D18→D19/D20→D21 CP03 FIFO前
+程序测试,NOT_RUN,本矩阵仅为测试规格
+代码/参数/API/schema/DB,NOT_MODIFIED,严格只读
+用例数量,12,包含1项BLOCKED / NEEDS_DECISION

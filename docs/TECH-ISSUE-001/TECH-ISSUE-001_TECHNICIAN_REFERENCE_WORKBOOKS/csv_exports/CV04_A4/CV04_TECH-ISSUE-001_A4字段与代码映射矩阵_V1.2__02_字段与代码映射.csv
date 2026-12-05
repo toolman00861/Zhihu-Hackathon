@@ -1,0 +1,40 @@
+﻿领域,字段/对象,当前源码/来源,当前状态,V1.2目标设计,设计状态,限制/依赖
+G03,Order.id,lib/sim.ts L26-L39；本地seq生成,EXISTING,订单业务标识；取消/FIFO互斥按run_id+order_id,EXISTING / PROPOSED,本地seq不是跨请求稳定operationId
+G03,Order.day → accept_day,lib/sim.ts L26-L39；runCP03 L648-L702,EXISTING（候选映射）,仅在确认其语义为成功承接日后映射accept_day,UNKNOWN / OPEN,不得用pending_since_day反推历史
+G03,OrderStatus,lib/sim.ts L23,EXISTING,保留现有四个值；不新增正式“已取消”枚举,EXISTING / REQUIRED,V1.1“已取消”枚举候选撤回
+G03,fixture_id,当前Order无该字段,NOT_IMPLEMENTED,引用CV-00指定独立测试订单fixture,PROPOSED / BLOCKED,fixture创建、隔离及订单选择范围OPEN
+G03,confirmationRef,当前无用户确认凭证,NOT_IMPLEMENTED,记录有效明确确认凭证；缺失/无效即不取消,PROPOSED / OPEN,具体UX入口与凭证签发方式未实现
+G03,Order.version,当前Order无版本字段,NOT_IMPLEMENTED,订单级乐观版本/CAS或等效锁定,PROPOSED / OPEN,权威事务存储及并发语义未定
+G03,no-confirm branch,CV00 DECISION-01,APPROVED / NOT_LOCKED,无有效确认：不取消、不挂起、不等待；CP03正常FIFO，其他订单不暂停,APPROVED / NOT_IMPLEMENTED,CV02/CV05原件为历史版本，未在本轮改写
+G03,OrderCancellationRecord,当前无独立取消事实记录,NOT_IMPLEMENTED,候选追加式取消事实/回执记录；不是OrderStatus/TaskStatus枚举,PROPOSED / NEEDS_CV00_COORDINATION,权威表示、所有读取模型映射待确认
+G03,FIFO exclusion,runCP03 L648-L702只按status=待发货排队,EXISTING FIFO / 缺取消事实过滤,若未来取消事实记录获批，FIFO需排除已提交取消事实的order_id,PROPOSED / BLOCKED,不得只写回执而让取消订单再次FIFO
+G03,sku_reservation_ref,当前仅逐SKU聚合reserved，无订单级预留引用,NOT_IMPLEMENTED,定位指定订单实际占用的SKU预留分配，确保取消只释放一次,PROPOSED / OPEN,无订单级引用不能精确释放；需与取消事实/事务原子提交
+G03,fulfillment_reserve_ref,当前只有聚合fulfillReserveCny，无订单级allocation_ref,NOT_IMPLEMENTED,定位指定订单对应履约资金预留分配,PROPOSED / OPEN,无订单级引用不能精确释放；需与取消事实/事务原子提交
+G03,operationId / operation_id,CV02/CV05使用camelCase；CV04旧矩阵snake_case,NOT_IMPLEMENTED,稳定操作ID；同ID同payload原回执，同ID异payload拒绝,PROPOSED / OPEN,正式API/schema命名未批准
+G03,payload_hash,当前无,NOT_IMPLEMENTED,绑定规范化取消命令payload，防止同ID不同内容,PROPOSED,规范化字段集合待定
+G03,cancel receipt,当前无持久回执,NOT_IMPLEMENTED,持久回执包含order/run/operation/confirmation/资源分录引用,PROPOSED / BLOCKED,存储位置、读取权限及保留策略OPEN
+G03,atomic write set,当前无取消事务,NOT_IMPLEMENTED,取消事实+回执+SKU预留释放+履约预留释放+净GMV影响同一原子事务,PROPOSED / BLOCKED,事务中途失败全部回滚
+G03,cash / fulfill reserve,SimState.cashCny / fulfillReserveCny,EXISTING,取消不改变cash；仅释放该订单履约资金预留一次,PROPOSED transaction,测试模型单位CNY cents；生产币种/精度须完整
+G03,warehouse/reserved/sellable,SimState.onHand/reserved；sellable()客户端辅助函数,EXISTING source / client derived,warehouse不变；reserved减少指定订单预留；无权威sellable时不生成生产值,PROPOSED transaction,不得以onHand-reserved作为权威sellable
+G03,grossGMV / netGMV,salesThb按orders.length；无netGMV函数,EXISTING gross proxy / net missing,累计GMV保留；netGMV扣除取消订单金额,PROPOSED,CV03模型；金额元数据/读取模型需统一
+G03,revenue/refund/COGS/unmet,当前订单履约字段,EXISTING,取消本身不确认收入、不退款、不计未发货COGS、不回填未满足需求,PROPOSED invariant,不新增售后机制
+G05,OBS02 trigger,runCP01 lib/sim.ts L554-L600：delivered>0,EXISTING（静态差异）,D23按正式日期节点激活OBS02；交付只影响快照履约内容,PROPOSED / NOT_IMPLEMENTED,不得以首次交付提前触发
+G05,D23_OBS02 snapshot,当前无快照实体,NOT_IMPLEMENTED,D23独立不可变原日末快照,PROPOSED / BLOCKED,精确CP阶段与CP03_POST关系OPEN
+G05,D30_SYS02 snapshot,settle() L704-L715仅冻结当前state,NOT_IMPLEMENTED,D30独立最终快照，D30完成后冻结，不运行D31,PROPOSED / BLOCKED,快照与SYS02冻结先后OPEN
+G05,run_id,SimState无该字段,NOT_IMPLEMENTED,区分不同经营轮次，作为快照/操作回执作用域,PROPOSED / OPEN,轮次ID权威来源未定义
+G05,state_version,SimState.version=3为结构版本,NOT_IMPLEMENTED,每次权威状态变更单调递增版本,PROPOSED / OPEN,不得将schema version当state_version
+G05,checkpoint_code,无D23/D30 snapshot checkpoint字段,NOT_IMPLEMENTED,候选D23_OBS02 / D30_SYS02业务节点标签,PROPOSED / OPEN,标签不等于已存在CP代码
+G05,snapshot_id/captured_at/schema_version,当前无,NOT_IMPLEMENTED,唯一快照ID、实际捕获时间、快照结构版本,PROPOSED,与simulated_day/state_version分离
+G05,snapshot_hash/idempotency key,当前无,NOT_IMPLEMENTED,"唯一键(run_id,simulated_day,checkpoint_code)；同hash幂等、异hash冲突",PROPOSED / OPEN,hash算法、规范化、冲突处理需定义
+G05,snapshot store,当前无服务端存储,NOT_IMPLEMENTED,append-only不可变快照存储候选,PROPOSED / BLOCKED,存储产品/位置/保留期OPEN
+G05,latestState,SimProvider客户端state/sessionStorage,EXISTING client projection,独立可变最新状态投影，不覆盖snapshot,PROPOSED / BLOCKED,当前不是权威服务端持久化
+G05,snapshot unavailable UX,CV05 V1.2候选文案,DRAFT / NOT_LOCKED,D23历史快照暂不可读取；D30最终快照暂不可读取,PROPOSED UX,不得以latestState/CP03_POST代理替代
+G05,warehouse_qty,SimState.onHand[sku],EXISTING source,仓内实物数量，包含reserved,PROPOSED snapshot mapping,不得与reserved重复相加
+G05,reserved_qty,SimState.reserved[sku],EXISTING source,warehouse_qty子集,PROPOSED snapshot mapping,不是额外库存
+G05,sellable_qty,客户端sellable()=onHand-reserved,EXISTING helper / 非权威,必须来自权威独立字段/可信引擎回执；否则UNKNOWN/NOT_COMPUTABLE,UNKNOWN / BLOCKED,禁止直接将客户端helper写入权威快照
+G05,non_sellable_qty,当前无字段；CV03标UNKNOWN,UNKNOWN / NOT_IMPLEMENTED,未知不得补0；仅可信schema/业务不变量证明无不可售类别时才可条件性计算,PROPOSED / BLOCKED,字段缺失本身不证明类别不存在
+G05,inbound_qty,SimState.inbound[sku],EXISTING source,采购在途单独列示，不并入仓内数量,PROPOSED snapshot mapping,不得与仓内库存混算
+G05,open_fulfillment,orders/status及日期字段,EXISTING partial,待发货、运输中、交付未回款状态分组,PROPOSED snapshot,金额缺币种/精度时只显示状态/数量
+G05,settlement_rights,receivableCny聚合；逐订单币种/精度缺失,EXISTING aggregate / production not computable,已交付未到账订单数；金额按currency_code/minor_unit_scale分组,PROPOSED,缺元数据不得汇总/补0
+G05,amount_minor/currency_code/minor_unit_scale,当前TEST-V1全局CNY cents；无逐记录币种精度,TEST_ONLY / production missing,逐记录通用最小货币单位金额+币种+精度,PROPOSED / BLOCKED,不固定CNY、不跨币种相加
+Global,sessionStorage,components/sim-provider.tsx L13-L91,EXISTING,只作为当前浏览器会话状态，不作权威快照/回执存储,EXISTING,跨请求持久化能力未实现

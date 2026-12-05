@@ -1,0 +1,3 @@
+﻿工作包,原有状态,本轮已批准决策增量,仍未闭合的技术依赖,本轮后状态,实施授权
+WP03｜G03取消/FIFO原子交易,BLOCKED（决策分支已批准；实现依赖OPEN）,XFI-01与XFI-03均为APPROVED/NOT_LOCKED；确认凭证生命周期和回滚后FIFO停止边界已明确,Fixture builder/loader及隔离；accept_day映射；Order.version/CAS；权威取消事实表示；订单级SKU/履约资金引用；operationId/payload hash/持久回执；事务原子性；UX入口；实际测试,BLOCKED,未授权；须CV-00另行明确实施授权
+WP05｜G04 RISK-05快照,BLOCKED（实现/捕获边界OPEN）,D23失败策略及D30失败策略均APPROVED/NOT_LOCKED；D23阻断D24；D30阻断SYS02/完整REV01并不运行D31,Snapshot store/append-only；snapshot_id/run_id/state_version/hash；完整性核验/幂等/readback；源状态保留/恢复；D23精确CP挂点；D30 settle/SYS02/REV01代码挂点；权威库存/币种精度,BLOCKED,未授权；须CV-00另行明确实施授权

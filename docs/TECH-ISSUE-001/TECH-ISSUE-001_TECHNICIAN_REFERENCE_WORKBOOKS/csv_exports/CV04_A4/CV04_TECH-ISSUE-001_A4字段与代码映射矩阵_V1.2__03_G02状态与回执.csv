@@ -1,0 +1,11 @@
+﻿序号,检查项,当前main事实,目标设计,状态,备注
+1,六种TaskStatus,lib/sim.ts L72已定义六种状态,保持六状态，不新增第七状态,EXISTING,状态语义需统一责任层
+2,异常进入,无持续性异常判定,可信业务引擎根据可追溯持续异常设置EXCEPTION,PROPOSED,阈值/持续性OPEN
+3,异常恢复,无恢复函数,根因解除且对账通过→PENDING；权威回执证明完成→COMPLETED,PROPOSED,恢复条件细节OPEN
+4,非法输入,函数校验失败返回ok=false并保留原state,单次非法输入不得EXCEPTION,EXISTING / REQUIRED,不增加新状态
+5,operation_id,无稳定操作ID,用户确认时固定operation_id；重试沿用,PROPOSED,存储OPEN
+6,幂等回执,无,同ID同payload返回原结果；不同payload拒绝,PROPOSED,唯一性约束未来设计
+7,state_version,无状态版本,expected_state_version条件更新,PROPOSED,避免旧状态覆盖
+8,UNKNOWN_OUTCOME,无,操作层核查态；查权威回执；未知期间阻断写入/推进/结束,PROPOSED,不是TaskStatus
+9,UI/AI权限,客户端apply可执行本地业务函数,UI/AI只发起/展示/解释，不直接写任务状态,PROPOSED,需服务端权威命令边界
+10,持久化,sessionStorage,权威回执持久存储,BLOCKED,位置/技术栈OPEN
