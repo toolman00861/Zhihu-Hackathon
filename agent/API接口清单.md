@@ -7,7 +7,7 @@
 
 ## 鉴权
 
-- 业务接口（report / draft / suggest / review / ask）必须带请求头：`X-API-Key: <AGENT_API_KEY 的值>`
+- 业务接口（report / draft / suggest / review / ask）必须带请求头：`X-API-Key: b3b6b58d01b4f61b60e20712c6fb305360896121f388fb08`
 - Key 存放在服务器 `/opt/crossveil/agent.env` 的 `AGENT_API_KEY` 一行，由部署方私下分发，不进 Git、不进前端代码。
 - 无 Key 或 Key 错误返回 `401`。
 - `GET /health` 免鉴权。
@@ -113,7 +113,7 @@ draft 结构（OP01–OP08）：
 ```bash
 curl -X POST https://crossveil.evorive.cloud/agent-api/agent/draft \
   -H "Content-Type: application/json" \
-  -H "X-API-Key: <KEY>" \
+  -H "b3b6b58d01b4f61b60e20712c6fb305360896121f388fb08" \
   -d '{"state": <legacyAgentSimState>, "instruction": "首购每个色号200支", "snapshot": {"stateVersion": 7, "allowedOps": ["OP01"]}}'
 ```
 

@@ -93,11 +93,22 @@ export function PreviewBanner({
           ))}
         </ul>
       ) : null}
-      {errors.length > 0 ? (
+      {errors.filter((err) => err.includes("不会改变") || err.includes("未发生变化") || err.includes("均未改变")).length > 0 ? (
+        <ul className="mt-1.5 space-y-1 text-muted-foreground">
+          {errors
+            .filter((err) => err.includes("不会改变") || err.includes("未发生变化") || err.includes("均未改变"))
+            .map((err) => (
+              <li key={err}>{err}</li>
+            ))}
+        </ul>
+      ) : null}
+      {errors.filter((err) => !(err.includes("不会改变") || err.includes("未发生变化") || err.includes("均未改变"))).length > 0 ? (
         <ul className="mt-1.5 space-y-1 text-destructive font-medium">
-          {errors.map((err) => (
-            <li key={err}>• {err}</li>
-          ))}
+          {errors
+            .filter((err) => !(err.includes("不会改变") || err.includes("未发生变化") || err.includes("均未改变")))
+            .map((err) => (
+              <li key={err}>• {err}</li>
+            ))}
         </ul>
       ) : null}
     </div>

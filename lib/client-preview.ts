@@ -244,7 +244,7 @@ export function previewClientOps(
           break;
         }
       } else if (cap === round.marketing.orderCap) {
-        errors.push("接单上限与当前设置一致。");
+        errors.push("接单上限与当前设置相同，确认不会改变经营状态。");
         break;
       }
       lines.push(
