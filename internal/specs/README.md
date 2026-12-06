@@ -89,3 +89,12 @@ This is an append-only engineering status note, not a change to AI-FINAL approva
 **版本说明：** V1.1沿用任务编号 \`CROSSVEIL-DEMO-DELIVERY-001\`，不创建重复任务。V1.1修订并取代V1.0的当前执行效力；V1.0保留为历史版本。R01报告为从项目Library读取后上传的可检索文本副本，不声明与Library原件BYTE_IDENTICAL。
 
 **边界说明：** 本Demo专项不重复执行CV-02/03/04/05 R01已完成的分析，不实施CV-04尚未批准的WP02状态机提案，不修复或关闭CV-06 R01发现的ISSUE P0问题，不确定OPEN-24 KPI口径，不修改原有经营引擎、命令/回执事务或数据库schema。
+
+## Demo 最小可交付专项 — V1.2安全边界补充修订（2026-12-06）
+
+| 文件 | 用途 | 状态 |
+|---|---|---|
+| \`exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.2.md\` | 当前正式派发依据；在V1.1基础上补充UNKNOWN_OUTCOME运行风险保护 | ACTIVE / CURRENT |
+| \`exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_TASKBOOK_V1.2.md\` | 当前详细技术任务书；明确正常成功路径范围、禁止故障注入及意外UNKNOWN时的停止步骤 | ACTIVE / CURRENT |
+
+V1.2沿用原任务编号\`CROSSVEIL-DEMO-DELIVERY-001\`，不创建新任务。V1.0和V1.1保留为历史版本；当前执行只使用V1.2。
