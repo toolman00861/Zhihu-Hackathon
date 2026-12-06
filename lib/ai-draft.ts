@@ -29,6 +29,7 @@ export type AiDraftPayload = {
   mode?: string;
   degraded?: boolean;
   model?: string | null;
+  message?: string | null;
   warnings?: string[];
   stateVersion?: number | null;
   roundId?: string | null;

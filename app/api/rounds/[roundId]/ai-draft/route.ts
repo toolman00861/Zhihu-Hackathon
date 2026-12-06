@@ -8,6 +8,32 @@ import {
 } from "@/lib/round-store";
 import { postPublicAgent } from "@/lib/public-agent";
 
+function hasDraftReply(payload: Record<string, unknown>): boolean {
+  return ["draft", "previewText", "reason", "clarify", "previewLines"].some((key) => {
+    const value = payload[key];
+    if (typeof value === "string") return value.trim().length > 0;
+    if (Array.isArray(value)) return value.length > 0;
+    return value != null && key === "draft";
+  });
+}
+
+function agentErrorMessage(payload: Record<string, unknown>, status: number): string {
+  if (typeof payload.message === "string" && payload.message.trim()) return payload.message;
+  if (typeof payload.detail === "string" && payload.detail.trim()) return payload.detail;
+  if (Array.isArray(payload.detail)) {
+    const parts = payload.detail
+      .map((item) => {
+        if (typeof item === "string") return item;
+        if (item && typeof item === "object" && "msg" in item && typeof item.msg === "string") return item.msg;
+        return "";
+      })
+      .filter(Boolean);
+    if (parts.length > 0) return parts.join("；");
+  }
+  if (typeof payload.reason === "string" && payload.reason.trim()) return payload.reason;
+  return status >= 400 ? "公网 Agent 没有返回建议。手动表单仍可继续使用。" : "公网 Agent 没有返回可展示的建议。";
+}
+
 type VisibleSnapshot = {
   roundId?: string;
   stateVersion?: number;
@@ -82,14 +108,20 @@ export async function POST(
         ? (agent.data as Record<string, unknown>)
         : { ok: false, message: "公网 Agent 没有返回草案。" };
 
-    return NextResponse.json(
-      {
-        ok: agent.status >= 200 && agent.status < 300 && payload.ok !== false,
-        bound,
-        agent: payload,
-      },
-      { status: agent.status === 503 || agent.status === 502 ? agent.status : 200 }
-    );
+    const upstreamFailed = agent.status < 200 || agent.status >= 300;
+    const emptyRejection = payload.ok === false && !hasDraftReply(payload);
+    if (upstreamFailed || emptyRejection) {
+      return NextResponse.json(
+        { ok: false, message: agentErrorMessage(payload, agent.status) },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json({
+      ok: payload.ok !== false,
+      bound,
+      agent: payload,
+    });
   } catch (err) {
     return handleStoreError(err);
   }

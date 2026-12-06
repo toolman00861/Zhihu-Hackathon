@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "@/lib/visitor-browser";
 import { AlertCircleIcon, BotIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -707,11 +707,17 @@ function AiCoPilotSlotView({ round }: { round: ClientRoundView }) {
   const [error, setError] = useState<string | null>(null);
   const [boundVersion, setBoundVersion] = useState<number | null>(null);
   const [result, setResult] = useState<AiDraftPayload | null>(null);
+  const replyRef = useRef<HTMLDivElement>(null);
 
   const draft = result ? parseAgentDraft(result.draft) : null;
   const versionMismatch =
     (boundVersion !== null && boundVersion !== round.stateVersion) ||
     Boolean(result?.roundId && result.roundId !== round.roundId);
+
+  useEffect(() => {
+    if (!error && !result) return;
+    replyRef.current?.scrollIntoView({ block: "nearest" });
+  }, [error, result]);
 
   async function askDraft() {
     const text = instruction.trim();
@@ -733,7 +739,7 @@ function AiCoPilotSlotView({ round }: { round: ClientRoundView }) {
       if (!res.ok || !data.agent) {
         setResult(null);
         setBoundVersion(null);
-        setError(data.message ?? "公网 Agent 没有返回建议。手动表单仍可继续使用。");
+        setError(data.message ?? data.agent?.message ?? "公网 Agent 没有返回建议。手动表单仍可继续使用。");
         return;
       }
       setResult({
@@ -764,15 +770,6 @@ function AiCoPilotSlotView({ round }: { round: ClientRoundView }) {
     if (window.innerWidth < 1024) bridge.openTask();
   }
 
-  const modeLabel =
-    result?.mode === "llm"
-      ? "真实模型"
-      : result?.mode === "degraded"
-        ? "降级输出"
-        : result?.mode === "rejected"
-          ? "未采纳"
-          : null;
-
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-start gap-3 rounded-xl border bg-background p-4">
@@ -789,55 +786,90 @@ function AiCoPilotSlotView({ round }: { round: ClientRoundView }) {
           <Textarea
             value={instruction}
             maxLength={1000}
+            className="max-h-40 overflow-y-auto"
             placeholder="例如：首购每个色号 200 支，还是先少买一些？"
             onChange={(event) => setInstruction(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+              event.preventDefault();
+              void askDraft();
+            }}
           />
           <div className="flex flex-wrap items-center gap-2">
             <Button type="button" size="sm" disabled={loading || instruction.trim().length === 0} onClick={() => void askDraft()}>
               {loading ? "正在询问模型…" : "生成行动建议"}
             </Button>
-            <span className="text-muted-foreground">{TEST_DATA_LABEL} · 模型失败时手动表单仍可用</span>
+            <span className="text-muted-foreground">Enter 发送 · {TEST_DATA_LABEL} · 模型失败时手动表单仍可用</span>
+          </div>
+          <div ref={replyRef}>
+            {error ? <p className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-destructive">{error}</p> : null}
+            {result ? <DraftReply result={result} draft={draft} versionMismatch={versionMismatch} onCarry={carryIntoForm} spoken={spokenOf(result)} /> : null}
           </div>
         </div>
       </div>
-
-      {error ? (
-        <p className="rounded-xl border border-destructive/40 bg-background p-3 text-xs text-destructive">{error}</p>
-      ) : null}
-
-      {result ? (
-        <section className="flex flex-col gap-3 rounded-xl border bg-background p-4 text-xs leading-5">
-          <div className="flex flex-wrap items-center gap-2">
-            {modeLabel ? <Badge variant={result.degraded || result.mode !== "llm" ? "secondary" : "default"}>{modeLabel}</Badge> : null}
-            {result.model ? <span className="font-mono text-muted-foreground">{result.model}</span> : null}
-            {versionMismatch ? <Badge variant="destructive">建议已过期，请重新生成</Badge> : null}
-          </div>
-          {result.clarify ? <p>{result.clarify}</p> : null}
-          {result.reason ? <p className="text-muted-foreground">{result.reason}</p> : null}
-          {result.previewText ? <p className="font-medium text-foreground">{result.previewText}</p> : null}
-          {result.previewLines && result.previewLines.length > 0 ? (
-            <ul className="space-y-1">
-              {result.previewLines.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          ) : null}
-          {result.warnings && result.warnings.length > 0 ? (
-            <ul className="space-y-1 text-muted-foreground">
-              {result.warnings.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          ) : null}
-          {result.degraded ? (
-            <p className="text-muted-foreground">这次不是完整的真实模型结果，已按降级结果标出。</p>
-          ) : null}
-          <Button type="button" size="sm" variant="outline" disabled={!draft || versionMismatch} onClick={carryIntoForm}>
-            {draft ? "带入现有操作表单" : "没有可带入的结构化操作"}
-          </Button>
-        </section>
-      ) : null}
     </div>
+  );
+}
+
+function spokenOf(result: AiDraftPayload): string | null {
+  const line = [result.clarify, result.reason, result.previewText, result.message].find(
+    (item) => typeof item === "string" && item.trim().length > 0
+  );
+  return line ?? null;
+}
+
+function DraftReply({
+  result,
+  draft,
+  versionMismatch,
+  onCarry,
+  spoken,
+}: {
+  result: AiDraftPayload;
+  draft: ReturnType<typeof parseAgentDraft>;
+  versionMismatch: boolean;
+  onCarry: () => void;
+  spoken: string | null;
+}) {
+  const modeLabel =
+    result.mode === "llm"
+      ? "真实模型"
+      : result.mode === "degraded"
+        ? "降级输出"
+        : result.mode === "rejected"
+          ? "未采纳"
+          : null;
+
+  return (
+    <section className="flex flex-col gap-3 rounded-lg border bg-muted/30 p-3 text-xs leading-5">
+      <div className="flex flex-wrap items-center gap-2">
+        {modeLabel ? <Badge variant={result.degraded || result.mode !== "llm" ? "secondary" : "default"}>{modeLabel}</Badge> : null}
+        {result.model ? <span className="font-mono text-muted-foreground">{result.model}</span> : null}
+        {versionMismatch ? <Badge variant="destructive">建议已过期，请重新生成</Badge> : null}
+      </div>
+      {spoken ? <p className="text-sm leading-6 text-foreground">{spoken}</p> : <p>模型没有返回可阅读的建议。可以换一种说法，或继续用右侧手动表单。</p>}
+      {result.clarify && result.clarify !== spoken ? <p>{result.clarify}</p> : null}
+      {result.reason && result.reason !== spoken ? <p className="text-muted-foreground">{result.reason}</p> : null}
+      {result.previewText && result.previewText !== spoken ? <p className="font-medium text-foreground">{result.previewText}</p> : null}
+      {result.previewLines && result.previewLines.length > 0 ? (
+        <ul className="space-y-1">
+          {result.previewLines.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      ) : null}
+      {result.warnings && result.warnings.length > 0 ? (
+        <ul className="space-y-1 text-muted-foreground">
+          {result.warnings.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      ) : null}
+      {result.degraded ? <p className="text-muted-foreground">这次不是完整的真实模型结果，已按降级结果标出。</p> : null}
+      <Button type="button" size="sm" variant="outline" disabled={!draft || versionMismatch} onClick={onCarry}>
+        {draft ? "带入现有操作表单" : "没有可带入的结构化操作"}
+      </Button>
+    </section>
   );
 }
 
