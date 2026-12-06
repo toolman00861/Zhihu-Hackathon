@@ -206,8 +206,17 @@ export type DailySnapshot = {
   deliveredOrders: number;
   collectedOrders: number;
   onHandTotal: number;
+  reservedTotal?: number;
+  nonSellableTotal?: number;
   sellableTotal: number;
   inboundTotal: number;
+  onHandBySku?: Qty;
+  reservedBySku?: Qty;
+  sellableBySku?: Qty;
+  inboundBySku?: Qty;
+  nonSellableBySku?: Qty;
+  warehouseCostPoolFenBySku?: Qty;
+  avgUnitCostFenBySku?: Record<SkuId, number | null>;
 };
 
 export type Decision = {
@@ -945,8 +954,29 @@ export function verifyConservation(state: SimState): { ok: boolean; errors: stri
 
 export function buildSnapshot(state: SimState, checkpoint: CheckpointCursor = state.cursor): DailySnapshot {
   const onHandTotal = SKU_IDS.reduce((s, sku) => s + state.onHand[sku], 0);
-  const sellableTotal = SKU_IDS.reduce((s, sku) => s + sellable(state, sku), 0);
+  const reservedTotal = SKU_IDS.reduce((s, sku) => s + state.reserved[sku], 0);
+  const nonSellableTotal = SKU_IDS.reduce((s, sku) => s + state.nonSellable[sku], 0);
+  const sellableBySku: Qty = {
+    "01": sellable(state, "01"),
+    "02": sellable(state, "02"),
+    "03": sellable(state, "03"),
+  };
+  const sellableTotal = SKU_IDS.reduce((s, sku) => s + sellableBySku[sku], 0);
   const inboundTotal = SKU_IDS.reduce((s, sku) => s + state.inbound[sku], 0);
+  const avgUnitCostFenBySku: Record<SkuId, number | null> = {
+    "01":
+      state.onHand["01"] > 0
+        ? Math.round(state.warehouseCostPoolFen["01"] / state.onHand["01"])
+        : null,
+    "02":
+      state.onHand["02"] > 0
+        ? Math.round(state.warehouseCostPoolFen["02"] / state.onHand["02"])
+        : null,
+    "03":
+      state.onHand["03"] > 0
+        ? Math.round(state.warehouseCostPoolFen["03"] / state.onHand["03"])
+        : null,
+  };
   return {
     day: state.day,
     checkpoint,
@@ -977,8 +1007,17 @@ export function buildSnapshot(state: SimState, checkpoint: CheckpointCursor = st
     deliveredOrders: deliveredQty(state),
     collectedOrders: collectedQty(state),
     onHandTotal,
+    reservedTotal,
+    nonSellableTotal,
     sellableTotal,
     inboundTotal,
+    onHandBySku: { ...state.onHand },
+    reservedBySku: { ...state.reserved },
+    sellableBySku,
+    inboundBySku: { ...state.inbound },
+    nonSellableBySku: { ...state.nonSellable },
+    warehouseCostPoolFenBySku: { ...state.warehouseCostPoolFen },
+    avgUnitCostFenBySku,
   };
 }
 

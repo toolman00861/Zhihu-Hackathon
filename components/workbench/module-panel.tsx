@@ -7,6 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { SourceMark } from "@/components/source-mark";
+import {
+  FinanceAnalyticsPanel,
+  InventoryAnalyticsPanel,
+  ViewModeSwitch,
+  type PageViewMode,
+} from "@/components/workbench/analytics-charts";
 import { useDraftBridge } from "@/components/workbench/draft-bridge";
 import {
   draftModule,
@@ -235,38 +241,52 @@ function PurchaseView({ round }: { round: ClientRoundView }) {
 }
 
 function InventoryView({ round }: { round: ClientRoundView }) {
+  const [viewMode, setViewMode] = useState<PageViewMode>("detail");
+
   return (
     <div className="flex flex-col gap-4">
-      <SectionHeader title="仓内库存与精确成本池" />
-      <p className="text-xs leading-5 text-muted-foreground">
-        采用逐 SKU 移动加权平均成本池核算：入库将资本化采购成本注入对应色号成本池；发货按 ROUND_HALF_UP 逐件锁定出库成本，最后一件吸收剩余尾差。不可手动修改库存。
-      </p>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {SKU_IDS.map((sku) => (
-          <article key={sku} className="rounded-xl border bg-background p-4 text-xs">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold">色号 {sku}</h3>
-              <Badge variant="outline">可售 {round.inventory.sellable[sku]} 支</Badge>
-            </div>
-            <dl className="mt-3 space-y-1.5">
-              <Row label="仓内总数量（含预留）" value={`${round.inventory.onHand[sku]} 支`} />
-              <Row label="待发货锁定预留" value={`${round.inventory.reserved[sku]} 支`} />
-              <Row label="可售库存" value={`${round.inventory.sellable[sku]} 支`} />
-              <Row label="采购在途数量" value={`${round.inventory.inbound[sku]} 支`} />
-              <Row label="不可售数量（TEST）" value={`${round.inventory.nonSellable[sku]} 支`} />
-              <Row label="仓内成本池余额" value={cny(round.inventory.warehouseCostYuan[sku])} />
-              <Row
-                label="当前单件参考均价"
-                value={
-                  round.inventory.avgUnitCostYuan[sku] !== null
-                    ? cny(round.inventory.avgUnitCostYuan[sku])
-                    : "无仓内库存"
-                }
-              />
-            </dl>
-          </article>
-        ))}
-      </div>
+      <SectionHeader
+        title="仓内库存与精确成本池"
+        extra={<ViewModeSwitch mode={viewMode} onChange={setViewMode} />}
+      />
+      {viewMode === "chart" ? (
+        <InventoryAnalyticsPanel
+          round={round}
+          onBackToDetail={() => setViewMode("detail")}
+        />
+      ) : (
+        <>
+          <p className="text-xs leading-5 text-muted-foreground">
+            采用逐 SKU 移动加权平均成本池核算：入库将资本化采购成本注入对应色号成本池；发货按 ROUND_HALF_UP 逐件锁定出库成本，最后一件吸收剩余尾差。不可手动修改库存。
+          </p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {SKU_IDS.map((sku) => (
+              <article key={sku} className="rounded-xl border bg-background p-4 text-xs">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-semibold">色号 {sku}</h3>
+                  <Badge variant="outline">可售 {round.inventory.sellable[sku]} 支</Badge>
+                </div>
+                <dl className="mt-3 space-y-1.5">
+                  <Row label="仓内总数量（含预留）" value={`${round.inventory.onHand[sku]} 支`} />
+                  <Row label="待发货锁定预留" value={`${round.inventory.reserved[sku]} 支`} />
+                  <Row label="可售库存" value={`${round.inventory.sellable[sku]} 支`} />
+                  <Row label="采购在途数量" value={`${round.inventory.inbound[sku]} 支`} />
+                  <Row label="不可售数量（TEST）" value={`${round.inventory.nonSellable[sku]} 支`} />
+                  <Row label="仓内成本池余额" value={cny(round.inventory.warehouseCostYuan[sku])} />
+                  <Row
+                    label="当前单件参考均价"
+                    value={
+                      round.inventory.avgUnitCostYuan[sku] !== null
+                        ? cny(round.inventory.avgUnitCostYuan[sku])
+                        : "无仓内库存"
+                    }
+                  />
+                </dl>
+              </article>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -483,6 +503,7 @@ function LogisticsView({ round }: { round: ClientRoundView }) {
 }
 
 function FinanceView({ round }: { round: ClientRoundView }) {
+  const [viewMode, setViewMode] = useState<PageViewMode>("detail");
   const f = round.finance;
   const assetRows: [string, string, string][] = [
     ["现金余额（含预留）", cny(f.cashYuan), "初始投入 + 累计回款 − 实际现金支出"],
@@ -514,43 +535,55 @@ function FinanceView({ round }: { round: ClientRoundView }) {
     <div className="flex flex-col gap-4">
       <SectionHeader
         title="权责发生制损益与资产负债核对表"
-        extra={<SourceMark title="财务核算规则" evidenceIds={["EVD-CAP-01", "EVD-FEE-01"]} />}
+        extra={
+          <div className="flex flex-wrap items-center gap-2">
+            <ViewModeSwitch mode={viewMode} onChange={setViewMode} />
+            <SourceMark title="财务核算规则" evidenceIds={["EVD-CAP-01", "EVD-FEE-01"]} />
+          </div>
+        }
       />
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-xl border bg-background">
-          <div className="border-b bg-muted/40 px-3 py-2 text-xs font-semibold">
-            资金与资产结构（单位：CNY）
-          </div>
-          <dl className="divide-y text-xs">
-            {assetRows.map(([label, val, note]) => (
-              <div key={label} className="px-3 py-2">
-                <div className="flex items-center justify-between">
-                  <dt className="font-medium">{label}</dt>
-                  <dd className="font-semibold tabular-nums">{val}</dd>
+      {viewMode === "chart" ? (
+        <FinanceAnalyticsPanel
+          round={round}
+          onBackToDetail={() => setViewMode("detail")}
+        />
+      ) : (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-xl border bg-background">
+            <div className="border-b bg-muted/40 px-3 py-2 text-xs font-semibold">
+              资金与资产结构（单位：CNY）
+            </div>
+            <dl className="divide-y text-xs">
+              {assetRows.map(([label, val, note]) => (
+                <div key={label} className="px-3 py-2">
+                  <div className="flex items-center justify-between">
+                    <dt className="font-medium">{label}</dt>
+                    <dd className="font-semibold tabular-nums">{val}</dd>
+                  </div>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">{note}</p>
                 </div>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">{note}</p>
-              </div>
-            ))}
-          </dl>
-        </div>
+              ))}
+            </dl>
+          </div>
 
-        <div className="overflow-hidden rounded-xl border bg-background">
-          <div className="border-b bg-muted/40 px-3 py-2 text-xs font-semibold">
-            GMV 与经营损益表（单位：CNY）
-          </div>
-          <dl className="divide-y text-xs">
-            {pnlRows.map(([label, val, note]) => (
-              <div key={label} className="px-3 py-2">
-                <div className="flex items-center justify-between">
-                  <dt className="font-medium">{label}</dt>
-                  <dd className="font-semibold tabular-nums">{val}</dd>
+          <div className="overflow-hidden rounded-xl border bg-background">
+            <div className="border-b bg-muted/40 px-3 py-2 text-xs font-semibold">
+              GMV 与经营损益表（单位：CNY）
+            </div>
+            <dl className="divide-y text-xs">
+              {pnlRows.map(([label, val, note]) => (
+                <div key={label} className="px-3 py-2">
+                  <div className="flex items-center justify-between">
+                    <dt className="font-medium">{label}</dt>
+                    <dd className="font-semibold tabular-nums">{val}</dd>
+                  </div>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">{note}</p>
                 </div>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">{note}</p>
-              </div>
-            ))}
-          </dl>
+              ))}
+            </dl>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
