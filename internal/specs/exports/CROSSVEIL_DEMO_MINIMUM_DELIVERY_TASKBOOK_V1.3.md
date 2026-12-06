@@ -145,7 +145,7 @@ Agent建议必须绑定生成时的roundId/stateVersion/事件上下文；状态
 
 只允许当前快照\`allowedOps\`中的现有OP01–OP08。OP07的App/Agent参数口径差异仍未核定，未核定前不允许AI生成OP07建议；现有手动流程不在本任务中修改。
 
-### 4.4 明确禁止：不重复实现ISSUE R01交易恢复
+### 4.4 明确禁止：不在本Demo专项改造交易恢复机制
 
 本任务不得修改或新建：
 - \`lib/round-store.ts\`的事务、receipt或回滚机制；
@@ -154,7 +154,7 @@ Agent建议必须绑定生成时的roundId/stateVersion/事件上下文；状态
 - 数据库schema、receipt枚举、payload hash、operationId幂等或DEFINITE_ROLLBACK协议；
 - \`REJECTED\`的正式业务含义。
 
-原因：上述问题已由业务规则核查/03/04/05 R01分析并由独立技术审查 R01发现FAIL/BLOCKED，仍属于TECH-ISSUE-001。不能在Demo专项中另起一套修复，亦不能把技术架构核查 PROPOSAL当成已批准实现。
+原因：上述问题已经完成专项分析并发现FAIL/BLOCKED，仍属于TECH-ISSUE-001范围。Demo专项不另起一套修复，也不得把尚未批准的技术方案当成已批准实现。
 
 如果现有提交链出现HTTP错误、网络中断或结果不确定：
 - 不创建新operationId盲目重试；
@@ -164,7 +164,7 @@ Agent建议必须绑定生成时的roundId/stateVersion/事件上下文；状态
   
 此处是风险保护要求，不代表当前程序已通过UNKNOWN恢复验收。
 
-**额外运行保护（依据独立技术审查 R01已核实的当前源码缺陷）：**
+**额外运行保护（基于既有源码核查发现的风险）：**
 - 当前\`components/sim-provider.tsx\`中的\`reconcileUnknownOutcome()\`在判断回执结果前会清除前端UNKNOWN锁；\`found=false\`分支可能提示“服务端确认未执行”并解除阻断，但普通查询无记录不能证明原事务未提交。
 - 当前客户端只把HTTP状态码\`>=502\`归入UNKNOWN；HTTP 500仍走普通错误分支。
 - UNKNOWN只保存在React内存状态，未证明页面刷新后可从权威来源恢复。
@@ -272,9 +272,9 @@ P04已经有用户本轮与BASE-001的18项标准指标对照及趋势展示。
 
 ### 8.3 本任务不承担的ISSUE P0测试
 
-真实事务完整回滚、UNKNOWN跨刷新恢复、HTTP500未知状态、found=false迟到提交窗口、REJECTED语义、持久化UNKNOWN、并发竞争及DEFINITE_ROLLBACK证明，均属于ISSUE R01/P0后续实施与验收。
+真实事务完整回滚、UNKNOWN跨刷新恢复、HTTP500未知状态、found=false迟到提交窗口、REJECTED语义、持久化UNKNOWN、并发竞争及DEFINITE_ROLLBACK证明，均属于TECH-ISSUE-001后续修复与验收范围。
 
-本Demo任务不得将其标记PASS，不得为了完成Demo而擅自修复或绕过。独立技术审查 R01报告中这些状态继续保留。
+本Demo任务不得将其标记PASS，不得为了完成Demo而擅自修复或绕过。上述问题状态继续按原问题跟踪记录保留。
 
 ### 8.4 浏览器实测
 
@@ -310,9 +310,7 @@ P04已经有用户本轮与BASE-001的18项标准指标对照及趋势展示。
 - P04已经实现原作者真实经历与用户模拟过程的逐项对照；
 - AI-F01至AI-F06全部完成；
 - AI-FINAL原始40项验收全部执行；
-- TECH-ISSUE-001 P0已关闭；
-- TECH-ISSUE-001相关问题全部修复并通过独立验收；
-- 宪章优化及项目方最终批准已完成。
+- TECH-ISSUE-001相关问题全部修复并通过独立验收。
 
 这些内容必须继续按原专项、证据恢复和审批流程推进，不能因为本轮Demo可以运行就标记完成。
 
