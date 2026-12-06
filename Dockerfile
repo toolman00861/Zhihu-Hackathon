@@ -12,9 +12,7 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV HOSTNAME=0.0.0.0
 ENV PORT=8080
-# 与 docker-compose 共用网络命名空间时的默认连接。部署平台可覆盖 DATABASE_URL。
-ENV DATABASE_URL=postgresql://postgres:password@127.0.0.1:5432/crossveil
-ENV DATABASE_SSL=false
+# 不在镜像里写数据库地址。本地 Compose 注入 DATABASE_URL；云托管注入 CLOUDBASE_ENV_ID 与 CLOUDBASE_APIKEY。
 RUN addgroup -S nodejs && adduser -S nextjs -G nodejs
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./

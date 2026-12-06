@@ -5,10 +5,11 @@ import {
 } from "./baseline";
 import {
   ensurePgSchema,
-  getPgPool,
   isPostgresConfigured,
+  queryRows,
   withPgTransaction,
 } from "./db";
+import { isUniqueViolation } from "./pg-gateway";
 import {
   buildAiVisibleSnapshot,
   buildClientRoundView,
@@ -141,7 +142,7 @@ function assertStorageAvailable() {
     throw new StoreError(
       503,
       "DB_NOT_CONFIGURED",
-      "生产环境未配置 PostgreSQL 连接（DATABASE_URL），权威存档服务暂不可用。"
+      "生产环境未配置 PostgreSQL。本地 Docker 使用 DATABASE_URL；云托管使用 CLOUDBASE_ENV_ID 与 CLOUDBASE_APIKEY。"
     );
   }
 }
@@ -362,7 +363,7 @@ export async function getVisitorRoundsOverview(visitorId: string): Promise<{
 
   if (mode === "postgres") {
     await ensurePgSchema();
-    const pool = getPgPool();
+    const pool = { query: queryRows };
     const res = await pool.query(
       `SELECT * FROM cv_rounds WHERE visitor_id = $1 ORDER BY created_at DESC LIMIT 20`,
       [visitorId]
@@ -412,7 +413,8 @@ export async function createNewPreparingRound(visitorId: string): Promise<{
   const mode = getStorageMode();
 
   if (mode === "postgres") {
-    return withPgTransaction(async (client) => {
+    try {
+    return await withPgTransaction(async (client) => {
       const existing = await client.query(
         `SELECT * FROM cv_rounds
          WHERE visitor_id = $1 AND lifecycle IN ('PREPARING', 'ACTIVE')
@@ -454,6 +456,21 @@ export async function createNewPreparingRound(visitorId: string): Promise<{
         round: toClientView(rec),
       };
     });
+    } catch (err) {
+      if (!isUniqueViolation(err)) throw err;
+      const existing = await queryRows(
+        `SELECT * FROM cv_rounds
+         WHERE visitor_id = $1 AND lifecycle IN ('PREPARING', 'ACTIVE')
+         ORDER BY created_at DESC LIMIT 1`,
+        [visitorId]
+      );
+      if (existing.rows.length === 0) throw err;
+      return {
+        created: false,
+        message: "当前已有未结束的经营轮次，已为您恢复现有轮次（不静默覆盖）。",
+        round: toClientView(rowToStoredRecord(existing.rows[0])),
+      };
+    }
   }
 
   const dev = getDevStore();
@@ -499,7 +516,7 @@ export async function getRoundForVisitor(
 
   if (mode === "postgres") {
     await ensurePgSchema();
-    const pool = getPgPool();
+    const pool = { query: queryRows };
     const res = await pool.query(`SELECT * FROM cv_rounds WHERE round_id = $1`, [roundId]);
     if (res.rows.length === 0) {
       throw new StoreError(404, "ROUND_NOT_FOUND", "未找到对应的经营轮次存档。");
@@ -640,72 +657,66 @@ export async function executeRoundCommand(params: {
 
       const nextState = engineRes.state;
       const nextVersion = rec.stateVersion + 1;
-      const updated = await client.query(
-        `UPDATE cv_rounds
-         SET lifecycle = $2,
-             state_version = $3,
-             sim_state = $4::jsonb,
-             baseline_result = $5::jsonb,
-             updated_at = NOW()
-         WHERE round_id = $1
-         RETURNING *`,
+      const snapshots: Array<{ day: number; checkpoint: string; snapshot_data: unknown }> = [];
+      for (const s of nextState.cp03PreSnapshots.slice(prevSnapshotCount)) {
+        snapshots.push({ day: s.day, checkpoint: s.checkpoint, snapshot_data: s });
+      }
+      if (!hadD23 && nextState.d23Snapshot) {
+        snapshots.push({
+          day: nextState.d23Snapshot.day,
+          checkpoint: "OBS02_D23",
+          snapshot_data: nextState.d23Snapshot,
+        });
+      }
+      if (!hadD30 && nextState.d30Snapshot) {
+        snapshots.push({
+          day: nextState.d30Snapshot.day,
+          checkpoint: "SYS02_D30",
+          snapshot_data: nextState.d30Snapshot,
+        });
+      }
+
+      // 状态、快照和回执在同一个数据库函数里提交，避免云端多次请求只写下一半。
+      const snap = { ok: true, code: engineRes.code, message: engineRes.message };
+      const committed = await client.query(
+        `SELECT cv_commit_round(
+           $1, $2, $3, $4, $5::jsonb, $6::jsonb, $7::jsonb,
+           $8, $9, $10, $11, $12, $13::jsonb
+         ) AS result`,
         [
           roundId,
+          expectedStateVersion,
           nextState.lifecycle,
           nextVersion,
           JSON.stringify(nextState),
           nextBaseline ? JSON.stringify(nextBaseline) : null,
-        ]
-      );
-      const updatedRec = rowToStoredRecord(updated.rows[0]);
-
-      // 4. Append-only 写入新增的 CP03_PRE / D23 / D30 独立快照（ON CONFLICT DO NOTHING 永不覆盖原快照）
-      const newSnapshots = nextState.cp03PreSnapshots.slice(prevSnapshotCount);
-      for (const s of newSnapshots) {
-        await client.query(
-          `INSERT INTO cv_cp_snapshots (round_id, day, checkpoint, snapshot_data)
-           VALUES ($1, $2, $3, $4::jsonb)
-           ON CONFLICT (round_id, day, checkpoint) DO NOTHING`,
-          [roundId, s.day, s.checkpoint, JSON.stringify(s)]
-        );
-      }
-      if (!hadD23 && nextState.d23Snapshot) {
-        await client.query(
-          `INSERT INTO cv_cp_snapshots (round_id, day, checkpoint, snapshot_data)
-           VALUES ($1, $2, 'OBS02_D23', $3::jsonb)
-           ON CONFLICT (round_id, day, checkpoint) DO NOTHING`,
-          [roundId, nextState.d23Snapshot.day, JSON.stringify(nextState.d23Snapshot)]
-        );
-      }
-      if (!hadD30 && nextState.d30Snapshot) {
-        await client.query(
-          `INSERT INTO cv_cp_snapshots (round_id, day, checkpoint, snapshot_data)
-           VALUES ($1, $2, 'SYS02_D30', $3::jsonb)
-           ON CONFLICT (round_id, day, checkpoint) DO NOTHING`,
-          [roundId, nextState.d30Snapshot.day, JSON.stringify(nextState.d30Snapshot)]
-        );
-      }
-
-      // 5. 写入 COMMITTED 权威回执
-      const snap = { ok: true, code: engineRes.code, message: engineRes.message };
-      await client.query(
-        `INSERT INTO cv_operation_receipts (
-           round_id, operation_id, command_type, payload_hash,
-           expected_state_version, result_state_version, receipt_status,
-           result_code, message, response_snapshot
-         ) VALUES ($1, $2, $3, $4, $5, $6, 'COMMITTED', $7, $8, $9::jsonb)`,
-        [
-          roundId,
+          JSON.stringify(snapshots),
           operationId,
           command.type,
           payloadHash,
-          expectedStateVersion,
-          nextVersion,
           engineRes.code,
           engineRes.message,
           JSON.stringify(snap),
         ]
       );
+      const rawResult = committed.rows[0]?.result;
+      const commitResult = (
+        typeof rawResult === "string" ? JSON.parse(rawResult) : rawResult
+      ) as { conflict?: boolean; round?: Record<string, unknown> } | undefined;
+      if (!commitResult || commitResult.conflict || !commitResult.round) {
+        const latest = await client.query(`SELECT * FROM cv_rounds WHERE round_id = $1`, [roundId]);
+        const latestRec = latest.rows[0] ? rowToStoredRecord(latest.rows[0]) : rec;
+        return {
+          httpStatus: 409,
+          ok: false,
+          code: "STATE_VERSION_CONFLICT",
+          message: "经营状态已在其他标签页或早先请求中更新，旧确认已自动失效，请基于最新状态重新确认。",
+          operationId,
+          idempotentReplay: false,
+          round: toClientView(latestRec),
+        };
+      }
+      const updatedRec = rowToStoredRecord(commitResult.round);
 
       return {
         httpStatus: 200,
@@ -836,7 +847,7 @@ export async function lookupOperationReceipt(params: {
 
   if (mode === "postgres") {
     await ensurePgSchema();
-    const pool = getPgPool();
+    const pool = { query: queryRows };
     const roundRes = await pool.query(`SELECT * FROM cv_rounds WHERE round_id = $1`, [roundId]);
     if (roundRes.rows.length === 0) {
       throw new StoreError(404, "ROUND_NOT_FOUND", "未找到对应的经营轮次存档。");
@@ -903,7 +914,7 @@ export async function getAiSnapshotForRound(params: {
 
   if (mode === "postgres") {
     await ensurePgSchema();
-    const pool = getPgPool();
+    const pool = { query: queryRows };
     const res = await pool.query(`SELECT * FROM cv_rounds WHERE round_id = $1`, [params.roundId]);
     if (res.rows.length > 0) rec = rowToStoredRecord(res.rows[0]);
   } else {
