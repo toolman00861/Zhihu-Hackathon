@@ -67,34 +67,16 @@ The six files added under `internal/specs/` are outside `doc/` and are explicitl
 This is an append-only engineering status note, not a change to AI-FINAL approval, business rules, formal parameters, or acceptance status.
 
 
-## Demo 最小可交付专项 — 2026-12-06
+## Demo 最小可交付专项 — 对外技术文件 V1.3（2026-12-06）
 
 | 文件 | 用途 | 状态 |
 |---|---|---|
-| exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.0.md | 原始CV-00正式派发令；历史版本，已由V1.2取代 | SUPERSEDED_BY_V1.2 |
-| exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_TASKBOOK_V1.0.md | 原始详细技术任务书；历史版本，已由V1.2取代 | SUPERSEDED_BY_V1.2 |
+| \`exports/CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.3.md\` | 面向研发团队的唯一正式派发通知 | ACTIVE / CURRENT |
+| \`exports/CROSSVEIL_DEMO_MINIMUM_DELIVERY_TASKBOOK_V1.3.md\` | 面向研发团队的详细技术任务书及验收要求 | ACTIVE / CURRENT |
+| \`exports/CROSSVEIL_DEMO_EXISTING_WORK_SUMMARY_V1.0.md\` | 已有功能及前期核查摘要，避免重复开发 | REFERENCE |
+| \`exports/CROSSVEIL_DEMO_KNOWN_RISKS_AND_TEST_BOUNDARIES_V1.0.md\` | 已知技术风险、未完成测试及执行边界 | REFERENCE |
 
-本专项为用户明确要求的 Demo 限时交付执行轨道，不修改正式业务规则、参数或 AI-FINAL 审批状态，不替代 TECH-ISSUE-001 和宪章优化主线。两个文件仅为工程派发资料，不得导入 Agent 默认 RAG 知识库。
+V1.3沿用任务编号\`CROSSVEIL-DEMO-DELIVERY-001\`，不创建重复任务。V1.0、V1.1和V1.2保留为历史版本；研发团队当前只需阅读和执行V1.3及上述两份中性技术摘要。
 
+本组文件只包含研发团队所需的产品目标、现有代码、技术风险、执行限制及验收要求，不包含项目内部AI对话分工或内部角色编号。两份技术摘要用于替代此前带有内部管理信息的工作报告副本；内部原始工作记录继续保存在项目内部资料中。
 
-## Demo 最小可交付专项 — V1.1修订（2026-12-06）
-
-| 文件 | 用途 | 状态 |
-|---|---|---|
-| `exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.1.md` | 同一任务编号的修订派发令；已被V1.2补充修订 | SUPERSEDED_BY_V1.2 |
-| `exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_TASKBOOK_V1.1.md` | 已完成R01成果边界、AI草案安全链、五路线去重、OPEN-24 KPI限制、Demo交付分级和原Demo保护；后由V1.2补充UNKNOWN风险 | SUPERSEDED_BY_V1.2 |
-| `exports/CV00_ISSUE_R01四专业集中整合报告_V1.0.md` | CV-02/03/04/05 R01已完成成果及CV-00跨专业整合 | REFERENCE_COPY |
-| `exports/CV06_ISSUE_R01增量独立审计报告_V1.0.md` | CV-06 R01独立审计发现；保留FAIL/BLOCKED/OPEN/NOT_RUN | REFERENCE_COPY |
-
-**版本说明：** V1.1沿用任务编号 `CROSSVEIL-DEMO-DELIVERY-001`，不创建重复任务。V1.1修订并取代V1.0的当前执行效力；V1.0保留为历史版本。R01报告为从项目Library读取后上传的可检索文本副本，不声明与Library原件BYTE_IDENTICAL。
-
-**边界说明：** 本Demo专项不重复执行CV-02/03/04/05 R01已完成的分析，不实施CV-04尚未批准的WP02状态机提案，不修复或关闭CV-06 R01发现的ISSUE P0问题，不确定OPEN-24 KPI口径，不修改原有经营引擎、命令/回执事务或数据库schema。
-
-## Demo 最小可交付专项 — V1.2安全边界补充修订（2026-12-06）
-
-| 文件 | 用途 | 状态 |
-|---|---|---|
-| `exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.2.md` | 当前正式派发依据；在V1.1基础上补充UNKNOWN_OUTCOME运行风险保护 | ACTIVE / CURRENT |
-| `exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_TASKBOOK_V1.2.md` | 当前详细技术任务书；明确正常成功路径范围、禁止故障注入及意外UNKNOWN时的停止步骤 | ACTIVE / CURRENT |
-
-V1.2沿用原任务编号`CROSSVEIL-DEMO-DELIVERY-001`，不创建新任务。V1.0和V1.1保留为历史版本；当前执行只使用V1.2。
