@@ -97,3 +97,5 @@ Support目录内的报告为工程检索用文本副本；Library原件仍是项
 
 
 - `exports/CV00_TECH-ISSUE-001_WP01-WP02_UNKNOWN_OUTCOME_LIBRARY_INDEX_V1.0.md` — Library目录、GitHub Issue #8、支持文件及当前收件状态索引（ACTIVE / TRACKING）。
+
+- `exports/CV00_TECH-ISSUE-001_WP01-WP02_UNKNOWN_OUTCOME_LIBRARY_INDEX_V1.1.md` — 当前派发、Library位置、支持材料和GitHub Issue #8的最新索引（CURRENT；V1.0保留历史）。
