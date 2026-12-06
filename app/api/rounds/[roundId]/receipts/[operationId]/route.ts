@@ -12,10 +12,10 @@ export async function GET(
 ) {
   try {
     const { roundId, operationId } = await ctx.params;
-    const { visitorId, isNew } = await getOrCreateVisitorSession();
+    const { visitorId, setCookie } = await getOrCreateVisitorSession(_req);
     const receipt = await lookupOperationReceipt({ roundId, visitorId, operationId });
-    const res = NextResponse.json({ ok: true, ...receipt });
-    return attachVisitorCookie(res, visitorId, isNew);
+    const res = NextResponse.json({ ok: true, visitorId, ...receipt });
+    return attachVisitorCookie(res, visitorId, setCookie, _req);
   } catch (err) {
     return handleStoreError(err);
   }

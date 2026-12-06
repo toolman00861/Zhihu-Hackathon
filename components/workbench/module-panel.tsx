@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { apiFetch } from "@/lib/visitor-browser";
 import { AlertCircleIcon, BotIcon, Code2Icon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -663,9 +664,8 @@ function AiCoPilotSlotView({ round }: { round: ClientRoundView }) {
   async function loadSnapshot() {
     setLoadingSnap(true);
     try {
-      const res = await fetch(
-        `/api/rounds/${encodeURIComponent(round.roundId)}/ai-snapshot`,
-        { cache: "no-store" }
+      const res = await apiFetch(
+        `/api/rounds/${encodeURIComponent(round.roundId)}/ai-snapshot`
       );
       const data = await res.json();
       setSnapshotJson(JSON.stringify(data, null, 2));
