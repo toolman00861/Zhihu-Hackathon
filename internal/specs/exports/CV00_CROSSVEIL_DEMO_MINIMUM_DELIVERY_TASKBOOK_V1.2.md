@@ -1,7 +1,7 @@
 # CV-00｜CROSSVEIL Demo 最小可交付专项技术任务书 V1.2
 
 - **任务编号：** \`CROSSVEIL-DEMO-DELIVERY-001\`（沿用原编号）
-- **关联派发令：** \`CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.1.md\`
+- **关联派发令：** \`CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.2.md\`
 - **版本关系：** V1.2在V1.1基础上补充UNKNOWN_OUTCOME已知运行缺陷保护；V1.2为当前执行依据，V1.0/V1.1历史保留
 - **日期：** 2026-12-06（UTC+8）
 - **状态：** \`AMENDED / ACTIVE / RELEASED_FOR_EXECUTION\`
