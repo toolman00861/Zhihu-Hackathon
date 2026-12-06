@@ -65,3 +65,13 @@ The six files added under `internal/specs/` are outside `doc/` and are explicitl
 - Agent API, environment configuration, current contract limitations, and integration sequence are recorded in `../agent/README.md`.
 
 This is an append-only engineering status note, not a change to AI-FINAL approval, business rules, formal parameters, or acceptance status.
+
+
+## Demo 最小可交付专项 — 2026-12-06
+
+| 文件 | 用途 | 状态 |
+|---|---|---|
+| exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.0.md | CV-00 正式派发令；说明目标、责任、优先级、必读文件、禁止事项及回执要求 | RELEASED_FOR_EXECUTION |
+| exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_TASKBOOK_V1.0.md | 详细技术任务书；AI 最小闭环、五路线展示、UX/KPI、部署隔离、测试验收与交付标准 | RELEASED_FOR_EXECUTION |
+
+本专项为用户明确要求的 Demo 限时交付执行轨道，不修改正式业务规则、参数或 AI-FINAL 审批状态，不替代 TECH-ISSUE-001 和宪章优化主线。两个文件仅为工程派发资料，不得导入 Agent 默认 RAG 知识库。
