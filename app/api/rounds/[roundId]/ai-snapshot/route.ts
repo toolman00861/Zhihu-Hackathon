@@ -1,6 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
-import { handleStoreError } from "@/lib/api-auth";
+import { handleStoreError, VISITOR_HEADER_NAME } from "@/lib/api-auth";
 import {
   getAiSnapshotForRound,
   isValidVisitorId,
@@ -16,7 +16,12 @@ export async function GET(
     const cookieStore = await cookies();
     const headerStore = await headers();
     const rawVisitor = cookieStore.get(VISITOR_COOKIE_NAME)?.value;
-    const visitorId = isValidVisitorId(rawVisitor) ? rawVisitor : null;
+    const headerVisitor = _req.headers.get(VISITOR_HEADER_NAME);
+    const visitorId = isValidVisitorId(rawVisitor)
+      ? rawVisitor
+      : isValidVisitorId(headerVisitor)
+        ? headerVisitor
+        : null;
     const internalTokenHeader = headerStore.get("x-internal-token");
 
     const snapshot = await getAiSnapshotForRound({

@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { ClientRoundView } from "@/lib/projection";
 import type { RoundCommandPayload, RoundHistorySummary } from "@/lib/round-store";
+import { apiFetch, readApiJson, rememberedVisitor } from "@/lib/visitor-browser";
 
 type UnknownOutcomeState = {
   roundId: string;
@@ -78,16 +79,16 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
 
   const refreshOverview = useCallback(async () => {
     try {
-      const res = await fetch("/api/rounds", { method: "GET", cache: "no-store" });
-      const data = await res.json();
+      const res = await apiFetch("/api/rounds", { method: "GET" });
+      const data = await readApiJson(res);
       if (!res.ok || !data.ok) {
         showNotice("error", data.message ?? "读取经营轮次状态失败");
         return;
       }
       setStorageMode(data.storageMode ?? "postgres");
-      setActiveRound(data.activeRound ?? null);
-      setLatestSettledRound(data.latestSettledRound ?? null);
-      setHistory(data.history ?? []);
+      setActiveRound((data.activeRound as ClientRoundView | null) ?? null);
+      setLatestSettledRound((data.latestSettledRound as ClientRoundView | null) ?? null);
+      setHistory((data.history as RoundHistorySummary[] | undefined) ?? []);
     } catch {
       showNotice("error", "无法连接服务端权威存档接口，请检查网络或数据库连接。");
     } finally {
@@ -97,8 +98,8 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/rounds", { method: "GET", cache: "no-store" })
-      .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+    apiFetch("/api/rounds", { method: "GET" })
+      .then(async (res) => ({ ok: res.ok, data: await readApiJson(res) }))
       .then(({ ok, data }) => {
         if (cancelled) return;
         if (!ok || !data.ok) {
@@ -106,9 +107,9 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         setStorageMode(data.storageMode ?? "postgres");
-        setActiveRound(data.activeRound ?? null);
-        setLatestSettledRound(data.latestSettledRound ?? null);
-        setHistory(data.history ?? []);
+        setActiveRound((data.activeRound as ClientRoundView | null) ?? null);
+        setLatestSettledRound((data.latestSettledRound as ClientRoundView | null) ?? null);
+        setHistory((data.history as RoundHistorySummary[] | undefined) ?? []);
       })
       .catch(() => {
         if (!cancelled) {
@@ -130,8 +131,12 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
     }
     setBusy(true);
     try {
-      const res = await fetch("/api/rounds", { method: "POST" });
-      const data = await res.json();
+      const res = await apiFetch("/api/rounds", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitorToken: rememberedVisitor() }),
+      });
+      const data = await readApiJson(res);
       if (!res.ok || !data.ok) {
         showNotice("error", data.message ?? "创建准备态轮次失败");
         return null;
@@ -155,11 +160,10 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
     async (roundId: string): Promise<ClientRoundView | null> => {
       setBusy(true);
       try {
-        const res = await fetch(`/api/rounds/${encodeURIComponent(roundId)}`, {
+        const res = await apiFetch(`/api/rounds/${encodeURIComponent(roundId)}`, {
           method: "GET",
-          cache: "no-store",
         });
-        const data = await res.json();
+        const data = await readApiJson(res);
         if (!res.ok || !data.ok) {
           showNotice("error", data.message ?? "读取历史轮次失败");
           return null;
@@ -214,12 +218,13 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
       setBusy(true);
 
       try {
-        const res = await fetch(`/api/rounds/${encodeURIComponent(target.roundId)}/commands`, {
+        const res = await apiFetch(`/api/rounds/${encodeURIComponent(target.roundId)}/commands`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             operationId,
             expectedStateVersion: target.stateVersion,
+            visitorToken: rememberedVisitor(),
             command,
           }),
         });
@@ -236,7 +241,7 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
           return { ok: false, code: "UNKNOWN_OUTCOME", message: msg, round: target };
         }
 
-        const data = await res.json();
+        const data = await readApiJson(res);
         const updatedRound = (data.round as ClientRoundView | null) ?? null;
 
         if (updatedRound) {
@@ -293,11 +298,11 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
     if (!unknownOutcome) return;
     setBusy(true);
     try {
-      const res = await fetch(
+      const res = await apiFetch(
         `/api/rounds/${encodeURIComponent(unknownOutcome.roundId)}/receipts/${encodeURIComponent(unknownOutcome.operationId)}`,
-        { method: "GET", cache: "no-store" }
+        { method: "GET" }
       );
-      const data = await res.json();
+      const data = await readApiJson(res);
       if (!res.ok || !data.ok) {
         showNotice("error", data.message ?? "回执核验请求暂未响应，请保持阻断稍后重试。");
         return;

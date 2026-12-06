@@ -15,12 +15,16 @@ export async function POST(
 ) {
   try {
     const { roundId } = await ctx.params;
-    const { visitorId, isNew } = await getOrCreateVisitorSession();
     const body = (await req.json()) as {
       operationId?: unknown;
       expectedStateVersion?: unknown;
       command?: unknown;
+      visitorToken?: unknown;
     };
+    const { visitorId, setCookie } = await getOrCreateVisitorSession(
+      req,
+      typeof body.visitorToken === "string" ? body.visitorToken : null
+    );
 
     const operationId = typeof body.operationId === "string" ? body.operationId.trim() : "";
     const expectedStateVersion =
@@ -49,11 +53,12 @@ export async function POST(
         message: outcome.message,
         operationId: outcome.operationId,
         idempotentReplay: outcome.idempotentReplay,
+        visitorId,
         round: outcome.round,
       },
       { status: outcome.httpStatus }
     );
-    return attachVisitorCookie(res, visitorId, isNew);
+    return attachVisitorCookie(res, visitorId, setCookie, req);
   } catch (err) {
     return handleStoreError(err);
   }
