@@ -51,17 +51,17 @@ export function ViewModeSwitch({
     <div
       role="tablist"
       aria-label="视图模式切换"
-      className="inline-flex items-center rounded-lg border bg-muted/50 p-0.5 text-xs"
+      className="inline-flex items-center rounded-lg border border-foreground/20 bg-muted p-1 text-xs shadow-2xs"
     >
       <button
         type="button"
         role="tab"
         aria-selected={mode === "detail"}
         onClick={() => onChange("detail")}
-        className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 font-medium transition-colors ${
+        className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-3 font-medium transition-colors ${
           mode === "detail"
-            ? "bg-background text-foreground shadow-xs"
-            : "text-muted-foreground hover:text-foreground"
+            ? "bg-foreground text-background shadow-xs"
+            : "text-foreground/75 hover:bg-background/60 hover:text-foreground"
         }`}
       >
         <TablePropertiesIcon className="size-3.5" />
@@ -72,10 +72,10 @@ export function ViewModeSwitch({
         role="tab"
         aria-selected={mode === "chart"}
         onClick={() => onChange("chart")}
-        className={`inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 font-medium transition-colors ${
+        className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-3 font-medium transition-colors ${
           mode === "chart"
-            ? "bg-background text-foreground shadow-xs"
-            : "text-muted-foreground hover:text-foreground"
+            ? "bg-foreground text-background shadow-xs"
+            : "text-foreground/75 hover:bg-background/60 hover:text-foreground"
         }`}
       >
         <BarChart3Icon className="size-3.5" />
