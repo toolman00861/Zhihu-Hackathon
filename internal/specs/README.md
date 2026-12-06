@@ -80,3 +80,17 @@ V1.3沿用任务编号\`CROSSVEIL-DEMO-DELIVERY-001\`，不创建重复任务。
 
 本组文件包含研发团队执行本专项所需的产品目标、现有代码、技术风险、执行限制及验收要求。两份技术摘要用于提供必要的既有工作结论和风险信息。
 
+
+
+## TECH-ISSUE-001 WP01/WP02 UNKNOWN_OUTCOME safety implementation — 2026-12-06
+
+| 文件 | 用途 | 状态 |
+|---|---|---|
+| `exports/CV00_TECH-ISSUE-001_WP01-WP02_UNKNOWN_OUTCOME_SAFETY_IMPLEMENTATION_DISPATCH_V1.0.md` | 技术团队正式派发通知 | ACTIVE / AUTHORIZED |
+| `exports/CV00_TECH-ISSUE-001_WP01-WP02_UNKNOWN_OUTCOME_SAFETY_IMPLEMENTATION_TASKBOOK_V1.0.md` | WP01/WP02代码范围、实施闸门、测试矩阵、禁止事项及CV-06验收要求 | ACTIVE / AUTHORIZED |
+| `exports/CV00_TECH-ISSUE-001_WP01-WP02_UNKNOWN_OUTCOME_SAFETY_SHA256_V1.0.txt` | 派发文件SHA-256清单 | REFERENCE |
+| `exports/issue-001-wp01-wp02-support/` | R01集中整合、CV-06审计、CV-04技术设计、CV-02业务边界、CV-05 UX映射等工程参考文本 | REFERENCE |
+
+本组任务仅覆盖WP01/WP02，不覆盖WP03–WP08，不改变A4规则。技术候选schema/API仅可在独立分支和隔离测试数据库验证，未经CV-00复核及必要A4审批不得合并或部署。CV-03财务库存不变量报告原件继续以Library为准：`/渡海/TECH-ISSUE-001/CV03-P0-REMEDIATION-R01-WP02/`，检索词 `CV03_R01_WP02财务库存副作用不变量复核报告_V1.0`。
+
+Support目录内的报告为工程检索用文本副本；Library原件仍是项目资料来源基准。除非另有逐字节SHA核验记录，不将这些副本描述为与Library原件BYTE_IDENTICAL。以上仅增加项目文档，不修改应用代码、API、schema、数据库或部署。
