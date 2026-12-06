@@ -2,7 +2,7 @@
 
 - **任务编号：** \`CROSSVEIL-DEMO-DELIVERY-001\`（沿用原编号）
 - **关联派发令：** \`CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.3.md\`
-- **版本关系：** V1.3为当前对外执行版本；V1.0、V1.1和V1.3均保留为历史版本
+- **版本关系：** V1.3为当前对外执行版本；V1.0、V1.1和V1.2均保留为历史版本
 - **日期：** 2026-12-06（UTC+8）
 - **状态：** \`AMENDED / ACTIVE / RELEASED_FOR_EXECUTION\`
 - **执行对象：** 研发技术团队；内部人员分工由团队自行确定
@@ -311,7 +311,7 @@ P04已经有用户本轮与BASE-001的18项标准指标对照及趋势展示。
 - AI-F01至AI-F06全部完成；
 - AI-FINAL原始40项验收全部执行；
 - TECH-ISSUE-001 P0已关闭；
-- 独立技术审查独立审计PASS；
+- TECH-ISSUE-001相关问题全部修复并通过独立验收；
 - 宪章优化及项目方最终批准已完成。
 
 这些内容必须继续按原专项、证据恢复和审批流程推进，不能因为本轮Demo可以运行就标记完成。
@@ -345,8 +345,8 @@ P04已经有用户本轮与BASE-001的18项标准指标对照及趋势展示。
 | \`README.md\` | 当前描述有历史过时内容，须对照代码修订 | 已存在，需核实 |
 | \`agent/README.md\` | Agent服务说明 | 已存在 |
 | \`agent/API接口清单.md\` | Agent API说明，须按当前代码复核 | 已存在 |
-| \`internal/specs/exports/CROSSVEIL_DEMO_EXISTING_WORK_SUMMARY_V1.0.md\` | 四专业已完成成果及跨专业边界 | 已上传文本副本 |
-| \`internal/specs/exports/CROSSVEIL_DEMO_KNOWN_RISKS_AND_TEST_BOUNDARIES_V1.0.md\` | R01 FAIL/BLOCKED/NOT_RUN和P0未关闭边界 | 已上传文本副本 |
+| \`internal/specs/exports/CROSSVEIL_DEMO_EXISTING_WORK_SUMMARY_V1.0.md\` | 已有功能与前期核查摘要 | 当前版本 |
+| \`internal/specs/exports/CROSSVEIL_DEMO_KNOWN_RISKS_AND_TEST_BOUNDARIES_V1.0.md\` | 已知技术风险和测试边界 | 当前版本 |
 
 原始商业证据数据库及参数工作簿不在GitHub仓库；它们位于项目Library。该资料不属于本轮技术任务默认RAG输入。未取得项目方明确提供、已核验且允许用于当前Demo的案例证据包之前，不得自行从候选主库、243条登记或旧RAG集合抽取材料。
 
