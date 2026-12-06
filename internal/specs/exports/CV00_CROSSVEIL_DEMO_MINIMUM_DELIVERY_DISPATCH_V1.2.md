@@ -13,7 +13,7 @@
 
 ---
 
-## 一、为什么发布V1.1
+## 一、本次修订说明
 
 CV-00复核原V1.0后，发现需要进一步明确：
 
@@ -56,7 +56,7 @@ CV-00复核原V1.0后，发现需要进一步明确：
 
 ### A. 本轮派发文件
 
-1. \`internal/specs/exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.1.md\`
+1. \`internal/specs/exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.2.md\`
 2. \`internal/specs/exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_TASKBOOK_V1.2.md\`
 
 ### B. 已完成ISSUE R01成果（本轮边界依据）
@@ -109,7 +109,7 @@ CV-00复核原V1.0后，发现需要进一步明确：
 
 技术团队先回复：
 
-1. 已收到并阅读V1.1派发令及任务书；
+1. 已收到并阅读V1.2统一派发令及V1.2技术任务书；
 2. 已阅读R01集中整合报告及CV-06审计报告；
 3. 内部自行确定的人员分工和工作包负责人；
 4. 当前main HEAD、feature branch及起始代码基线；
@@ -119,4 +119,4 @@ CV-00复核原V1.0后，发现需要进一步明确：
 
 每个工作包完成后阶段性回执；最终提交PR、部署Commit、测试结果、P01–P04截图、模型调用脱敏证据、五路线数据来源及已知限制。
 
-**派发结论：沿用原任务编号，按V1.1立即执行。**
+**派发结论：沿用原任务编号，按V1.2立即执行。**
