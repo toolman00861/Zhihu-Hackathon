@@ -1,5 +1,6 @@
-# 本地 / 自托管：一条命令拉起应用和 PostgreSQL，连接串已写在下面，不必再改 .env。
-# 应用容器内通过服务名 postgres 访问数据库，不要用 127.0.0.1。
+# 本地 / 自托管：一条命令拉起应用和 PostgreSQL。
+# 应用与数据库共用 postgres 容器的网络命名空间，因此连接串固定为 127.0.0.1。
+# 这样不依赖容器之间的网桥转发，也不必再改 .env。Web 端口挂在该网络命名空间上。
 
 services:
   postgres:
@@ -17,20 +18,20 @@ services:
       retries: 20
     ports:
       - "127.0.0.1:5432:5432"
+      - "8080:8080"
 
   app:
     build:
       context: .
       dockerfile: Dockerfile
+    network_mode: "service:postgres"
     depends_on:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://postgres:password@postgres:5432/crossveil
+      DATABASE_URL: postgresql://postgres:password@127.0.0.1:5432/crossveil
       DATABASE_SSL: "false"
       AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:-}
-    ports:
-      - "8080:8080"
     healthcheck:
       test:
         [
