@@ -71,8 +71,8 @@ This is an append-only engineering status note, not a change to AI-FINAL approva
 
 | 文件 | 用途 | 状态 |
 |---|---|---|
-| exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.0.md | CV-00 正式派发令；说明目标、责任、优先级、必读文件、禁止事项及回执要求 | RELEASED_FOR_EXECUTION |
-| exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_TASKBOOK_V1.0.md | 详细技术任务书；AI 最小闭环、五路线展示、UX/KPI、部署隔离、测试验收与交付标准 | RELEASED_FOR_EXECUTION |
+| exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_DISPATCH_V1.0.md | 原始CV-00正式派发令；历史版本，已由V1.2取代 | SUPERSEDED_BY_V1.2 |
+| exports/CV00_CROSSVEIL_DEMO_MINIMUM_DELIVERY_TASKBOOK_V1.0.md | 原始详细技术任务书；历史版本，已由V1.2取代 | SUPERSEDED_BY_V1.2 |
 
 本专项为用户明确要求的 Demo 限时交付执行轨道，不修改正式业务规则、参数或 AI-FINAL 审批状态，不替代 TECH-ISSUE-001 和宪章优化主线。两个文件仅为工程派发资料，不得导入 Agent 默认 RAG 知识库。
 
