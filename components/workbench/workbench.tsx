@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/sheet";
 import { useSim } from "@/components/sim-provider";
 import { ModulePanel, type ModuleId } from "@/components/workbench/module-panel";
+import { DraftBridgeProvider } from "@/components/workbench/draft-bridge";
 import { TaskForm } from "@/components/workbench/task-form";
 import { GUIDE_STAGES } from "@/lib/sim";
 import { TEST_DATA_LABEL } from "@/lib/test-params";
@@ -63,6 +64,10 @@ export function Workbench() {
   const [navOpen, setNavOpen] = useState(false);
   const [taskOpen, setTaskOpen] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
+  const openTask = useCallback(() => setTaskOpen(true), []);
+  const focusModule = useCallback((target: "overview" | "purchase" | "marketing") => {
+    setModule(target);
+  }, []);
 
   if (!ready) {
     return <p className="p-6 text-sm text-muted-foreground">正在同步权威经营状态…</p>;
@@ -150,6 +155,7 @@ export function Workbench() {
   }
 
   return (
+    <DraftBridgeProvider focusModule={focusModule} openTask={openTask}>
     <div className="min-h-dvh bg-muted/30 lg:grid lg:h-dvh lg:grid-cols-[14rem_minmax(0,1fr)_23.5rem] lg:overflow-hidden lg:bg-background">
       <aside className="hidden border-r lg:flex lg:flex-col lg:overflow-y-auto">
         <BrandHeader />
@@ -196,7 +202,7 @@ export function Workbench() {
             );
           })}
           <span className="ml-auto hidden shrink-0 text-[11px] text-muted-foreground sm:inline">
-            {TEST_DATA_LABEL} · 浏览模块不推进时间
+            {TEST_DATA_LABEL} · 先预览再确认 · AI 建议不自动入账
           </span>
         </div>
 
@@ -392,6 +398,7 @@ export function Workbench() {
         </SheetContent>
       </Sheet>
     </div>
+    </DraftBridgeProvider>
   );
 }
 

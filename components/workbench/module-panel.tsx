@@ -2,10 +2,17 @@
 
 import { useState } from "react";
 import { apiFetch } from "@/lib/visitor-browser";
-import { AlertCircleIcon, BotIcon, Code2Icon } from "lucide-react";
+import { AlertCircleIcon, BotIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { SourceMark } from "@/components/source-mark";
+import { useDraftBridge } from "@/components/workbench/draft-bridge";
+import {
+  draftModule,
+  parseAgentDraft,
+  type AiDraftPayload,
+} from "@/lib/ai-draft";
 import {
   EventResponseBox,
   MarketingInitialBox,
@@ -81,6 +88,9 @@ function OverviewView({ round }: { round: ClientRoundView }) {
         <KpiCard label="待发货积压" value={`${round.ordersSummary.pendingShip} 单`} sub={`日发货上限 ${round.config.shipPerDay} 单`} />
         <KpiCard label="今日待处理潜需" value={`${round.marketing.pendingDemandCount} 单`} sub={`今日已承接 ${round.marketing.acceptedTodayCount} 单`} />
       </div>
+      <p className="text-xs leading-5 text-muted-foreground">
+        这里的累计 GMV 和营业收入不是同一口径。财务页的累计承接 GMV、净 GMV 仍标为参考，物流页单独显示交付完成比例。
+      </p>
 
       {round.activeGate?.eventInstance ? (
         <EventResponseBox key={round.activeGate.eventInstance.instanceId} round={round} />
@@ -656,69 +666,144 @@ function EventsHistoryView({ round }: { round: ClientRoundView }) {
   );
 }
 
-/** 供 AI 队友联调的标准化状态投影与接口说明面板 */
+/** 自然语言建议。公网 Agent 只生成草案，写入仍走现有表单预览和确认。 */
 function AiCoPilotSlotView({ round }: { round: ClientRoundView }) {
-  const [snapshotJson, setSnapshotJson] = useState<string | null>(null);
-  const [loadingSnap, setLoadingSnap] = useState(false);
+  const bridge = useDraftBridge();
+  const [instruction, setInstruction] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [boundVersion, setBoundVersion] = useState<number | null>(null);
+  const [result, setResult] = useState<AiDraftPayload | null>(null);
 
-  async function loadSnapshot() {
-    setLoadingSnap(true);
+  const draft = result ? parseAgentDraft(result.draft) : null;
+  const versionMismatch =
+    (boundVersion !== null && boundVersion !== round.stateVersion) ||
+    Boolean(result?.roundId && result.roundId !== round.roundId);
+
+  async function askDraft() {
+    const text = instruction.trim();
+    if (!text || loading) return;
+    setLoading(true);
+    setError(null);
     try {
-      const res = await apiFetch(
-        `/api/rounds/${encodeURIComponent(round.roundId)}/ai-snapshot`
-      );
-      const data = await res.json();
-      setSnapshotJson(JSON.stringify(data, null, 2));
+      const res = await apiFetch(`/api/rounds/${encodeURIComponent(round.roundId)}/ai-draft`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ instruction: text }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        message?: string;
+        bound?: { stateVersion?: number | null; roundId?: string };
+        agent?: AiDraftPayload;
+      };
+      if (!res.ok || !data.agent) {
+        setResult(null);
+        setBoundVersion(null);
+        setError(data.message ?? "公网 Agent 没有返回建议。手动表单仍可继续使用。");
+        return;
+      }
+      setResult({
+        ...data.agent,
+        roundId: data.agent.roundId ?? data.bound?.roundId ?? round.roundId,
+        stateVersion: data.agent.stateVersion ?? data.bound?.stateVersion ?? round.stateVersion,
+      });
+      setBoundVersion(data.bound?.stateVersion ?? data.agent.stateVersion ?? round.stateVersion);
     } catch {
-      setSnapshotJson('{"ok": false, "error": "读取可见快照失败"}');
+      setResult(null);
+      setBoundVersion(null);
+      setError("网络中断，没有拿到建议。右侧手动表单不受影响。");
     } finally {
-      setLoadingSnap(false);
+      setLoading(false);
     }
   }
+
+  function carryIntoForm() {
+    if (!bridge || !draft || versionMismatch) return;
+    bridge.apply({
+      token: Date.now(),
+      roundId: round.roundId,
+      stateVersion: boundVersion ?? round.stateVersion,
+      draft,
+      previewText: result?.previewText ?? null,
+    });
+    bridge.focusModule(draftModule(draft.op));
+    if (window.innerWidth < 1024) bridge.openTask();
+  }
+
+  const modeLabel =
+    result?.mode === "llm"
+      ? "真实模型"
+      : result?.mode === "degraded"
+        ? "降级输出"
+        : result?.mode === "rejected"
+          ? "未采纳"
+          : null;
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-start gap-3 rounded-xl border bg-background p-4">
         <BotIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-        <div className="flex flex-col gap-1.5 text-xs leading-5">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 text-xs leading-5">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-semibold">AI 创业副驾驶（队友模块对接就绪）</h2>
-            <Badge variant="outline">AI 模型接入暂缓 · 接口已预留</Badge>
+            <h2 className="text-sm font-semibold">AI 经营建议</h2>
+            <Badge variant="outline">只建议，不入账</Badge>
+            <Badge variant="secondary">绑定 v{round.stateVersion}</Badge>
           </div>
           <p className="text-muted-foreground">
-            按团队分工，LLM / Agent 对话服务由另一位队友独立开发。App 已完成可信可见状态快照接口与统一{" "}
-            <code className="font-mono">OP01–OP08</code> 权威校验提交入口（AI 建议不自动改账，草案须绑定{" "}
-            <code className="font-mono">stateVersion = {round.stateVersion}</code> 并由用户明确确认）。
+            描述当前要判断的采购、推广、接单或事件应对。建议来自公网模型，必须带入现有表单，看只读预览后由你确认，才会写入经营状态。
           </p>
-          <div className="mt-2 rounded-lg bg-muted/60 p-2.5 font-mono text-[11px]">
-            <p>1. 读取脱敏可见快照：GET /api/rounds/{round.roundId}/ai-snapshot</p>
-            <p>2. 用户确认执行草案：POST /api/rounds/{round.roundId}/commands</p>
-            <p>3. 异常结果幂等对账：GET /api/rounds/{round.roundId}/receipts/:operationId</p>
-          </div>
-          <div className="mt-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={loadingSnap}
-              onClick={() => void loadSnapshot()}
-            >
-              <Code2Icon className="mr-1.5 size-3.5" />
-              {loadingSnap ? "读取中…" : "预览当前轮次 AI 可见快照 JSON"}
+          <Textarea
+            value={instruction}
+            maxLength={1000}
+            placeholder="例如：首购每个色号 200 支，还是先少买一些？"
+            onChange={(event) => setInstruction(event.target.value)}
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="button" size="sm" disabled={loading || instruction.trim().length === 0} onClick={() => void askDraft()}>
+              {loading ? "正在询问模型…" : "生成行动建议"}
             </Button>
+            <span className="text-muted-foreground">{TEST_DATA_LABEL} · 模型失败时手动表单仍可用</span>
           </div>
         </div>
       </div>
 
-      {snapshotJson ? (
-        <pre className="max-h-96 overflow-auto rounded-xl border bg-muted/40 p-3 font-mono text-[11px] leading-4">
-          {snapshotJson}
-        </pre>
+      {error ? (
+        <p className="rounded-xl border border-destructive/40 bg-background p-3 text-xs text-destructive">{error}</p>
       ) : null}
 
-      <p className="text-xs text-muted-foreground">
-        在 AI 模型未连接期间，右侧任务面板与全部手动表单（{TEST_DATA_LABEL}）均 100% 独立可用。
-      </p>
+      {result ? (
+        <section className="flex flex-col gap-3 rounded-xl border bg-background p-4 text-xs leading-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {modeLabel ? <Badge variant={result.degraded || result.mode !== "llm" ? "secondary" : "default"}>{modeLabel}</Badge> : null}
+            {result.model ? <span className="font-mono text-muted-foreground">{result.model}</span> : null}
+            {versionMismatch ? <Badge variant="destructive">建议已过期，请重新生成</Badge> : null}
+          </div>
+          {result.clarify ? <p>{result.clarify}</p> : null}
+          {result.reason ? <p className="text-muted-foreground">{result.reason}</p> : null}
+          {result.previewText ? <p className="font-medium text-foreground">{result.previewText}</p> : null}
+          {result.previewLines && result.previewLines.length > 0 ? (
+            <ul className="space-y-1">
+              {result.previewLines.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          ) : null}
+          {result.warnings && result.warnings.length > 0 ? (
+            <ul className="space-y-1 text-muted-foreground">
+              {result.warnings.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          ) : null}
+          {result.degraded ? (
+            <p className="text-muted-foreground">这次不是完整的真实模型结果，已按降级结果标出。</p>
+          ) : null}
+          <Button type="button" size="sm" variant="outline" disabled={!draft || versionMismatch} onClick={carryIntoForm}>
+            {draft ? "带入现有操作表单" : "没有可带入的结构化操作"}
+          </Button>
+        </section>
+      ) : null}
     </div>
   );
 }

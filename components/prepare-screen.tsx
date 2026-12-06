@@ -139,7 +139,7 @@ export function PrepareScreen() {
           <p className="mt-1 text-sm leading-6 text-muted-foreground">
             {isAlreadyActive
               ? "本轮已完成准备并进入正式经营，以下为本轮锁定的初始条件快照（只读）。"
-              : "请按 PRE01 → PRE02 → PRE03 顺序阅读并点击确认。D00 阶段无任何账本收支或库存变动。"}
+              : "请按 PRE01 → PRE02 → PRE03 顺序阅读并点击确认，不能跳步。D00 阶段无任何账本收支或库存变动。正式经营后，每个动作都要先看预览再确认。"}
           </p>
         </div>
 

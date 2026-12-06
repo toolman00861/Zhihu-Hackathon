@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { BotIcon, RefreshCwIcon } from "lucide-react";
@@ -12,6 +12,7 @@ import { useSim } from "@/components/sim-provider";
 import { SourceMark } from "@/components/source-mark";
 import type { TrendPoint } from "@/lib/baseline";
 import { cny } from "@/lib/format";
+import { replayStrategyRoutes } from "@/lib/strategy-routes";
 import { TEST_DATA_LABEL } from "@/lib/test-params";
 
 export function ReviewScreen() {
@@ -49,6 +50,8 @@ export function ReviewScreen() {
     requestedRoundId,
     viewingRound?.roundId,
   ]);
+
+  const strategyRoutes = useMemo(() => replayStrategyRoutes(), []);
 
   if (!ready) {
     return <p className="p-6 text-sm text-muted-foreground">正在读取结算复盘档案…</p>;
@@ -134,6 +137,7 @@ export function ReviewScreen() {
             </h1>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
               不设无依据综合评分、排行榜或单一利润胜负。差值 = 用户实际 − 基准参考（金额/单数用原单位，比率用百分点 pp）。
+              A/B/C/D 与 BASE-001 都是 TEST-V1 合成模拟，不是原作者真实经营记录，真实经验来源尚未接入。
             </p>
           </div>
           {round.settled && rev01Task?.statusCode === "PENDING" ? (
@@ -322,6 +326,51 @@ export function ReviewScreen() {
             </CardContent>
           </Card>
         ) : null}
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">TEST-V1 策略路线只读摘要（A / B / C / D）</CardTitle>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              四条路线由现有引擎按固定测试动作回放，不改本轮账本，也不替代上面的 BASE-001 对照。
+            </p>
+          </CardHeader>
+          <CardContent>
+            {!round.settled ? (
+              <p className="text-sm text-muted-foreground">
+                结算前不展示路线数字和具体动作，避免把测试策略当成当前回合的答案。本轮冻结后可在这里查看。
+              </p>
+            ) : (
+              <div className="flex flex-col gap-3">
+                {strategyRoutes.map((route) => (
+                  <article key={route.id} className="rounded-lg border p-3 text-xs leading-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-sm font-semibold">{route.name}</p>
+                      <Badge variant="outline">{route.ok ? "引擎回放" : "回放未完成"}</Badge>
+                    </div>
+                    <p className="mt-1 text-muted-foreground">
+                      {route.channelLabel} · 预算 ¥{route.budgetYuan} · D03 {route.d03Label}
+                    </p>
+                    <p className="mt-1">{route.thesis}</p>
+                    {route.ok ? (
+                      <p className="mt-2 tabular-nums">
+                        承接 {route.accepted} 单 · 交付 {route.delivered} 单 · GMV {cny(route.gmv ?? 0)} · 可用资金{" "}
+                        {cny(route.availableCash ?? 0)} · 利润 {cny(route.profit ?? 0)} · 净资产 {cny(route.netAssets ?? 0)} ·
+                        最大积压 {route.maxBacklog} 单
+                      </p>
+                    ) : (
+                      <p className="mt-2 text-destructive">{route.error}</p>
+                    )}
+                    {route.differsFromRecord.length > 0 ? (
+                      <p className="mt-1 text-amber-700 dark:text-amber-400">
+                        与既有回归记录不一致：{route.differsFromRecord.join("；")}
+                      </p>
+                    ) : null}
+                  </article>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
 
         {/* 四区：关键决策记录、来源证据与 AI 复盘预留 */}
         <div className="grid gap-4 lg:grid-cols-2">

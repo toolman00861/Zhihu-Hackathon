@@ -1,17 +1,37 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AlertTriangleIcon, CheckCircle2Icon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useSim } from "@/components/sim-provider";
+import { useDraftBridge } from "@/components/workbench/draft-bridge";
+import { qtyInputsFrom, type AppliedAiDraft } from "@/lib/ai-draft";
 import { parseQtyInputs, previewClientOps } from "@/lib/client-preview";
 import { cny } from "@/lib/format";
 import type { ClientRoundView } from "@/lib/projection";
 import type { DraftOp } from "@/lib/sim";
 import { CHANNELS, SKU_IDS, type ChannelId, type SkuId } from "@/lib/test-params";
+
+function useFreshAiDraft(round: ClientRoundView): AppliedAiDraft | null {
+  const bridge = useDraftBridge();
+  const applied = bridge?.applied ?? null;
+  if (!applied || applied.roundId !== round.roundId || applied.stateVersion !== round.stateVersion) {
+    return null;
+  }
+  return applied;
+}
+
+function AiCarryNote({ draft }: { draft: AppliedAiDraft | null }) {
+  if (!draft) return null;
+  return (
+    <p className="rounded-lg bg-muted px-2.5 py-1.5 text-xs leading-5 text-muted-foreground">
+      已带入 AI 建议，绑定 v{draft.stateVersion}。请核对只读预览后再确认，建议本身不会写入账本。
+    </p>
+  );
+}
 
 export function FocusModePicker({
   value,
@@ -88,9 +108,16 @@ export function PreviewBanner({
 export function PurchaseBox({ round }: { round: ClientRoundView }) {
   const { busy, sendCommand } = useSim();
   const isFirst = round.purchases.length === 0;
+  const carried = useFreshAiDraft(round);
   const [qtyInputs, setQtyInputs] = useState<Record<SkuId, string>>(
     isFirst ? { "01": "200", "02": "200", "03": "200" } : { "01": "100", "02": "0", "03": "0" }
   );
+  useEffect(() => {
+    if (!carried) return;
+    const draft = carried.draft;
+    if (isFirst && draft.op === "OP01") setQtyInputs(qtyInputsFrom(draft.qty));
+    if (!isFirst && draft.op === "OP02") setQtyInputs(qtyInputsFrom(draft.qty));
+  }, [carried, isFirst]);
 
   const qty = useMemo(() => parseQtyInputs(qtyInputs), [qtyInputs]);
   const op = useMemo<DraftOp>(
@@ -113,6 +140,13 @@ export function PurchaseBox({ round }: { round: ClientRoundView }) {
         );
       }}
     >
+      <AiCarryNote
+        draft={
+          carried && ((isFirst && carried.draft.op === "OP01") || (!isFirst && carried.draft.op === "OP02"))
+            ? carried
+            : null
+        }
+      />
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold">{isFirst ? "OP01 · 首次采购" : "OP02 · 追加补货"}</p>
         <Badge variant="outline">
@@ -152,9 +186,16 @@ export function PurchaseBox({ round }: { round: ClientRoundView }) {
 /** D08 OP03 首次营销路线选择 */
 export function MarketingInitialBox({ round }: { round: ClientRoundView }) {
   const { busy, sendCommand } = useSim();
+  const carried = useFreshAiDraft(round);
   const [channel, setChannel] = useState<ChannelId>("M02");
   const [budgetText, setBudgetText] = useState("300");
   const [focus, setFocus] = useState<SkuId[]>(["01", "02", "03"]);
+  useEffect(() => {
+    if (!carried || carried.draft.op !== "OP03") return;
+    setChannel(carried.draft.channel);
+    setBudgetText(String(carried.draft.budget));
+    setFocus(carried.draft.focus);
+  }, [carried]);
 
   const op: DraftOp = useMemo(
     () => ({
@@ -173,6 +214,7 @@ export function MarketingInitialBox({ round }: { round: ClientRoundView }) {
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border bg-background p-3">
+      <AiCarryNote draft={carried?.draft.op === "OP03" ? carried : null} />
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold">OP03 · 首次营销路线决策（D02）</p>
         <Badge>第 {round.day} 天必选</Badge>
@@ -268,6 +310,26 @@ export function EventResponseBox({ round }: { round: ClientRoundView }) {
     evt?.eventCode === "EV-D01" ? "0" : "30"
   );
   const [previewConfirmedVersion, setPreviewConfirmedVersion] = useState<number | null>(null);
+  const carried = useFreshAiDraft(round);
+  useEffect(() => {
+    if (!carried) return;
+    const draft = carried.draft;
+    setPreviewConfirmedVersion(null);
+    if (draft.op === "OP08") {
+      setModeHold(true);
+      return;
+    }
+    setModeHold(false);
+    setUseOp02(draft.op === "OP02");
+    setUseOp04(draft.op === "OP04");
+    setUseOp05(draft.op === "OP05");
+    setUseOp06(draft.op === "OP06");
+    setUseOp07(draft.op === "OP07");
+    if (draft.op === "OP02") setQtyInputs(qtyInputsFrom(draft.qty));
+    if (draft.op === "OP04") setNewBudget(String(draft.budget));
+    if (draft.op === "OP06") setFocus(draft.focus);
+    if (draft.op === "OP07" && draft.cap !== null) setCapText(String(draft.cap));
+  }, [carried]);
 
   const ops = useMemo<DraftOp[]>(() => {
     if (!evt) return [];
@@ -301,6 +363,19 @@ export function EventResponseBox({ round }: { round: ClientRoundView }) {
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border-2 border-amber-500/60 bg-amber-50/40 p-3.5 dark:bg-amber-950/20">
+      <AiCarryNote
+        draft={
+          carried &&
+          (carried.draft.op === "OP02" ||
+            carried.draft.op === "OP04" ||
+            carried.draft.op === "OP05" ||
+            carried.draft.op === "OP06" ||
+            carried.draft.op === "OP07" ||
+            carried.draft.op === "OP08")
+            ? carried
+            : null
+        }
+      />
       <div className="flex items-start gap-2">
         <AlertTriangleIcon className="mt-0.5 size-4 shrink-0 text-amber-600" />
         <div className="min-w-0 flex-1">
@@ -546,6 +621,25 @@ export function RoutineOpsBox({ round }: { round: ClientRoundView }) {
     round.marketing.orderCap === null ? "30" : String(round.marketing.orderCap)
   );
   const [boundVersion, setBoundVersion] = useState<number | null>(null);
+  const carried = useFreshAiDraft(round);
+  useEffect(() => {
+    if (!carried) return;
+    const draft = carried.draft;
+    if (draft.op !== "OP04" && draft.op !== "OP05" && draft.op !== "OP06" && draft.op !== "OP07") {
+      return;
+    }
+    setSelectedOp(draft.op);
+    setBoundVersion(null);
+    if (draft.op === "OP04") {
+      setBudgetText(String(draft.budget));
+      setResume(draft.resume);
+    }
+    if (draft.op === "OP06") setFocus(draft.focus);
+    if (draft.op === "OP07") {
+      setCapUnlimited(draft.cap === null);
+      if (draft.cap !== null) setCapText(String(draft.cap));
+    }
+  }, [carried]);
 
   const draftOp = useMemo<DraftOp>(() => {
     if (selectedOp === "OP04") {
@@ -580,6 +674,17 @@ export function RoutineOpsBox({ round }: { round: ClientRoundView }) {
     <div className="flex flex-col gap-3 rounded-xl border bg-background p-3">
       <div>
         <p className="text-sm font-semibold">日常策略调整草案（OP04–OP07）</p>
+        <AiCarryNote
+          draft={
+            carried &&
+            (carried.draft.op === "OP04" ||
+              carried.draft.op === "OP05" ||
+              carried.draft.op === "OP06" ||
+              carried.draft.op === "OP07")
+              ? carried
+              : null
+          }
+        />
         <p className="mt-0.5 text-xs text-muted-foreground">
           统一走「预览绑定版本 → 明确确认执行」流程；状态版本更新会使旧预览自动失效。
         </p>

@@ -74,6 +74,7 @@ export function HomeScreen() {
           </h1>
           <p className="text-sm leading-6 text-muted-foreground lg:text-base">
             在有边界的确定性商业规则中安排采购、推广、接单与履约，观察每一笔预留、成本池、待结算与积压风险如何演变。
+            路径是首页了解案例、准备页按顺序确认、工作台亲手经营、结果页看本轮与参考路线。AI 只给建议，确认后才写入账本。
           </p>
         </section>
 
