@@ -135,20 +135,18 @@ export async function queryCloudGateway(sql: string, params: unknown[] = []): Pr
     return { rows: rowsOf(parsed) };
   }
 
-  if (/^INSERT INTO cv_operation_receipts\b/i.test(text)) {
-    const parsed = await rest("POST", "/cv_operation_receipts", {
-      round_id: params[0],
-      operation_id: params[1],
-      command_type: params[2],
-      payload_hash: params[3],
-      expected_state_version: params[4],
-      result_state_version: params[5],
-      receipt_status: "REJECTED",
-      result_code: params[6],
-      message: params[7],
-      response_snapshot: asJson(params[8]),
+  if (/^SELECT cv_reject_round\b/i.test(text)) {
+    const parsed = await rest("POST", "/rpc/cv_reject_round", {
+      p_round_id: params[0],
+      p_expected_version: params[1],
+      p_operation_id: params[2],
+      p_command_type: params[3],
+      p_payload_hash: params[4],
+      p_result_code: params[5],
+      p_message: params[6],
+      p_response: asJson(params[7]),
     });
-    return { rows: rowsOf(parsed) };
+    return { rows: [{ accepted: parsed }] };
   }
 
   if (/^SELECT cv_commit_round\b/i.test(text)) {

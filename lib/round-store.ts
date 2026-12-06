@@ -624,26 +624,35 @@ export async function executeRoundCommand(params: {
       );
 
       if (!engineRes.ok) {
-        // 非法业务输入保持原状态修订号不变，记录 REJECTED 回执供对账
+        // 只有修订号仍是本次读取的值时才记录 REJECTED。云端没有跨请求事务，不能把旧版本的拒绝写到已经前进的轮次上。
         const snap = { ok: false, code: engineRes.code, message: engineRes.message };
-        await client.query(
-          `INSERT INTO cv_operation_receipts (
-             round_id, operation_id, command_type, payload_hash,
-             expected_state_version, result_state_version, receipt_status,
-             result_code, message, response_snapshot
-           ) VALUES ($1, $2, $3, $4, $5, $6, 'REJECTED', $7, $8, $9::jsonb)`,
+        const rejected = await client.query(
+          `SELECT cv_reject_round($1, $2, $3, $4, $5, $6, $7, $8::jsonb) AS accepted`,
           [
             roundId,
+            expectedStateVersion,
             operationId,
             command.type,
             payloadHash,
-            expectedStateVersion,
-            rec.stateVersion,
             engineRes.code,
             engineRes.message,
             JSON.stringify(snap),
           ]
         );
+        const accepted = rejected.rows[0]?.accepted;
+        if (accepted !== true && accepted !== "true") {
+          const latest = await client.query(`SELECT * FROM cv_rounds WHERE round_id = $1`, [roundId]);
+          const latestRec = latest.rows[0] ? rowToStoredRecord(latest.rows[0]) : rec;
+          return {
+            httpStatus: 409,
+            ok: false,
+            code: "STATE_VERSION_CONFLICT",
+            message: "经营状态已在其他标签页或早先请求中更新，旧确认已自动失效，请基于最新状态重新确认。",
+            operationId,
+            idempotentReplay: false,
+            round: toClientView(latestRec),
+          };
+        }
         return {
           httpStatus: 400,
           ok: false,
