@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
-import { ensurePgSchema, getPgPool, isPostgresConfigured } from "@/lib/db";
+import { ensurePgSchema, isPostgresConfigured, queryRows } from "@/lib/db";
 import { getStorageMode } from "@/lib/round-store";
 import { CONFIG_VERSION, ENGINE_VERSION } from "@/lib/test-params";
 
@@ -13,7 +13,7 @@ export async function GET() {
   if (isPostgresConfigured()) {
     try {
       await ensurePgSchema();
-      await getPgPool().query("SELECT 1");
+      await queryRows("SELECT 1 AS ok");
       dbConnected = true;
     } catch (err) {
       dbConnected = false;
